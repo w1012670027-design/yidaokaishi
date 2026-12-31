@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>一刀开石</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#120c07;color:#f5e9d3;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 25%,rgba(255,190,110,.22),transparent 60%),repeating-linear-gradient(92deg,#2b1b0f 0 7px,#26180d 7px 15px,#2f1e11 15px 22px)}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+button{font:inherit;color:#2a1a06;border:0;border-radius:12px;padding:12px 14px;font-weight:700;font-size:16px;
+ background:linear-gradient(#ffe7a8,#e0a948);box-shadow:0 3px 0 #8a5a1c,0 6px 14px rgba(0,0,0,.4);cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a1c}
+button:disabled{filter:grayscale(1) brightness(.6);pointer-events:none}
+button.on{background:linear-gradient(#b8ffcf,#3fbf6b)}
+button.sell{background:linear-gradient(#ffb0a0,#e0553a);color:#fff}
+#home{align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#home h1{font-size:56px;letter-spacing:8px;color:#ffd98a;text-shadow:0 0 24px rgba(255,190,80,.6),0 4px 0 #6b3d10}
+.sub{opacity:.8;letter-spacing:4px}
+.best{font-size:15px;opacity:.9}.best b{color:#7dffa4;font-size:20px}
+.big{font-size:22px;padding:16px 56px}
+.row{display:flex;gap:12px}
+.rule{font-size:13px;opacity:.65;line-height:1.7;max-width:300px}
+#homeStone{width:180px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.7));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px calc(8px);padding-top:max(12px,env(safe-area-inset-top));background:rgba(0,0,0,.35);font-size:15px}
+header b{color:#ffd98a}#gStreak{color:#ff9d4a;font-weight:700;min-width:70px;text-align:right}
+#shop{flex:1;overflow:auto;padding:10px 12px 20px;display:none;flex-direction:column;gap:10px}
+#shop h2{text-align:center;font-size:18px;color:#ffd98a;margin:4px 0}
+.card{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,210,140,.25);border-radius:14px;padding:10px}
+.card img{width:96px;height:80px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.card .t{flex:1;font-size:13px;line-height:1.5}.card .t b{font-size:16px;color:#ffe3a8}
+.card .t i{display:block;font-style:normal;opacity:.7}
+.card button{padding:10px 10px;font-size:14px;white-space:nowrap}
+#play{flex:1;display:none;flex-direction:column;min-height:0}
+#stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,235,190,.18),transparent 65%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#info{position:absolute;left:12px;right:12px;top:8px;font-size:13px;line-height:1.5;pointer-events:none;text-shadow:0 1px 3px #000}
+#info b{font-size:17px;color:#ffe3a8}
+#tip{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
+#dm{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.d{position:absolute;white-space:nowrap;font-size:15px;font-weight:700;text-shadow:0 1px 3px #000;animation:fly 6s linear forwards}
+@keyframes fly{from{transform:translateX(480px)}to{transform:translateX(-120%)}}
+#boss{margin:0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,245,225,.95);color:#3a2408;font-size:15px;line-height:1.45;position:relative}
+#boss:before{content:"🧔";font-size:26px;float:left;margin-right:8px}
+#boss b{color:#c0392b}#boss .up{color:#1e9e4a}
+#acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#acts button{padding:12px 4px;font-size:15px}
+#ovl{position:absolute;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#ovl.on{display:flex}
+#box{width:100%;max-height:90%;overflow:auto;background:linear-gradient(#3a2614,#22160b);border:1px solid #a07a3a;border-radius:18px;padding:18px;text-align:center;line-height:1.7;animation:pop .25s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#box h3{color:#ffd98a;font-size:22px;margin-bottom:6px}
+#box .btns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+#box input{font:inherit;font-size:18px;padding:10px;border-radius:10px;border:0;width:80%;text-align:center;margin-top:8px}
+.pos{color:#6dff9a}.neg{color:#ff7a6a}
+.face{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #8a6a3a;box-shadow:0 0 24px rgba(120,255,160,.3);margin:6px auto;display:block}
+.rk{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.rk:nth-child(-n+3) span:first-child{color:#ffd98a}
+.dex{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dex div{aspect-ratio:1;border-radius:10px;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:10px;position:relative;overflow:hidden}
+.dex img{width:100%;height:100%;object-fit:cover}
+.dex span{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);line-height:1.4}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:15}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="home" class="view on">
+    <img id="homeStone" alt="">
+    <h1>一刀开石</h1>
+    <p class="sub">瑞丽赌石 · 一刀穷一刀富</p>
+    <div class="best">最高纪录 <b id="hBest">-</b></div>
+    <button class="big" id="bStart">开始赌石</button>
+    <div class="row"><button id="bRank">🏆 排行榜</button><button id="bDex">📖 图鉴 <span id="hDex"></span></button></div>
+    <p class="rule">本金 10 万，共 5 轮。每轮挑一块原石：打灯、擦窗、切边、一刀切，老板随时报价——见好就收，还是赌一把？</p>
+  </section>
+  <section id="game" class="view">
+    <header><span>💰 <b id="gMoney"></b></span><span>第 <b id="gRound"></b>/5 轮</span><span id="gStreak"></span></header>
+    <div id="shop"></div>
+    <div id="play">
+      <div id="stage"><canvas id="cv"></canvas><div id="info"></div><div id="tip"></div><div id="dm"></div></div>
+      <div id="boss"></div>
+      <div id="acts">
+        <button data-a="win">擦窗</button><button data-a="edge">切边</button><button data-a="full">一刀切</button><button data-a="sell" class="sell">卖了</button>
+      </div>
+    </div>
+  </section>
+  <div id="ovl"><div id="box"></div></div>
+  <div id="flash"></div>
+</div>
+<script src="assets.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const yen=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
+// ---------- 数据 ----------
+// 玉肉：名称, 每公斤价值, 灯光色
+const F=[['狗屎地',200,'#b08a3a'],['豆种白',800,'#e8e2d0'],['豆种飘绿',2500,'#b5dca8'],['糯种飘花',6000,'#a6e0a0'],
+ ['糯冰',12000,'#e4f4ee'],['冰种',25000,'#f0fbff'],['冰种蓝水',40000,'#8fd0ff'],['冰种飘绿',80000,'#5cff86'],
+ ['黄翡',15000,'#ffc24a'],['红翡',30000,'#ff7438'],['紫罗兰',50000,'#c79bff'],['玻璃种帝王绿',600000,'#00ff5a']];
+// 原石：名, 场口, 皮壳, 公斤, 价格, 窗口面, 边面, 芯面, 裂(0无1边裂2贯穿), 棉, 描述
+const S=[
+['黄沙皮小蛋','木那',0,2.0,8000,3,3,3,0,0,'皮壳紧，砂粒翻得好'],
+['白盐砂老料','帕敢',1,3.0,12000,4,4,4,0,1,'老场口，盐砂均匀'],
+['乌砂满绿','莫湾基',2,2.5,30000,7,7,0,0,0,'开窗满绿，卖家说种老'],
+['红沙皮','会卡',3,3.0,15000,9,9,9,1,0,'红皮出红翡，老话说的'],
+['水翻砂','大马坎',4,1.5,9000,5,5,5,2,0,'水石，皮薄，可惜有绺'],
+['蟒带料','莫西沙',5,2.0,20000,7,7,7,0,1,'一条蟒带缠半圈'],
+['丑松花','后江',6,1.2,10000,2,7,7,0,0,'松花零碎，皮相一般'],
+['裂皮象石','龙肯',7,4.0,3000,1,1,1,2,0,'裂多，便宜甩卖'],
+['老象皮大块','木那',8,6.0,40000,4,3,3,0,1,'个头大，场口好'],
+['黄沙皮','后江',0,1.0,6000,0,5,5,0,0,'窗口难看，小料'],
+['白盐砂','莫西沙',1,1.5,15000,6,6,6,0,0,'莫西沙出水，打灯起光'],
+['乌砂赌色','木那',2,2.0,25000,11,7,2,0,0,'窗口阳绿！色会不会浮？'],
+['红沙皮','大马坎',3,2.0,12000,8,8,8,0,1,'皮下有雾，常出翡'],
+['水翻砂蓝水','莫西沙',4,1.5,22000,6,6,6,0,0,'灯下泛蓝，老板压箱底'],
+['蟒带','帕敢',5,3.0,18000,3,3,1,1,0,'蟒是有，就怕不吃进去'],
+['松花满身','帕敢',6,2.0,30000,7,3,0,0,0,'松花满身，人人看涨'],
+['裂皮','会卡',7,2.5,5000,0,4,4,1,0,'裂在皮上，不一定进肉'],
+['老象皮','龙肯',8,3.0,9000,2,2,2,0,0,'普通货，赌个运气'],
+['黄沙皮·老坑','木那',0,1.5,50000,7,7,11,0,0,'老坑皮壳，传说出过帝王绿'],
+['乌砂·老坑','莫湾基',2,1.0,45000,11,11,11,2,0,'种老色正，就是有绺'],
+['白盐砂小料','龙肯',1,2.0,4000,1,1,1,0,0,'便宜，随便玩玩'],
+['紫罗兰','莫西沙',1,2.0,25000,10,10,10,0,1,'窗口春色满园'],
+['紫罗兰·色浮','会卡',4,2.0,28000,10,4,1,0,0,'窗口紫得发艳'],
+['红沙皮·黄翡','后江',3,4.0,20000,8,8,8,1,1,'大块黄翡料'],
+['水翻砂','帕敢',4,1.0,7000,5,5,4,0,0,'小水石，起胶感'],
+['蟒带·赌蟒','大马坎',5,2.5,26000,7,2,2,0,0,'蟒带发绿，就赌这条蟒'],
+['松花','莫湾基',6,1.5,14000,3,3,3,0,0,'松花点点'],
+['老象皮·红翡','会卡',8,3.0,16000,9,9,9,2,0,'红雾层厚'],
+['裂皮·冰种','木那',7,1.5,6000,5,5,5,1,1,'裂皮，但打灯透'],
+['黄沙皮·豆种','龙肯',0,5.0,10000,2,2,2,0,0,'大块豆种，稳稳的'],
+];
+const trueV=d=>F[d[7]][1]*d[3]*[1,.8,.3][d[8]]*(d[9]?.7:1);
+const DM={start:['这皮壳有戏','场口不错啊','先打个灯看看','老板别犹豫','赌石有风险'],
+ up:['涨了涨了！','卧槽！！','一刀富！','老板发财了','这水头绝了','见好就收啊'],
+ down:['垮了垮了','哎——','一刀穷','交学费了','心疼三秒','早卖就好了'],
+ mid:['不好说啊','再切一刀？','稳一点吧','赌徒心态要不得','我觉得还能涨']};
+const TITLES=[[5e4,'交学费'],[1e5,'小赔一把'],[2e5,'小老板'],[5e5,'赌石师傅'],[1e6,'瑞丽一霸'],[1/0,'缅甸老炮']];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// ---------- 声音 ----------
+let ac;function A(){ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac}
+function tone(f,to,t,type='sine',v=.2,dl=0){try{const a=A(),o=a.createOscillator(),g=a.createGain(),c=a.currentTime+dl;o.type=type;o.frequency.setValueAtTime(f,c);o.frequency.exponentialRampToValueAtTime(to,c+t);g.gain.setValueAtTime(v,c);g.gain.exponentialRampToValueAtTime(.001,c+t);o.connect(g).connect(a.destination);o.start(c);o.stop(c+t)}catch(e){}}
+function noise(t,f=2500,v=.25,dl=0){try{const a=A(),n=a.sampleRate*t|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain(),c=a.currentTime+dl;s.buffer=b;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.2;g.gain.setValueAtTime(v,c);g.gain.linearRampToValueAtTime(0,c+t);s.connect(bp).connect(g).connect(a.destination);s.start(c)}catch(e){}}
+const vib=ms=>{try{navigator.vibrate?.(ms)}catch(e){}};
+function firecracker(n=14){for(let i=0;i<n;i++){noise(.07,rnd(800,3000),.5,i*.09+rnd(0,.05))}}
+// ---------- 图片 ----------
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
+let SI=[],FI=[],SA=[];// stone imgs, face imgs, stone alpha info
+function alphaInfo(img){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);
+ const d=x.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,a=new Uint8Array(w*h),top=new Int16Array(w).fill(-1),bot=new Int16Array(w).fill(-1);let cnt=0;
+ for(let y=0;y<h;y++)for(let X=0;X<w;X++){const v=d[(y*w+X)*4+3]>128;a[y*w+X]=v;if(v){cnt++;if(top[X]<0)top[X]=y;bot[X]=y}}return{a,w,h,cnt,top,bot}}
+// ---------- 状态 ----------
+let G=null,P=null;
+const cv=$('cv'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1;
+function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+addEventListener('resize',resize);
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+function modal(html,btns){$('box').innerHTML=html+'<div class="btns"></div>';const b=$('box').querySelector('.btns');
+ btns.forEach(([t,fn,cls])=>{const e=document.createElement('button');e.textContent=t;if(cls)e.className=cls;e.onclick=()=>{if(fn&&fn()===false)return;$('ovl').classList.remove('on')};b.appendChild(e)});$('ovl').classList.add('on')}
+function flash(bg,dur=1200){const f=$('flash');f.style.transition='none';f.style.background=bg;f.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition=`opacity ${dur}ms`;f.style.opacity=0}))}
+function dm(list,n=2){const box=$('dm');for(let i=0;i<n;i++)setTimeout(()=>{const s=document.createElement('div');s.className='d';s.textContent=list[Math.random()*list.length|0];
+ s.style.top=rnd(18,48)+'%';s.style.color=['#fff','#ffe08a','#9dffb8','#ffb3a8'][Math.random()*4|0];box.appendChild(s);setTimeout(()=>s.remove(),6000)},i*rnd(300,900))}
+// ---------- 首页 ----------
+function home(){show('home');const r=store.get('ydks_rank',[]);$('hBest').textContent=r[0]?yen(r[0].score)+'（'+r[0].name+'）':'暂无';
+ $('hDex').textContent=Object.keys(store.get('ydks_dex',{})).length+'/30'}
+$('bStart').onclick=()=>{A();startGame()};
+$('bRank').onclick=showRank;
+$('bDex').onclick=()=>{const dx=store.get('ydks_dex',{});let h='<h3>📖 图鉴</h3><div class="dex">';
+ S.forEach((d,i)=>{h+=dx[i]!==undefined?`<div><img src="${IMG.faces[d[7]]}"><span>${F[d[7]][0]}</span></div>`:'<div>？</div>'});
+ modal(h+'</div><p style="font-size:12px;opacity:.6;margin-top:8px">开过的石头会揭晓真面目</p>',[['关闭']])};
+function showRank(){const r=store.get('ydks_rank',[]);let h='<h3>🏆 排行榜</h3>';
+ h+=r.length?r.map((e,i)=>`<div class="rk"><span>${i+1}. ${e.name}</span><span>${e.title}</span><span class="pos">${yen(e.score)}</span></div>`).join(''):'<p>还没有人上榜</p>';
+ modal(h,[['关闭']])}
+// ---------- 一局 ----------
+function startGame(){const pool=[...S.keys()].sort(()=>Math.random()-.5);G={money:1e5,round:0,streak:0,pool};show('game');nextRound()}
+function hud(){$('gMoney').textContent=yen(G.money);$('gRound').textContent=Math.min(5,G.round);$('gStreak').textContent=G.streak>1?'连涨×'+G.streak+'🔥':''}
+function nextRound(){if(G.round>=5)return endGame();G.round++;hud();$('play').style.display='none';const sh=$('shop');sh.style.display='flex';
+ const ids=G.pool.splice(0,3);let h='<h2>🏪 瑞丽摊位 · 挑一块</h2>',can=false;
+ ids.forEach(i=>{const d=S[i],ok=d[4]<=G.money;can||=ok;
+  h+=`<div class="card"><img src="${IMG.stones[d[2]]}"><div class="t"><b>${d[0]}</b><i>场口：${d[1]} · ${d[3].toFixed(1)}kg</i><i>“${d[10]}”</i></div><button data-id="${i}" ${ok?'':'disabled'}>${yen(d[4])}<br>买</button></div>`});
+ sh.innerHTML=h;sh.querySelectorAll('button').forEach(b=>b.onclick=()=>buy(+b.dataset.id));
+ if(!can)modal('<h3>钱不够了</h3><p>剩下的石头都买不起，收摊结算吧</p>',[['结算',endGame]])}
+function buy(id){const d=S[id];G.money-=d[4];hud();tone(880,1320,.15,'triangle',.15);
+ $('shop').style.display='none';$('play').style.display='flex';resize();
+ const img=SI[d[2]],m=document.createElement('canvas');m.width=img.width;m.height=img.height;
+ const wc=document.createElement('canvas');wc.width=img.width;wc.height=img.height;
+ P={id,d,img,al:SA[d[2]],lights:3,lvl:0,trim:1,mode:'light',phase:'stone',mask:m,mx:m.getContext('2d'),wc,winOn:false,winDirty:false,
+  face:null,faceS:1,dust:0,spray:0,light:null,anim:null,rf:rnd(.92,1.08),parts:[],seed:id*977+13};
+ $('info').innerHTML=`<b>${d[0]}</b>　${d[1]} · ${d[3].toFixed(1)}kg　买入 ${yen(d[4])}<br><span id="lt"></span>`;
+ tip('点石头打灯看看（3 次）');dm(DM.start,2);upd()}
+function tip(t){$('tip').textContent=t}
+function bid(){const d=P.d,kg=d[3],price=d[4],fv=i=>F[i][1]*kg;let v;
+ if(P.lvl===0)v=price*.85;
+ else if(P.lvl===1)v=price*clamp(.5+.25*Math.log2(fv(d[5])/price),.4,1.8);
+ else if(P.lvl===2)v=price*clamp(.5+.4*Math.log2(fv(d[6])*(d[8]===1?.8:1)/price),.3,3);
+ else v=trueV(d)*.95;
+ return Math.max(100,Math.round(v*P.rf*(1+.1*Math.min(G.streak,3))/100)*100)}
+function upd(){const b=bid(),p=P.d[4],busy=P.phase==='anim'||P.phase==='dust';
+ const cls=b>=p?'up':'',face=P.lvl===1?F[P.d[5]][0]:P.lvl===2?F[P.d[6]][0]:P.lvl===3?F[P.d[7]][0]:'';
+ const flaw=(P.lvl===2&&P.d[8]===1)||(P.lvl===3&&P.d[8])?(P.lvl===3&&P.d[8]===2?'，有贯穿裂！':'，边上有裂'):'';
+ const cot=P.lvl===3&&P.d[9]?'，带点棉':'';
+ const pre=['没开的石头我按八五折收','窗口看着像'+face,'切面是'+face+flaw,'一刀切开，'+face+flaw+cot][P.lvl];
+ $('boss').innerHTML=busy?'……屏住呼吸……':`${pre}，我出 <b class="${cls}">${yen(b)}</b>（${b>=p?'赚':'亏'} ${yen(Math.abs(b-p))}）`;
+ const q=s=>document.querySelector(`[data-a="${s}"]`);
+ q('win').disabled=busy||P.lvl>1||P.trim<1;q('win').classList.toggle('on',P.mode==='scratch');q('win').textContent=P.mode==='scratch'?'擦窗中':'擦窗';
+ q('edge').disabled=busy||P.lvl>=2;q('full').disabled=busy||P.lvl>=3;q('sell').disabled=busy;
+ const lt=$('lt');if(lt)lt.textContent='🔦'.repeat(P.lights)}
+document.querySelectorAll('#acts button').forEach(b=>b.onclick=()=>act(b.dataset.a));
+function act(a){if(!P)return;A();
+ if(a==='win'){P.mode=P.mode==='scratch'?'light':'scratch';if(P.mode==='scratch'){P.phase='stone';tip('手指在石头上来回擦，磨出一个窗口')}else tip('点石头打灯');upd();return}
+ if(a==='sell')return sell();
+ P.mode='light';P.phase='anim';const cut=a==='edge'?.74:Math.min(.5,P.trim*.6);
+ P.anim={type:a,t0:performance.now(),cut,hit:false};noise(1.3,2800,.16);tone(140,95,1.3,'sawtooth',.05);tip('');upd()}
+function sell(){const b=bid(),d=P.d,p=d[4],prof=b-p;G.money+=b;const tv=trueV(d);
+ G.streak=prof>0?G.streak+1:0;const dx=store.get('ydks_dex',{});dx[P.id]=1;store.set('ydks_dex',dx);
+ if(prof>=p*2){flash('radial-gradient(circle,rgba(255,215,90,.9),transparent 70%)',1500);firecracker();vib([60,40,60])}else if(prof>0)tone(660,1320,.3,'triangle',.18);else tone(300,120,.5,'sawtooth',.12);
+ hud();let regret='';const sold=P.lvl<3;
+ if(sold){const tb=tv*.95;regret=tb>b*1.5?`<p class="neg">😱 里面其实是【${F[d[7]][0]}】，切开能卖 ${yen(tb)}！</p>`:tb<b*.7?`<p class="pos">😏 里面其实是【${F[d[7]][0]}】，只值 ${yen(tb)}，卖得好！</p>`:`<p>里面是【${F[d[7]][0]}】，切开约 ${yen(tb)}</p>`}
+ modal(`<h3>${prof>=0?'成交！赚了':'成交，亏了'}</h3><img class="face" src="${IMG.faces[d[7]]}"><p>买入 ${yen(p)} → 卖出 ${yen(b)}</p><p class="${prof>=0?'pos':'neg'}" style="font-size:22px;font-weight:700">${prof>=0?'+':''}${yen(prof)}</p>${regret}${G.streak>1?`<p style="color:#ff9d4a">连涨×${G.streak}🔥 下一块报价 +${Math.min(G.streak,3)*10}%</p>`:''}`,
+  [[G.round>=5?'结算':'下一轮',()=>{P=null;nextRound()}]])}
+function endGame(){P=null;const m=G.money,t=TITLES.find(x=>m<x[0])[1],r=store.get('ydks_rank',[]),rank=r.filter(e=>e.score>m).length;
+ hud();const enter=rank<10;
+ modal(`<h3>收摊！</h3><p>最终资产</p><p class="${m>=1e5?'pos':'neg'}" style="font-size:30px;font-weight:800">${yen(m)}</p><p>称号：<b style="color:#ffd98a">${t}</b></p>`+
+  (enter?`<p>进入排行榜第 ${rank+1} 名！留个大名：</p><input id="nm" maxlength="8" placeholder="无名赌客">`:'<p>没进前十，再来一局！</p>'),
+  [['再来一局',()=>{save();startGame()}],['回首页',()=>{save();home()}]]);
+ if(enter)flash('radial-gradient(circle,rgba(255,215,90,.6),transparent 70%)');
+ function save(){if(!enter)return;const nm=($('nm')?.value||'').trim()||'无名赌客';r.push({name:nm,score:Math.round(m),title:t,date:Date.now()});r.sort((a,b)=>b.score-a.score);store.set('ydks_rank',r.slice(0,10))}}
+// ---------- 舞台 ----------
+function rectOf(t){const img=P.img,s=Math.min(W*.78/img.width,H*.62/img.height),w=img.width*s,h=img.height*s;
+ return{x:(W-w)/2,y:H*.52-h/2+Math.sin(t/900)*3,w,h,s}}
+function toImg(e){const b=cv.getBoundingClientRect(),R=rectOf(performance.now());return{x:(e.clientX-b.left-R.x)/R.s,y:(e.clientY-b.top-R.y)/R.s}}
+function hit(p){const a=P.al,x=p.x|0,y=p.y|0;return x>=0&&y>=0&&x<a.w*P.trim&&y<a.h&&a.a[y*a.w+x]}
+let scratching=false,lastScr=0;
+cv.addEventListener('pointerdown',e=>{if(!P)return;A();
+ if(P.phase==='dust')return spray();
+ if(P.phase!=='stone')return;const p=toImg(e);
+ if(P.mode==='scratch'){scratching=true;scratch(p);return}
+ if(!hit(p))return;if(!P.lights){tip('手电没电了，凭感觉吧');return}
+ P.lights--;const hi=Math.random()<.7?P.d[5]:Math.random()*12|0;P.light={p,t:performance.now(),c:F[hi][2]};tone(900,900,.06,'square',.08);
+ tip(hi<=1||hi===0?'灯打不进去，发闷……':hi<=4?'有点水头，不好说':hi===7||hi===11?'灯下透绿起光！有货！':'起荧光，种水不错');upd()});
+cv.addEventListener('pointermove',e=>{if(scratching&&P)scratch(toImg(e))});
+addEventListener('pointerup',()=>{if(!scratching||!P)return;scratching=false;
+ const a=P.al,md=P.mx.getImageData(0,0,a.w,a.h).data;let n=0,c=0;for(let i=0;i<a.a.length;i+=3)if(a.a[i]){c++;if(md[i*4+3]>100)n++}
+ const r=n/Math.max(1,c);
+ if(r>.06&&P.lvl<1){P.lvl=1;P.rf=rnd(.92,1.08);const b=bid();tone(700,1100,.2,'triangle',.15);
+  dm(b>P.d[4]*1.2?['窗口漂亮！','见好就收啊','赌一把切开！']:b<P.d[4]*.8?['窗口一般般','别慌还有机会','要不切一刀']:DM.mid,2);tip('窗开好了，可以继续擦大，或者下刀');upd()}
+ else if(P.lvl<1)tip('再擦大一点……')});
+function scratch(p){if(!hit(p))return;const r=P.img.width*.07,g=P.mx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+ g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.6,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,0)');P.mx.fillStyle=g;P.mx.beginPath();P.mx.arc(p.x,p.y,r,0,7);P.mx.fill();
+ P.winOn=P.winDirty=true;const now=performance.now();if(now-lastScr>90){lastScr=now;noise(.08,rnd(1200,2200),.12)}
+ if(Math.random()<.5)P.parts.push({x:p.x,y:p.y,img:1,vx:rnd(-2,2),vy:rnd(-3,-1),l:30,c:'#d8cbb0',s:rnd(1,2.5)})}
+function cover(x,img,w,h){const s=Math.max(w/img.width,h/img.height);x.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s)}
+function buildWin(){const c=P.wc,x=c.getContext('2d'),w=c.width,h=c.height;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);
+ cover(x,FI[P.d[5]],w,h);x.globalCompositeOperation='destination-in';x.drawImage(P.mask,0,0);x.drawImage(P.img,0,0);x.globalCompositeOperation='source-over';P.winDirty=false}
+// 切面：皮壳外圈 + 玉肉 + 裂/棉 + 石粉
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function buildFace(fi,crack,cotton){const img=P.img,w=img.width,h=img.height,R=rng(P.seed+fi*31);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ x.drawImage(img,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';
+ const t=document.createElement('canvas');t.width=w;t.height=h;const y=t.getContext('2d');cover(y,FI[fi],w,h);
+ if(cotton)for(let i=0;i<7;i++){const cx=R()*w,cy=R()*h,r=w*(.06+R()*.1),g=y.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');y.fillStyle=g;y.fillRect(0,0,w,h)}
+ if(crack){const n=crack===2?2:1;for(let k=0;k<n;k++){let px,py,ang,len;
+  if(crack===2){px=R()*w*.3;py=h*(.2+R()*.6);ang=rnd(-.4,.4);len=w*1.2}else{px=w*(.75+R()*.2);py=h*(.15+R()*.3);ang=Math.PI*.5+rnd(-.5,.5);len=h*.45}
+  const pts=[[px,py]];for(let s=0;s<14;s++){ang+=rnd(-.35,.35);px+=Math.cos(ang)*len/14;py+=Math.sin(ang)*len/14;pts.push([px,py])}
+  [['rgba(30,20,10,.85)',2.6,0],['rgba(255,255,240,.45)',1,1.2]].forEach(([col,lw,o])=>{y.strokeStyle=col;y.lineWidth=lw;y.beginPath();pts.forEach(([a,b],i)=>i?y.lineTo(a+o,b+o):y.moveTo(a+o,b+o));y.stroke()})}}
+ const gl=y.createLinearGradient(0,0,w*.7,h);gl.addColorStop(0,'rgba(255,255,255,.28)');gl.addColorStop(.35,'rgba(255,255,255,0)');gl.addColorStop(.6,'rgba(255,255,255,0)');gl.addColorStop(.7,'rgba(255,255,255,.12)');gl.addColorStop(.8,'rgba(255,255,255,0)');y.fillStyle=gl;y.fillRect(0,0,w,h);
+ y.globalCompositeOperation='destination-in';const k=.88;y.drawImage(img,w*(1-k)/2,h*(1-k)/2,w*k,h*k);x.drawImage(t,0,0);
+ const ds=document.createElement('canvas');ds.width=w;ds.height=h;const z=ds.getContext('2d');z.fillStyle='#cbc2b2';z.fillRect(0,0,w,h);
+ for(let i=0;i<900;i++){z.fillStyle=`rgba(${R()<.5?'255,255,255':'90,80,60'},${R()*.35})`;z.fillRect(R()*w,R()*h,2,2)}
+ z.globalCompositeOperation='destination-in';z.drawImage(img,w*(1-k)/2,h*(1-k)/2,w*k,h*k);return{face:c,dust:ds}}
+function spray(){if(P.spray)return;P.spray=performance.now();noise(.9,6000,.18);tip('');
+ const R=rectOf(P.spray);for(let i=0;i<60;i++)P.parts.push({x:W*.9,y:H*.95,sx:1,vx:rnd(-9,-4),vy:rnd(-11,-6),l:rnd(30,60),c:'rgba(200,235,255,.8)',s:rnd(1.5,3.5),gr:.35})}
+function reveal(){P.phase='face';const prev=bid(),lv=P.anim.type==='edge'?2:3;P.lvl=lv;P.rf=rnd(.92,1.08);const b=bid(),p=P.d[4];P.anim=null;
+ if(lv===3&&P.d[7]===11){flash('radial-gradient(circle,rgba(0,255,110,.85),transparent 75%)',2000);firecracker(20);vib([80,50,80,50,120]);dm(['帝王绿！！！','我的天','祖坟冒青烟','老板跪了'],5)}
+ else if(b>=p*1.5){tone(523,1046,.25,'triangle',.2);tone(784,1568,.35,'triangle',.18,.15);vib(60);dm(DM.up,3);flash('radial-gradient(circle,rgba(255,230,140,.5),transparent 70%)')}
+ else if(b<p*.6){tone(220,80,.8,'sawtooth',.15);vib([30,30,30]);dm(DM.down,3)}else dm(DM.mid,2);
+ tip(lv===2?'可以一刀切到底，或者现在卖':'看清楚了，卖给老板吧');upd()}
+function drawBody(R){ctx.drawImage(P.img,R.x,R.y,R.w,R.h);if(P.winOn){if(P.winDirty)buildWin();ctx.save();ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=5*R.s;ctx.drawImage(P.wc,R.x,R.y,R.w,R.h);ctx.restore()}}
+function cutLine(R,u){const a=P.al,col=Math.min(a.w-1,u*a.w|0);if(a.top[col]<0)return;ctx.strokeStyle='rgba(230,240,225,.75)';ctx.lineWidth=2;ctx.beginPath();
+ ctx.moveTo(R.x+u*R.w,R.y+a.top[col]*R.s);ctx.lineTo(R.x+u*R.w,R.y+a.bot[col]*R.s);ctx.stroke()}
+function shadow(R,k=1){const g=ctx.createRadialGradient(W/2,R.y+R.h*.98,0,W/2,R.y+R.h*.98,R.w*.55*k);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,R.y+R.h*.8,W,R.h*.4)}
+function saw(cx,low,r,ang){ctx.save();ctx.translate(cx,low-r);ctx.rotate(ang);const g=ctx.createRadialGradient(0,0,r*.1,0,0,r);g.addColorStop(0,'#eee');g.addColorStop(.7,'#9aa');g.addColorStop(1,'#677');
+ ctx.fillStyle=g;ctx.beginPath();for(let i=0;i<48;i++){const a=i/48*Math.PI*2;ctx.lineTo(Math.cos(a)*r*(i%2?1:.96),Math.sin(a)*r*(i%2?1:.96))}ctx.fill();
+ ctx.fillStyle='#444';ctx.beginPath();ctx.arc(0,0,r*.12,0,7);ctx.fill();ctx.restore()}
+function frame(t){requestAnimationFrame(frame);if(!P||!W){return}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);const R=rectOf(t),now=performance.now();
+ if(P.phase==='face'||P.phase==='dust'){const k=P.faceS,FR={x:W/2-R.w*k/2,y:H*.52-R.h*k/2,w:R.w*k,h:R.h*k};shadow(FR,k);
+  ctx.drawImage(P.face.face,FR.x,FR.y,FR.w,FR.h);
+  if(P.phase==='dust'){if(P.spray){P.dust=Math.max(0,1-(now-P.spray)/900);if(!P.dust)reveal()}ctx.globalAlpha=P.dust;ctx.drawImage(P.face.dust,FR.x,FR.y,FR.w,FR.h);ctx.globalAlpha=1}
+  else{const sh=(now/2200%1)*1.6-.3,g=ctx.createLinearGradient(FR.x+FR.w*sh-40,0,FR.x+FR.w*sh+40,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(255,255,255,0)');
+   ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(W/2,H*.52,FR.w*.44,FR.h*.44,0,0,7);ctx.fill();ctx.restore()}}
+ else{shadow(R);const an=P.anim;
+  if(!an){ctx.save();ctx.beginPath();ctx.rect(R.x,0,R.w*P.trim,H);ctx.clip();drawBody(R);ctx.restore();if(P.trim<1)cutLine(R,P.trim)}
+  else{const p=(now-an.t0)/1000,cx=R.x+an.cut*R.w,sr=R.h*.9,low=R.y-20+clamp(p/1.3,0,1)*(R.h+40);
+   const sep=clamp((p-1.4)/.6,0,1),e=sep*sep;
+   ctx.save();ctx.beginPath();ctx.rect(R.x-W,0,cx-R.x+W,H);ctx.clip();ctx.translate(an.type==='full'?-e*R.w*.18:0,0);drawBody(R);ctx.restore();
+   ctx.save();ctx.beginPath();ctx.rect(cx,0,R.x+R.w*P.trim-cx,H);ctx.clip();ctx.globalAlpha=an.type==='edge'?1-e:1;ctx.translate(cx+e*R.w*(an.type==='edge'?.35:.18),R.y+R.h);ctx.rotate(e*(an.type==='edge'?.5:.08));ctx.translate(-cx,-R.y-R.h);drawBody(R);ctx.restore();
+   if(p<1.3){ctx.strokeStyle='rgba(30,20,10,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,R.y);ctx.lineTo(cx,Math.min(low,R.y+R.h));ctx.stroke();
+    saw(cx,low,sr,now/30);if(low>R.y&&low<R.y+R.h)for(let i=0;i<4;i++)P.parts.push({x:cx,y:low,sx:1,vx:rnd(-6,6),vy:rnd(-7,-1),l:rnd(12,25),c:i%2?'#ffd36a':'#fff3c0',s:rnd(1,2.2),gr:.3});
+    if(!an.hit&&low>R.y){an.hit=true;vib(30)}}
+   else if(p<1.7)saw(cx,R.y-20+(R.h+40)-(p-1.3)/.4*(R.h+60),sr,now/30);
+   if(p>2.1){const lv=an.type==='edge'?2:3,fi=lv===2?P.d[6]:P.d[7],cr=lv===2?(P.d[8]===1?1:0):P.d[8];
+    P.face=buildFace(fi,cr,lv===3&&P.d[9]);P.faceS=lv===2?.62:1;P.phase='dust';P.spray=0;P.dust=1;if(lv===2)P.trim=an.cut;
+    tip('👆 点一下，喷水看切面！');tone(400,800,.15,'triangle',.12)}}
+  if(P.light){const a=(now-P.light.t)/1000;if(a>2.4)P.light=null;else{const k=Math.min(1,a*6)*Math.min(1,(2.4-a)*2.5);
+   ctx.fillStyle=`rgba(0,0,0,${.55*k})`;ctx.fillRect(0,0,W,H);const lx=R.x+P.light.p.x*R.s,ly=R.y+P.light.p.y*R.s,rr=R.w*.38;
+   ctx.save();ctx.beginPath();ctx.rect(R.x,0,R.w*P.trim,H);ctx.clip();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=k;
+   const g=ctx.createRadialGradient(lx,ly,0,lx,ly,rr);g.addColorStop(0,'#fff');g.addColorStop(.12,P.light.c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lx,ly,rr,0,7);ctx.fill();ctx.restore()}}}
+ P.parts=P.parts.filter(q=>{q.vy+=q.gr||.2;q.x+=q.vx;q.y+=q.vy;q.l--;const x=q.img?R.x+q.x*R.s:q.x,y=q.img?R.y+q.y*R.s:q.y;if(q.img){q.vx*=.9}
+  ctx.fillStyle=q.c;ctx.fillRect(x,y,q.s*1.5,q.s*1.5);return q.l>0})}
+// ---------- 启动 ----------
+Promise.all([...IMG.stones.map(load),...IMG.faces.map(load)]).then(a=>{SI=a.slice(0,9);FI=a.slice(9);SA=SI.map(alphaInfo);$('homeStone').src=IMG.stones[5];home();requestAnimationFrame(frame)});
+</script>
+</body>
+</html>
