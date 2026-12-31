@@ -388,10 +388,9 @@ function spawnPart3D(pos,vel,col,life,kind='dust'){
 
 // ================= 核心 PBR + 次表面散射 + 多平面三维切割 GLSL 着色器 =================
 const VERT_SHADER=`
-precision highp float;
 uniform sampler2D uWinMap;
 uniform vec4 uCuts[4];
-uniform int uCutCnt;
+uniform float uCutCnt;
 varying vec3 vOrig;
 varying vec3 vPos;
 varying vec3 vWorld;
@@ -411,7 +410,7 @@ void main(){
   // 两次投影迭代确保多刀切边交角严丝合缝
   for(int pass=0;pass<2;pass++){
     for(int i=0;i<4;i++){
-      if(i<uCutCnt){
+      if(float(i)<uCutCnt-.5){
         vec3 cn=uCuts[i].xyz;
         float k=dot(p,cn)-uCuts[i].w;
         if(k>0.)p-=cn*k;
@@ -425,22 +424,21 @@ void main(){
 }`;
 
 const FRAG_SHADER=`
-precision highp float;
 uniform sampler2D uSkinTex,uWinMap,uTexWin,uTexEdge,uTexCore;
 uniform vec4 uCuts[4];
 uniform vec4 uCutWet;
-uniform int uCutCnt;
-uniform vec3 uSkinC1,uSkinC2,uFogCol,uSkinPar; // uSkinPar: x=bump, y=spec, z=skinIdx
-uniform vec3 uFeatDir,uTr; // uTr: win, edge, core translucency
+uniform float uCutCnt;
+uniform vec3 uSkinC1,uSkinC2,uFogCol,uSkinPar;
+uniform vec3 uFeatDir,uTr;
 uniform float uFeatCos;
 uniform vec3 uGlowWin,uGlowEdge,uGlowCore;
-uniform int uCrackType,uCotton;
+uniform float uCrackType,uCotton;
 uniform vec3 uCrackN;
 uniform float uCrackD;
-uniform vec4 uAim; // xyz=objNormal, w=d
-uniform float uAimMode; // 0=off, 1=edge, 2=full, 3=kerfDuringSaw
+uniform vec4 uAim;
+uniform float uAimMode;
 uniform float uKerfY;
-uniform vec3 uLightPos; // object-space flashlight pos
+uniform vec3 uLightPos,uCamObj;
 uniform float uLightOn,uLightInWin,uSkinTr;
 uniform float uTime;
 
@@ -468,16 +466,15 @@ vec3 triSkin(vec3 p){
   return texture2D(uSkinTex,p.yz*.48).rgb*b.x+texture2D(uSkinTex,p.xz*.48).rgb*b.y+texture2D(uSkinTex,p.xy*.48).rgb*b.z;
 }
 
-// 三维空间裂纹场：返回 x=裂纹暗线强度, y=裂面内反射银边高光
 vec2 evalCrack(vec3 p, float allowDeep){
   vec2 res=vec2(0.);
   float warp=(fbm3(p*4.2)-.5)*.11;
-  if(uCrackType==1){
+  if(abs(uCrackType-1.)<.5){
     float cf=dot(p,uCrackN)-uCrackD+warp;
     float line=1.-smoothstep(.002,.013,abs(cf));
     float glint=1.-smoothstep(.008,.020,abs(cf-.011));
     res=vec2(line,glint*.55);
-  }else if(uCrackType==2 && allowDeep>.5){
+  }else if(uCrackType>1.5 && allowDeep>.5){
     vec3 n2=normalize(cross(uCrackN,vec3(.35,.85,-.38)));
     float c1=dot(p,uCrackN)-uCrackD*.25+warp;
     float c2=dot(p,n2)+warp*.85;
@@ -489,11 +486,9 @@ vec2 evalCrack(vec3 p, float allowDeep){
   return res;
 }
 
-// 采样含折射视差、内外层过渡、雪花棉、湿润/干磨锯痕的真实玉肉
 vec3 renderJade(vec3 pObj, vec2 uv, vec2 pOff, float depthK, float wet, vec3 N, vec3 V, vec3 L, float isCutFace, out float outSpec){
   float nz=fbm3(pObj*3.4);
   float featW=smoothstep(uFeatCos-.18,uFeatCos+.14,dot(normalize(pObj),uFeatDir)+(nz-.5)*.16);
-  // 浅层窗口 vs 切面深浅芯过渡 (depthK: 0=外皮边缘, >0.17=深入石芯!)
   float coreW=isCutFace>.5 ? smoothstep(.11,.26,depthK+(nz-.5)*.05) : 0.;
 
   vec3 wS=texture2D(uTexWin,uv).rgb, wD=texture2D(uTexWin,uv+pOff).rgb;
@@ -504,22 +499,18 @@ vec3 renderJade(vec3 pObj, vec2 uv, vec2 pOff, float depthK, float wet, vec3 N, 
   float tr=mix(trOuter,uTr.z,coreW);
   vec3 glowCol=mix(mix(uGlowEdge,uGlowWin,featW),uGlowCore,coreW);
 
-  // 双层折射景深混合
   vec3 outerCol=mix(mix(eS,eD*1.08,.48*uTr.y), mix(wS,wD*1.08,.50*uTr.x), featW);
   vec3 coreCol=mix(cS,cD*1.10,.54*uTr.z);
   vec3 jCol=mix(outerCol,coreCol,coreW);
 
-  // 粗种豆底晶体颗粒闪光 (翠性苍蝇翅)
   float fly=pow(hash3(floor(pObj*68.)),14.)*(1.-tr)*.32;
   jCol+=fly;
 
-  // 雪花棉 (内层视差立体云絮)
-  if(uCotton==1 && (isCutFace>.5 || tr>.5)){
+  if(uCotton>.5 && (isCutFace>.5 || tr>.5)){
     float ct=smoothstep(.64,.83,fbm3((pObj+vec3(pOff,0.)*1.6)*6.5));
     jCol=mix(jCol,vec3(.95,.97,.98),ct*(isCutFace>.5?.52:.28));
   }
 
-  // 切面外圈天然风化雾层 + 皮壳切沿
   if(isCutFace>.5){
     float fogMask=1.-smoothstep(.020,.082,depthK+(nz-.5)*.022);
     float rindMask=1.-smoothstep(.0,.022,depthK+(nz-.5)*.008);
@@ -530,25 +521,21 @@ vec3 renderJade(vec3 pObj, vec2 uv, vec2 pOff, float depthK, float wet, vec3 N, 
     tr*=(1.-rindMask*.9);
   }
 
-  // 三维空间裂纹渲染
   vec2 crk=evalCrack(pObj, isCutFace);
   jCol+=vec3(.92,.95,.90)*crk.y*wet;
   jCol=mix(jCol,vec3(.07,.04,.02),crk.x*(.55+.40*wet));
 
-  // 干磨白灰石粉 & 弧形锯片纹 vs 喷水湿润水头！
   float sawArc=sin(length(uv-vec2(-.45,.52))*210.)*.5+.5;
   float grind=sin((uv.x*1.4+uv.y)*240.)*.5+.5;
   float marks=isCutFace>.5 ? sawArc : grind;
   vec3 dryCol=mix(jCol*.75+vec3(.22), vec3(.78,.76,.71)+marks*.07, .74);
   vec3 wetCol=jCol*(1.05+.18*tr);
-  // 玉肉内部莹光感
   float fres=pow(1.-max(0.,dot(N,V)),4.);
   wetCol+=glowCol*(tr*tr*.14 + fres*tr*.18);
 
   vec3 base=mix(dryCol,wetCol,wet);
   float diff=max(0.,dot(N,L));
   vec3 H=normalize(L+V);
-  // 湿润双层高光：锐利水膜镜面反射 + 温润油脂光泽
   float spSharp=pow(max(0.,dot(N,H)),110.)*(.88*wet)*(.35+.65*tr);
   float spSoft=pow(max(0.,dot(N,H)),22.)*(.22*wet+.05);
   outSpec=spSharp+spSoft+fres*.22*wet;
@@ -562,11 +549,10 @@ void main(){
   vec3 L=normalize(vec3(-.52,.78,.56));
   vec3 L2=normalize(vec3(.65,.32,-.58));
 
-  // 判断当前片元是否位于某一个三维切割平面上
   int hitPlane=-1;
   float hitK=0.;
   for(int i=0;i<4;i++){
-    if(i<uCutCnt){
+    if(float(i)<uCutCnt-.5){
       float kOrig=dot(vOrig,uCuts[i].xyz)-uCuts[i].w;
       float dPl=abs(dot(vPos,uCuts[i].xyz)-uCuts[i].w);
       if(kOrig>.0004 && dPl<.0035){
@@ -588,25 +574,20 @@ void main(){
     vec3 up=abs(cn.y)<.92?vec3(0,1,0):vec3(1,0,0);
     vec3 t1=normalize(cross(up,cn)),t2=cross(cn,t1);
     vec2 uv=vec2(dot(vPos,t1),dot(vPos,t2))*.46+.5;
-    // 世界空间切向用于折射视差计算
-    vec3 wt1=normalize((modelMatrix*vec4(t1,0.)).xyz);
-    vec3 wt2=normalize((modelMatrix*vec4(t2,0.)).xyz);
-    vec3 Rin=refract(-V,N,.60);
-    vec2 pOff=vec2(dot(Rin,wt1),dot(Rin,wt2))*.075;
-    // 水波扩散前沿特效
+    vec3 Vobj=normalize(uCamObj-vPos);
+    vec3 Rin=refract(-Vobj,cn,.60);
+    vec2 pOff=vec2(dot(Rin,t1),dot(Rin,t2))*.075;
     float wave=smoothstep(1.-cwet*1.35, 1.-cwet*1.35+.28, 1.-length(uv-.5)*.9);
     float wetLocal=clamp(cwet<.02?0.:(cwet>.98?1.:wave),0.,1.);
     float sp;
     col=renderJade(vPos,uv,pOff,hitK,wetLocal,N,V,L,1.,sp);
   }else{
-    // 原石外表面（含粗糙天然皮壳 + 蟒带/松花/皮裂 + 雕刻凹陷窗口！）
     vec2 wuv=dirToUV(vOrig);
-    vec2 wm=texture2D(uWinMap,wuv).rg; // r=打磨深度, g=喷水湿度
+    vec2 wm=texture2D(uWinMap,wuv).rg;
     vec3 skTex=triSkin(vOrig);
     float grain=dot(skTex,vec3(.333));
     float macro=fbm3(vOrig*2.8);
 
-    // 9种天然皮壳色彩与特征（5=凸起白黄蟒带，6=翠绿松花点，7=灰裂皮深沟）
     vec3 skCol=mix(uSkinC2,uSkinC1,clamp(grain*1.15+(macro-.5)*.35,0.,1.));
     if(abs(uSkinPar.z-5.)<.5){
       float belt=exp(-pow((dot(normalize(vOrig),uFeatDir)-.15)*5.5,2.));
@@ -614,12 +595,11 @@ void main(){
     }else if(abs(uSkinPar.z-6.)<.5){
       float moss=smoothstep(.66,.78,fbm3(vOrig*9.5))*smoothstep(uFeatCos-.25,uFeatCos+.2,dot(normalize(vOrig),uFeatDir));
       skCol=mix(skCol,vec3(.16,.54,.24),moss*.85);
-    }else if(abs(uSkinPar.z-7.)<.5 || uCrackType==1){
+    }else if(abs(uSkinPar.z-7.)<.5 || abs(uCrackType-1.)<.5){
       vec2 sc=evalCrack(vOrig, uSkinPar.z>6.5?1.:0.);
       skCol=mix(skCol,vec3(.08,.06,.05),sc.x*.85);
     }
 
-    // 屏幕空间微凹凸法线 (真实翻砂颗粒立体触感！)
     float hMap=grain*uSkinPar.x;
     vec3 r1=cross(py,N),r2=cross(N,px);float det=dot(px,r1);
     vec3 Nskin=normalize(abs(det)*N-sign(det)*.034*(dFdx(hMap)*r1+dFdy(hMap)*r2));
@@ -630,14 +610,13 @@ void main(){
     vec3 skinLit=skCol*(.22+.96*df1+.22*df2)+vec3(1.,.96,.88)*spSkin+skCol*rim*.22;
 
     if(wm.r>.06){
-      // 雕刻窗口：外圈白灰砂轮磨砂坡口 + 内部凹凸真实玉肉！
-      vec3 up=abs(vPos.y)<.9?vec3(0,1,0):vec3(1,0,0);
-      vec3 t1=normalize(cross(up,normalize(vPos))),t2=cross(normalize(vPos),t1);
+      vec3 nObj=normalize(vPos);
+      vec3 up=abs(nObj.y)<.9?vec3(0,1,0):vec3(1,0,0);
+      vec3 t1=normalize(cross(up,nObj)),t2=cross(nObj,t1);
       vec2 jessero=vec2(dot(vPos,t1),dot(vPos,t2))*.52+.5;
-      vec3 wt1=normalize((modelMatrix*vec4(t1,0.)).xyz);
-      vec3 wt2=normalize((modelMatrix*vec4(t2,0.)).xyz);
-      vec3 Rin=refract(-V,N,.60);
-      vec2 pOff=vec2(dot(Rin,wt1),dot(Rin,wt2))*.07;
+      vec3 Vobj=normalize(uCamObj-vPos);
+      vec3 Rin=refract(-Vobj,nObj,.60);
+      vec2 pOff=vec2(dot(Rin,t1),dot(Rin,t2))*.07;
       float sp;
       vec3 jLit=renderJade(vPos,jessero,pOff,0.,wm.g,N,V,L,0.,sp);
       // 砂轮磨皮白灰坡口圈 (.08 ~ .45)
@@ -682,11 +661,11 @@ void main(){
 
     // 真实赌石“阻光效应”：光线穿过三维裂面时被强烈截断！
     float block=1.;
-    if(uCrackType==1){
+    if(abs(uCrackType-1.)<.5){
       float sL=dot(uLightPos,uCrackN)-uCrackD;
       float sP=dot(vPos,uCrackN)-uCrackD;
       if(sL*sP<0.)block=.14;
-    }else if(uCrackType==2 && (uLightInWin>.5 || d3>.22)){
+    }else if(uCrackType>1.5 && (uLightInWin>.5 || d3>.22)){
       float sL=dot(uLightPos,uCrackN)-uCrackD*.25;
       float sP=dot(vPos,uCrackN)-uCrackD*.25;
       if(sL*sP<0.)block=.22;
@@ -792,7 +771,7 @@ function home(){
   $('hBest').textContent=r[0]?yen(r[0].score)+'（'+r[0].name+'）':'暂无纪录';
   $('hDex').textContent=Object.keys(store.get('ydks_dex',{})).length+'/30';
 }
-$('bStart').onclick=()=>{A();startGame()};
+$('bStart').onclick=()=>{if(!skin3DTex||jadeTexs.length<12){toast('3D材质加载中，请稍候…');return}A();startGame()};
 $('bRank').onclick=showRank;
 $('bDex').onclick=()=>{
   const dx=store.get('ydks_dex',{});
@@ -846,19 +825,17 @@ function nextRound(){
   if(!can)modal('<h3>本金不足</h3><p>摊位上的原石都买不起了，提前收摊结算！</p>',[['看战绩结算',endGame]]);
 }
 
-// 创建原石 ShaderMaterial 实例
-function makeStoneMat(uniBase){
+// 创建原石 ShaderMaterial 实例（保留贴图引用，绝不 clone Texture 导致 GPU 未上传！）
+function makeStoneMat(uniBase,direct=false){
+  if(direct)return new T.ShaderMaterial({uniforms:uniBase,vertexShader:VERT_SHADER,fragmentShader:FRAG_SHADER});
   const u={};
   for(const k in uniBase){
     const val=uniBase[k].value;
-    if(Array.isArray(val))u[k]={value:val.map(v=>v.clone?v.clone():v)};
-    else if(val&&val.clone)u[k]={value:val.clone()};
+    if(Array.isArray(val))u[k]={value:val.map(v=>(v&&!v.isTexture&&v.clone)?v.clone():v)};
+    else if(val&&!val.isTexture&&val.clone)u[k]={value:val.clone()};
     else u[k]={value:val};
   }
-  return new T.ShaderMaterial({
-    uniforms:u,vertexShader:VERT_SHADER,fragmentShader:FRAG_SHADER,
-    extensions:{derivatives:true}
-  });
+  return new T.ShaderMaterial({uniforms:u,vertexShader:VERT_SHADER,fragmentShader:FRAG_SHADER});
 }
 
 function buy(id){
@@ -869,23 +846,20 @@ function buy(id){
 
   const R=prng(id*7919+137);R();
   const geo=buildBoulderGeometry(id+1,d[2]);
-  // 采样 600 个内部体素点用于精确计算任意三维切刀后的剩余重量与切除比例！
   const pos=geo.attributes.position,samples=[];
   for(let i=0;i<pos.count;i+=Math.max(1,(pos.count/450)|0)){
     const vx=pos.getX(i),vy=pos.getY(i),vz=pos.getZ(i);
     for(const sc of[.42,.74,.96])samples.push(V3(vx*sc,vy*sc,vz*sc));
   }
 
-  // 球面开窗贴图 (512x256: R=打磨深度, G=喷水湿度)
   const winCv=document.createElement('canvas');winCv.width=512;winCv.height=256;
   const winCtx=winCv.getContext('2d');winCtx.fillStyle='#000';winCtx.fillRect(0,0,512,256);
   const winTex=new T.CanvasTexture(winCv);
   winTex.wrapS=T.RepeatWrapping;winTex.wrapT=T.ClampToEdgeWrapping;
+  winTex.needsUpdate=true;
 
-  // 特征色带方向 (默认朝向正面偏微侧，方便玩家转石寻找)
   const featDir=V3((R()-.5)*.7,(R()-.5)*.45,.85).normalize();
-  const featCos=d[5]===d[6]?-1.2:.38; // d[5]===d[6] 时全身皮下一致
-  // 边裂三维平面 (例如位于右侧或左侧约 0.56 处)
+  const featCos=d[5]===d[6]?-1.2:.38;
   const cSign=R()<.5?1:-1;
   const crackN=V3(cSign*(.85+R()*.15),(R()-.5)*.3,(R()-.5)*.3).normalize();
   const crackD=d[8]===1?(.46+R()*.10):.05;
@@ -904,11 +878,11 @@ function buy(id){
     uCrackType:{value:d[8]},uCotton:{value:d[9]},
     uCrackN:{value:crackN},uCrackD:{value:crackD},
     uAim:{value:new T.Vector4(1,0,0,0)},uAimMode:{value:0},uKerfY:{value:99},
-    uLightPos:{value:V3(0,0,1)},uLightOn:{value:0},uLightInWin:{value:0},uSkinTr:{value:sk[3]},
+    uLightPos:{value:V3(0,0,1)},uCamObj:{value:V3(0,1.65,7.2)},uLightOn:{value:0},uLightInWin:{value:0},uSkinTr:{value:sk[3]},
     uTime:{value:0}
   };
 
-  const mat=makeStoneMat(uni);
+  const mat=makeStoneMat(uni,true);
   const mesh=new T.Mesh(geo,mat);
   mesh.position.set(0,-.22,0);
   scene.add(mesh);
@@ -1724,7 +1698,11 @@ ren.setAnimationLoop(t=>{
 
   if(P){
     P.uni.uTime.value=t/1000;
-    if(P.half2)P.half2.material.uniforms.uTime.value=t/1000;
+    P.uni.uCamObj.value.copy(cam.position);P.mesh.worldToLocal(P.uni.uCamObj.value);
+    if(P.half2){
+      P.half2.material.uniforms.uTime.value=t/1000;
+      P.half2.material.uniforms.uCamObj.value.copy(cam.position);P.half2.worldToLocal(P.half2.material.uniforms.uCamObj.value);
+    }
 
     // 1. 强光手电 3.2s 自动渐隐
     if(P.lightT0){
