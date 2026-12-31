@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一刀开石</title>
+<meta name="claude:search" content="一刀开石是单击玩的 3D 开石小游戏。先打灯观察原石，再一刀刀切开，见好就收，切裂清零。">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%}
+body{background:#050506;display:flex;justify-content:center;font-family:system-ui,"PingFang SC",sans-serif;font-weight:800;color:#f6e7c1;text-align:center}
+#s{position:relative;width:100%;max-width:470px;height:100%;overflow:hidden;user-select:none;touch-action:manipulation;background:radial-gradient(ellipse 60% 16% at 50% 62%,#3a3128,#0000),radial-gradient(ellipse 80% 55% at 50% 30%,#2a2622,#0b0a0b 60%,#030304)}
+#s>*{position:absolute}
+canvas{left:0;top:0;pointer-events:none}
+#hud{top:5%;left:0;right:0;pointer-events:none}
+#score{font-size:58px;line-height:1.1;text-shadow:0 0 24px #e8b85088}
+#grade{font-size:20px;letter-spacing:4px}
+#msg{top:65%;left:0;right:0;font-size:16px;pointer-events:none;text-shadow:0 2px 4px #000}
+#btns{left:7%;right:15%;top:71%;display:flex;gap:12px}
+button{flex:1;font:800 19px system-ui,"PingFang SC",sans-serif;padding:15px 0;border-radius:40px;border:1px solid #f3d389;color:#2a1b05;background:linear-gradient(#ffe9ac,#d5a23c);box-shadow:0 6px 0 #6d4c13}
+button.g{color:#f6e7c1;background:#211d18;box-shadow:0 6px 0 #000}
+button:disabled{opacity:.3}
+#blade{top:14%;height:46%;left:50%;width:3px;background:#fff;box-shadow:0 0 18px 6px #ffd978;opacity:0;pointer-events:none}
+#f{inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="s"><div id="hud"><div id="score"></div><div id="grade"></div></div><div id="msg"></div><div id="btns"><button id="cut">下刀</button><button id="take" class="g">收下</button></div><div id="blade"></div><div id="f"></div></main>
+<script src="three.min.js"></script>
+<script src="assets.js"></script>
+<script>
+const T=THREE,$=id=>document.getElementById(id),S=$('s'),V=(x,y,z)=>new T.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a);
+const ren=new T.WebGLRenderer({alpha:true,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2.5));S.prepend(ren.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,50);cam.position.set(0,1.1,9.6);cam.lookAt(0,-.3,0);
+function size(){const w=S.clientWidth,h=S.clientHeight;cam.aspect=w/h;cam.updateProjectionMatrix();ren.setSize(w,h)}
+addEventListener('resize',size);size();
+const load=s=>new Promise(ok=>new T.TextureLoader().load(s,t=>{t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.anisotropy=8;ok(t)}));
+const N=V(.75,.22,.62).normalize();
+const uni={skin:{value:null},jade:{value:null},d:{value:2},side:{value:1},q:{value:4},lp:{value:V(0,0,9)},lit:{value:0},glow:{value:0},time:{value:0}};
+const vs=`uniform float d,side;varying vec3 o,w;void main(){o=position;vec3 p=position;float k=dot(p,vec3(${N.x},${N.y},${N.z}))-d;if(k*side>0.)p-=vec3(${N.x},${N.y},${N.z})*k;vec4 m=modelMatrix*vec4(p,1.);w=m.xyz;gl_Position=projectionMatrix*viewMatrix*m;}`;
+const fs=`uniform sampler2D skin,jade;uniform float d,side,q,lit,glow,time;uniform vec3 lp;varying vec3 o,w;
+void main(){vec3 n0=vec3(${N.x},${N.y},${N.z});float k=dot(o,n0)-d;bool face=k*side>0.;
+vec3 px=dFdx(w),py=dFdy(w),n=normalize(cross(px,py)),V=normalize(cameraPosition-w),L=normalize(vec3(-.55,.8,.55));
+vec3 col;float spec;
+if(face){vec3 a=normalize(cross(vec3(0,1,0),n0)),b=cross(n0,a);vec3 p=o-n0*k;vec2 uv=vec2(dot(p,a),dot(p,b));
+ vec3 j=texture2D(jade,uv*.42+.5).rgb;float l=dot(j,vec3(.3,.59,.11)),g=q/4.;
+ vec3 pale=mix(vec3(l)*vec3(.95,1.08,.96)+.22,j*1.35+.12,g);col=mix(pale,j*1.12,g*g);
+ float grain=fract(sin(dot(floor(uv*55.),vec2(12.9,78.2)))*4375.5);col+=(grain-.5)*.22*(1.-g);
+ float rim=smoothstep(.78,1.,length(uv)/max(.2,sqrt(max(0.,1.25-d*d))));col=mix(col,vec3(.78,.68,.45),rim*.8);
+ spec=pow(max(0.,dot(reflect(-L,n),V)),24.)*(.35+.6*g);
+ col=col*(.55+.42*max(0.,dot(n,L))+.08*g)+spec+j*g*g*.08;}
+else{vec3 m=pow(abs(normalize(o)),vec3(4.));m/=m.x+m.y+m.z;
+ col=texture2D(skin,o.yz*.4).rgb*m.x+texture2D(skin,o.xz*.4).rgb*m.y+texture2D(skin,o.xy*.4).rgb*m.z;
+ float h=dot(col,vec3(.33));vec3 r1=cross(py,n),r2=cross(n,px);float det=dot(px,r1);
+ n=normalize(abs(det)*n-sign(det)*.028*(dFdx(h)*r1+dFdy(h)*r2));
+ float df=max(0.,dot(n,L));spec=pow(max(0.,dot(reflect(-L,n),V)),10.)*.12;
+ col*=.2+1.05*df+.18*max(0.,dot(n,vec3(.8,0,.2)));col+=spec+pow(1.-max(0.,dot(n,V)),3.)*vec3(.22,.16,.08);}
+if(lit>0.){float r=distance(w,lp);float vein=texture2D(jade,o.xy*.6+o.z*.3).g;
+ vec3 gc=mix(vec3(1.,.55,.12),vec3(.25,1.,.3),glow);
+ col+=lit*(gc*exp(-r*r*3.2)*(.55+vein*(face?.4:1.1))+vec3(1.,.95,.8)*exp(-r*r*40.));}
+gl_FragColor=vec4(col,1.);}`;
+const geo=new T.IcosahedronGeometry(1,64),P=geo.attributes.position;
+const noise=(x,y,z)=>Math.sin(x*2.3+y*1.1)*Math.sin(y*2.7+z*1.3)*Math.sin(z*2.1+x*1.7);
+for(let i=0;i<P.count;i++){const p=V().fromBufferAttribute(P,i);const r=1+.2*noise(p.x*1.2,p.y*1.2,p.z*1.2)+.07*noise(p.x*3.5+2,p.y*3.5,p.z*3.5)+.018*noise(p.x*13,p.y*13,p.z*13);p.multiplyScalar(r);P.setXYZ(i,p.x*1.12,p.y*.94,p.z)}
+const mat=new T.ShaderMaterial({uniforms:uni,vertexShader:vs,fragmentShader:fs});
+const stone=new T.Mesh(geo,mat);scene.add(stone);
+const GR=['原石','豆种','糯种','冰种','玻璃种','帝王绿'],PT=[0,10,25,60,150,400],RISK=[0,.15,.3,.45,.65],DEPTH=[2,.78,.6,.42,.24,.06];
+let cuts,score,state,crackAt,lights,hint,spin=0,piece=null,bits=[],anim=null,litT=0,best=0,ac;
+try{best=+localStorage.getItem('stone1')||0}catch(e){}
+function tone(f,to,t,type='sine',v=.2){try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),c=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,c);o.frequency.exponentialRampToValueAtTime(to,c+t);g.gain.setValueAtTime(v,c);g.gain.exponentialRampToValueAtTime(.001,c+t);o.connect(g).connect(ac.destination);o.start();o.stop(c+t)}catch(e){}}
+function ui(m){$('score').textContent=score;$('grade').textContent=GR[cuts];if(m!==undefined)$('msg').textContent=m;
+  const over=state==='over';$('cut').textContent=over?'换一块石头':cuts?'再切一刀':'下刀';$('cut').disabled=state==='cut';$('take').disabled=state!=='play'||!cuts}
+function reset(){cuts=score=0;state='play';crackAt=6;for(let c=1;c<=5;c++)if(Math.random()<RISK[c-1]){crackAt=c;break}
+  const real=(crackAt-1)/5;hint=Math.random()<.7?real:Math.random();lights=3;litT=0;uni.d.value=2;uni.q.value=0;stone.visible=true;
+  if(piece){scene.remove(piece);piece=null}ui('点石头打灯，看准了再下刀（还能照 3 次）')}
+$('cut').onclick=()=>{
+  if(state==='over'){reset();return}if(state!=='play'||cuts>=5)return;
+  state='cut';litT=0;const q=new T.Quaternion().setFromUnitVectors(N,V(.28,.22,1).normalize());
+  anim={t:performance.now(),from:stone.quaternion.clone(),to:q,done:false,hit:false};ui('……');tone(90,60,.9,'sawtooth',.12);
+};
+$('take').onclick=()=>{if(state!=='play'||!cuts)return;state='over';best=Math.max(best,score);try{localStorage.setItem('stone1',best)}catch(e){}
+  tone(660,1320,.35,'triangle');ui('收下'+GR[cuts]+'！'+(cuts>=5?'到顶了！':crackAt===cuts+1?'再切就裂，躲过一劫':'可惜，下一刀本来不裂')+'　最高 '+best)};
+function impact(){
+  cuts++;$('f').style.opacity=1;tone(1800,200,.18,'square',.25);navigator.vibrate?.(40);
+  if(cuts===crackAt){state='over';score=0;stone.visible=false;tone(160,40,.7,'sawtooth',.4);
+    for(let i=0;i<90;i++){const m=new T.Mesh(new T.TetrahedronGeometry(rnd(.05,.24)),new T.MeshBasicMaterial({color:['#8a6d25','#b8933c','#2f6b45','#5c4716'][i%4]}));m.position.set(rnd(-.8,.8),rnd(-.6,.6),rnd(-.5,.8));scene.add(m);bits.push({m,v:m.position.clone().multiplyScalar(rnd(.05,.14)).add(V(0,.03,0)),t:90})}
+    ui('裂了！分数清零');return}
+  uni.d.value=DEPTH[cuts];uni.q.value=cuts-1;score=PT[cuts];state='play';
+  const pu={...uni,d:{value:DEPTH[cuts]},side:{value:-1},lit:{value:0}};
+  if(piece)scene.remove(piece);piece=new T.Mesh(geo,new T.ShaderMaterial({uniforms:pu,vertexShader:vs,fragmentShader:fs}));piece.quaternion.copy(stone.quaternion);scene.add(piece);piece.userData={v:V(.05,.035,.02),t:0};
+  tone(500+cuts*180,1200+cuts*250,.4,'triangle');ui(cuts>=5?'帝王绿！快收下':'出'+GR[cuts]+'了！收下，还是再切？')}
+const ray=new T.Raycaster();
+S.addEventListener('pointerdown',e=>{
+  if(e.target.tagName==='BUTTON'||state!=='play')return;
+  const b=ren.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);
+  const h=ray.intersectObject(stone)[0];
+  if(!h){spin+=3.14;return}
+  if(!lights){ui('手电没电了，凭感觉吧');return}
+  lights--;litT=performance.now();uni.lp.value.copy(h.point);uni.glow.value=Math.max(0,Math.min(1,hint+rnd(-.12,.12)));tone(900,900,.06,'square',.1);
+  ui((uni.glow.value>.6?'灯下透绿，有货的样子':uni.glow.value>.3?'有点水头，不好说':'发黄发闷，悬')+'（还能照 '+lights+' 次）');
+});
+let last=0;
+ren.setAnimationLoop(t=>{
+  const dt=Math.min(3,(t-last)/16.7||1);last=t;const now=performance.now(),a=litT?(now-litT)/1000:9;
+  uni.lit.value=a<2.6?Math.min(1,a*8)*Math.min(1,(2.6-a)*3):0;uni.time.value=t/1000;
+  stone.position.y=Math.sin(t/900)*.04;
+  if(anim){const p=(now-anim.t)/1000,e=Math.min(1,p/.55);stone.quaternion.slerpQuaternions(anim.from,anim.to,e*e*(3-2*e));
+    const bl=$('blade');bl.style.opacity=p>.6&&p<1.15?1:0;bl.style.transform='translateX(36px) scaleY('+Math.min(1,Math.max(0,(p-.6)*3))+')';
+    if(p>1.15&&!anim.hit){anim.hit=true;impact()}if(p>3)anim=null}
+  else if(uni.lit.value===0){const s=(state==='play'&&!cuts)?.006:0;let turn=s*dt;if(spin>0){const x=Math.min(spin,.12*dt);turn+=x;spin-=x}
+    stone.rotateOnWorldAxis(V(0,1,0),turn);if(cuts&&state!=='cut'&&!spin)stone.rotateOnWorldAxis(V(0,1,0),Math.cos(t/900)*.003*dt)}
+  if(piece){const u=piece.userData;u.t+=dt;piece.position.addScaledVector(u.v,dt);u.v.y-=.004*dt;piece.rotateX(.03*dt);if(u.t>80){scene.remove(piece);piece=null}}
+  bits=bits.filter(b=>{b.v.y-=.004*dt;b.m.position.addScaledVector(b.v,dt);b.m.rotation.x+=.1;if((b.t-=dt)>0)return true;scene.remove(b.m);return false});
+  const f=$('f');if(f.style.opacity>0)f.style.opacity=Math.max(0,f.style.opacity-.09*dt);
+  ren.render(scene,cam);
+});
+Promise.all([load(ASSETS.skin),load(ASSETS.jade)]).then(([a,b])=>{uni.skin.value=a;uni.jade.value=b;reset()});
+</script>
+</body>
+</html>
