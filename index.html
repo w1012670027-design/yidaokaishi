@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>一刀开石 · 瑞丽赌石</title>
+<title>一刀开石 · 3D 瑞丽赌石</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{height:100%;background:#0a0705;color:#f5e9d3;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow:hidden}
+html,body{height:100%;background:#080604;color:#f5e9d3;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow:hidden}
 #app{position:relative;max-width:480px;height:100%;margin:0 auto;overflow:hidden;
- background:radial-gradient(ellipse at 50% 18%,rgba(255,196,118,.22),transparent 58%),
- radial-gradient(ellipse at 50% 105%,rgba(0,0,0,.88),transparent 65%),
- linear-gradient(180deg,#1c120a 0%,#26180d 45%,#180f08 100%)}
+ background:radial-gradient(ellipse at 50% 24%,rgba(255,198,118,.18),transparent 58%),
+ radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.92),transparent 65%),
+ linear-gradient(180deg,#150e08 0%,#21150c 48%,#110a05 100%)}
 .view{position:absolute;inset:0;display:none;flex-direction:column}.view.on{display:flex}
-button{font:inherit;color:#261604;border:0;border-radius:12px;padding:11px 13px;font-weight:800;font-size:15px;
+button{font:inherit;color:#261604;border:0;border-radius:12px;padding:11px 12px;font-weight:800;font-size:14.5px;
  background:linear-gradient(180deg,#fff0c2 0%,#e6b455 55%,#c88d28 100%);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #6e4210,0 6px 14px rgba(0,0,0,.5);cursor:pointer;transition:transform .08s,filter .15s}
 button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #6e4210}
-button:disabled{filter:grayscale(.95) brightness(.52);pointer-events:none}
+button:disabled{filter:grayscale(.95) brightness(.5);pointer-events:none}
 button.on{background:linear-gradient(180deg,#d4ffe0 0%,#45c973 55%,#23964c 100%);color:#062912;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #13572b,0 0 14px rgba(70,220,120,.45)}
 button.sell{background:linear-gradient(180deg,#ffc2b2 0%,#e35336 52%,#b83018 100%);color:#fff;text-shadow:0 1px 1px rgba(90,10,0,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #6b1808,0 6px 14px rgba(0,0,0,.5)}
 button.sec{background:linear-gradient(180deg,#4d3823,#332314);color:#f3dfc1;border:1px solid rgba(255,215,145,.28);box-shadow:0 3px 0 #170e07,0 5px 12px rgba(0,0,0,.4)}
+
 #home{align-items:center;justify-content:center;gap:15px;padding:24px;text-align:center;
  background:radial-gradient(circle at 50% 28%,rgba(255,205,115,.22),transparent 55%)}
 #home h1{font-size:54px;letter-spacing:8px;color:#ffe094;text-shadow:0 0 28px rgba(255,185,70,.55),0 4px 0 #5e340c,0 8px 20px rgba(0,0,0,.8)}
-.sub{color:#dfc69e;letter-spacing:4px;font-size:14px}
+.sub{color:#dfc69e;letter-spacing:3px;font-size:14px}
 .best{font-size:14px;background:rgba(0,0,0,.38);padding:6px 16px;border-radius:20px;border:1px solid rgba(255,214,140,.2)}.best b{color:#7dffa4;font-size:18px}
 .big{font-size:21px;padding:15px 54px;border-radius:16px;letter-spacing:2px}
 .row{display:flex;gap:12px}
-.rule{font-size:12.5px;color:#cbb798;line-height:1.75;max-width:325px}
+.rule{font-size:12.5px;color:#cbb798;line-height:1.75;max-width:330px}
 #homeStone{width:185px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.8));animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px) rotate(1.8deg)}}
 
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));
- background:linear-gradient(180deg,rgba(0,0,0,.68),rgba(0,0,0,.35));border-bottom:1px solid rgba(255,210,130,.14);font-size:14.5px;z-index:3}
+ background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.35));border-bottom:1px solid rgba(255,210,130,.14);font-size:14.5px;z-index:4}
 header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min-width:76px;text-align:right}
 
 #shop{flex:1;overflow:auto;padding:10px 12px 22px;display:none;flex-direction:column;gap:10px}
 #shop h2{text-align:center;font-size:17px;color:#ffd98a;margin:4px 0;letter-spacing:1px}
-.card{display:flex;gap:11px;align-items:center;background:linear-gradient(135deg,rgba(52,35,20,.82),rgba(24,15,8,.92));
+.card{display:flex;gap:11px;align-items:center;background:linear-gradient(135deg,rgba(52,35,20,.84),rgba(24,15,8,.94));
  border:1px solid rgba(255,210,140,.24);border-radius:15px;padding:11px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .card img{width:96px;height:82px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.75))}
 .card .t{flex:1;font-size:12.5px;line-height:1.55}.card .t b{font-size:16px;color:#ffe6b0}
@@ -47,44 +48,45 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
 .card button{padding:10px 11px;font-size:14px;white-space:nowrap;min-width:78px}
 
 #play{flex:1;display:none;flex-direction:column;min-height:0}
-#stage{position:relative;flex:1;min-height:0}
-#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-#info{position:absolute;left:12px;top:8px;right:120px;font-size:12.5px;line-height:1.5;pointer-events:none;text-shadow:0 1px 4px #000}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;display:block}
+#info{position:absolute;left:12px;top:8px;right:105px;font-size:12.5px;line-height:1.5;pointer-events:none;text-shadow:0 1px 4px #000;z-index:4}
 #info b{font-size:16px;color:#ffe5ad}
-#sides{position:absolute;right:10px;top:8px;display:flex;gap:4px;z-index:4}
-#sides span{padding:4px 7px;border-radius:8px;background:rgba(0,0,0,.52);border:1px solid rgba(255,215,145,.25);font-size:11.5px;color:#d9c5a3;cursor:pointer;position:relative}
-#sides span.on{background:rgba(235,176,72,.9);color:#241302;font-weight:800;border-color:#ffe7a8}
-#sides span.dot::after{content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:#5dff95;box-shadow:0 0 4px #5dff95}
+#camtools{position:absolute;right:10px;top:8px;display:flex;gap:5px;z-index:5}
+#camtools button{padding:5px 9px;font-size:12px;border-radius:9px}
 
-#cutbar{position:absolute;left:50%;top:50px;transform:translateX(-50%);display:none;gap:5px;z-index:5;background:rgba(15,10,6,.82);
- padding:5px 7px;border-radius:12px;border:1px solid rgba(255,205,130,.3);backdrop-filter:blur(4px);white-space:nowrap}
+#cutbar{position:absolute;left:50%;top:50px;transform:translateX(-50%);display:none;gap:5px;z-index:6;background:rgba(15,10,6,.86);
+ padding:5px 8px;border-radius:12px;border:1px solid rgba(255,205,130,.32);backdrop-filter:blur(4px);white-space:nowrap}
 #cutbar.on{display:flex;align-items:center}
 #cutbar span{font-size:11.5px;color:#e5cfa8;margin-right:2px}
 #cutbar button{padding:5px 9px;font-size:12px;border-radius:8px;box-shadow:none}
 #cutbar button.go{background:linear-gradient(180deg,#b8ffd0,#2fb862);color:#04240e}
+#cutlbl{position:absolute;left:50%;top:90px;transform:translateX(-50%);background:rgba(22,10,6,.88);border:1px solid #ff5c4a;
+ color:#ffd9d0;font-size:12px;font-weight:700;padding:3px 11px;border-radius:12px;z-index:5;display:none;pointer-events:none}
+#cutlbl.on{display:block}
 
 #tip{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:13px;color:#fff5e0;
- text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.9);pointer-events:none;padding:0 10px;line-height:1.4;transition:right .15s}
-#stage.has-w #tip{right:104px;text-align:left;padding:0 4px}
-#water{position:absolute;right:11px;bottom:10px;padding:10px 13px;font-size:14.5px;display:none;z-index:5;
+ text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.95);pointer-events:none;padding:0 10px;line-height:1.42;z-index:4;transition:right .15s}
+#stage.has-w #tip{right:106px;text-align:left;padding:0 4px}
+#water{position:absolute;right:11px;bottom:10px;padding:10px 13px;font-size:14.5px;display:none;z-index:6;
  background:linear-gradient(180deg,#e3f7ff 0%,#57b8f2 55%,#2682c4 100%);color:#03253d;
  box-shadow:inset 0 1px 0 #fff,0 3px 0 #124b75,0 0 18px rgba(80,195,255,.65);animation:pulse 1.05s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.07)}}
 
-#dm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#dm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .d{position:absolute;white-space:nowrap;font-size:14.5px;font-weight:800;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7);animation:fly 5.8s linear forwards}
 @keyframes fly{from{transform:translateX(470px)}to{transform:translateX(-120%)}}
 
 #boss{margin:0 10px;padding:9px 12px;border-radius:14px;background:linear-gradient(180deg,#fffaf0,#eedbc0);color:#331e06;
- font-size:13.8px;line-height:1.45;min-height:54px;box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 #fff;z-index:3}
+ font-size:13.8px;line-height:1.45;min-height:54px;box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 1px 0 #fff;z-index:4}
 #boss:before{content:"🧔";font-size:27px;float:left;margin:1px 8px 0 0}
 #boss b{color:#c0392b;font-size:17px}#boss b.up{color:#158a3e}
 #boss .ar{display:inline-block;padding:1px 6px;border-radius:6px;font-weight:800;font-size:12.5px;margin-left:4px}
 #boss .ar.up{background:rgba(24,160,70,.15);color:#128038}#boss .ar.dn{background:rgba(200,45,30,.15);color:#bf2c1d}
 #boss small{color:#6e5233;font-size:12px}
 
-#acts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px 10px;padding-bottom:max(13px,env(safe-area-inset-bottom));z-index:3}
-#acts button{padding:11px 2px;font-size:14px}
+#acts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px 10px;padding-bottom:max(13px,env(safe-area-inset-bottom));z-index:4}
+#acts button{padding:11px 2px;font-size:13.8px}
 
 #ovl{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
 #ovl.on{display:flex}
@@ -99,7 +101,7 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
 .sum-banner{background:rgba(0,0,0,.38);border:1px solid rgba(255,215,140,.22);border-radius:12px;padding:8px 10px;margin:6px 0}
 .sum-banner .bigp{font-size:25px;font-weight:900;letter-spacing:1px}
 .pos{color:#6dff9a}.neg{color:#ff7a6a}
-.cut-prev{width:148px;height:124px;object-fit:contain;margin:4px auto;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
+.cut-prev{width:168px;height:132px;object-fit:contain;margin:4px auto;display:block;border-radius:10px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
 .rk{display:flex;justify-content:space-between;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px}
 .rk:nth-child(-n+3) span:first-child{color:#ffd98a;font-weight:700}
 .dex{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
@@ -116,11 +118,11 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
   <section id="home" class="view on">
     <img id="homeStone" alt="">
     <h1>一刀开石</h1>
-    <p class="sub">瑞丽赌石 · 一刀穷一刀富</p>
+    <p class="sub">真 3D 瑞丽赌石 · 一刀穷一刀富</p>
     <div class="best">最高纪录 <b id="hBest">-</b></div>
     <button class="big" id="bStart">开始赌石</button>
     <div class="row"><button class="sec" id="bRank">🏆 排行榜</button><button class="sec" id="bDex">📖 图鉴 <span id="hDex"></span></button></div>
-    <p class="rule">本金 10 万 · 共 5 轮<br>按住打灯探水头与绺裂 · 四面转圈擦窗喷水看涨跌<br>自由选位置角度切边或一刀两断，收摊晒战绩！</p>
+    <p class="rule">本金 10 万 · 共 5 轮<br>360° 自由拖动旋转原石 · 压灯透视水头与阻光绺裂<br>三维砂轮打磨开窗喷水看涨跌 · 立体锯片任意选位一刀两断</p>
   </section>
 
   <section id="game" class="view">
@@ -128,9 +130,10 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
     <div id="shop"></div>
     <div id="play">
       <div id="stage">
-        <canvas id="cv"></canvas>
         <div id="info"></div>
-        <div id="sides"></div>
+        <div id="camtools">
+          <button class="sec" id="bSpin90">🔄 转90°</button>
+        </div>
         <div id="cutbar">
           <span>刀向</span>
           <button data-ang="0" class="on">竖｜</button>
@@ -139,17 +142,21 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
           <button data-ang="3">横—</button>
           <button id="bCutGo" class="go">✓下刀</button>
         </div>
+        <div id="cutlbl"></div>
         <div id="tip"></div>
         <div id="dm"></div>
         <button id="water">💧喷水</button>
       </div>
       <div id="boss"></div>
       <div id="acts">
+        <button data-a="orbit" class="on">🔄转石</button>
+        <button data-a="light">🔦打灯</button>
         <button data-a="win">擦窗</button>
-        <button data-a="spin">🔄转圈</button>
         <button data-a="edge">切边</button>
         <button data-a="full">一刀切</button>
-        <button data-a="sell" class="sell">卖了</button>
+      </div>
+      <div style="padding:0 10px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:4">
+        <button data-a="sell" class="sell" style="width:100%;padding:11px;font-size:15.5px">🤝 按当前报价卖给老板</button>
       </div>
     </div>
   </section>
@@ -158,45 +165,55 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
   <div id="toast"></div>
   <div id="flash"></div>
 </div>
+<script src="three.min.js"></script>
 <script src="assets.js"></script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const T=THREE,$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const yen=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
 const prng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 
 // ================= 翡翠市场数据 =================
-// 玉肉: [0名称, 1每公斤单价, 2打灯光色, 3透光度(水头), 4光感描述]
+// [0名称, 1每公斤单价, 2打灯光色hex, 3透光度(水头0..1), 4光感描述]
 const F=[
   ['狗屎地',200,'#9e7b38',.10,'石性重，发闷不透'],
   ['豆种白',800,'#dfd9c8',.24,'颗粒粗，水头短'],
-  ['豆种飘绿',2500,'#9fd694',.32,'豆底粗糙，带点翠色'],
-  ['糯种飘花',6000,'#8fe096',.48,'糯化底子，飘绿花'],
-  ['糯冰',12000,'#dcf5ec',.64,'起胶化开，水头足'],
-  ['冰种',25000,'#ebfbff',.84,'冰清透亮，起荧光'],
-  ['冰种蓝水',40000,'#74c8ff',.86,'冰透泛海水蓝，刚性足'],
-  ['冰种飘绿',80000,'#48ff82',.85,'冰底起荧，阳绿灵动'],
-  ['黄翡',15000,'#ffbe3d',.58,'鸡油黄雾，色泽浓郁'],
-  ['红翡',30000,'#ff682e',.56,'红雾吃透，艳丽喜人'],
-  ['紫罗兰',50000,'#cf9eff',.58,'春色浓郁，粉紫讨喜'],
+  ['豆种飘绿',2500,'#9fd694',.34,'豆底带翠，晶体较粗'],
+  ['糯种飘花',6000,'#88e090',.50,'糯化底子，绿花灵动'],
+  ['糯冰',12000,'#dcf5ec',.66,'起胶化开，水头绵长'],
+  ['冰种',25000,'#e8fbff',.85,'冰清透亮，刚性起荧'],
+  ['冰种蓝水',40000,'#6ec6ff',.87,'冰透泛海水蓝，莹光足'],
+  ['冰种飘绿',80000,'#44ff80',.86,'冰底起荧，阳绿飘花'],
+  ['黄翡',15000,'#ffbe3d',.60,'鸡油黄翡，油润浓郁'],
+  ['红翡',30000,'#ff642b',.58,'红翡艳丽，雾层吃透'],
+  ['紫罗兰',50000,'#cf9eff',.60,'春色浓郁，粉紫讨喜'],
   ['玻璃种帝王绿',600000,'#00ff5e',1.0,'浓阳正匀，玻璃刚光！']
 ];
-// 皮壳透光率 & 雾层颜色 (0黄沙 1白盐 2黑乌 3红沙 4水翻 5蟒带 6松花 7裂皮 8老象)
-const SKIN_TR=[.78,.92,.50,.72,.95,.76,.75,.82,.54];
-const SKIN_FOG=['#d8b46a','#eceae2','#383530','#b85432','#9db09a','#c9b07a','#9ab872','#bfc2bc','#a66d38'];
-const SNAME=['正面','右侧','背面','左侧'];
+// 9种皮壳参数: [0名称, 1皮色RGB, 2副色RGB, 3透光率, 4粗糙凸起度, 5皮泽高光, 6雾层RGB]
+const SKINS=[
+  ['黄沙皮',[.76,.58,.30],[.52,.37,.16],.78,1.0,.10,[.84,.70,.40]],
+  ['白盐砂',[.86,.83,.77],[.66,.62,.56],.92,1.1,.24,[.93,.92,.88]],
+  ['黑乌砂',[.16,.16,.17],[.08,.08,.09],.48,.65,.30,[.22,.21,.19]],
+  ['红沙皮',[.64,.30,.19],[.42,.18,.11],.72,.95,.12,[.74,.34,.20]],
+  ['水翻砂',[.42,.47,.40],[.28,.32,.27],.95,.38,.36,[.62,.68,.60]],
+  ['蟒带皮',[.60,.46,.28],[.40,.29,.16],.76,.90,.14,[.78,.68,.46]],
+  ['松花皮',[.68,.55,.29],[.46,.36,.17],.75,.95,.14,[.62,.74,.45]],
+  ['灰裂皮',[.60,.61,.58],[.40,.41,.38],.82,.88,.11,[.75,.76,.73]],
+  ['老象皮',[.55,.34,.17],[.33,.19,.09],.52,1.35,.09,[.66,.43,.22]]
+];
 
-// 30块原石: [0名, 1场口, 2皮壳, 3公斤, 4买价, 5特征面(正面蟒/松花区), 6外层肉(周边/转面), 7内芯肉, 8裂(0无 1边裂 2内贯穿裂), 9棉(0无 1有棉), 10摊主介绍]
+// 30块原石: [0名, 1场口, 2皮壳0-8, 3公斤, 4买价, 5特征区玉肉, 6外层玉肉, 7石芯玉肉, 8裂(0无 1边裂 2贯穿内裂), 9棉(0无 1雪花棉), 10摊主描述]
 const S=[
 ['黄沙皮小蛋','木那',0,2.0,8000,3,3,3,0,0,'皮壳紧实，砂粒翻得规整'],
 ['白盐砂老料','帕敢',1,3.0,12000,4,4,4,0,1,'老场口白盐砂，脱砂感强'],
 ['乌砂莽色料','莫湾基',2,2.5,30000,7,3,0,0,0,'正面莽带发绿，摊主咬死高价'],
-['红沙皮老料','会卡',3,3.0,15000,9,9,9,1,0,'红皮出红翡，边上有一道皮裂'],
+['红沙皮老料','会卡',3,3.0,15000,9,9,9,1,0,'红皮出红翡，侧边有一道皮裂'],
 ['水翻砂冰料','大马坎',4,1.5,9000,5,5,5,2,0,'水石皮薄透光，就怕内里有绺'],
 ['蟒带缠腰','莫西沙',5,2.0,20000,7,7,7,0,1,'一条白蟒缠半圈，种老肉细'],
-['丑皮点松花','后江',6,1.2,10000,2,7,7,0,0,'正面松花干巴，背面皮壳却老'],
+['丑皮点松花','后江',6,1.2,10000,2,7,7,0,0,'正面松花干巴，转到背面皮却极老'],
 ['裂皮大象石','龙肯',7,4.0,3500,1,1,1,2,0,'满身大裂，论堆便宜处理'],
-['老象皮大块','木那',8,6.0,38000,4,3,3,0,1,'皮厚显老，个头沉手'],
+['老象皮大块','木那',8,6.0,38000,4,3,3,0,1,'老象皮皱褶深，个头沉手'],
 ['黄沙灰雾料','后江',0,1.2,6500,0,5,5,0,0,'正面擦口发灰，没人敢要'],
 ['白盐砂脱沙','莫西沙',1,1.5,16000,6,6,6,0,0,'局部脱沙泛蓝味，种老起光'],
 ['乌砂赌阳绿','木那',2,2.0,25000,11,4,2,0,0,'皮下一抹浓阳绿！赌色吃多深'],
@@ -221,12 +238,12 @@ const S=[
 ];
 
 const DM={
-  start:['这皮壳砂感真紧','先按住打灯探探底','转一圈看看背面皮相','老板这价能砍不','一刀穷一刀富！'],
-  up:['涨了涨了！！','卧槽大涨！','这水头绝了','老板眼睛都直了','一刀富！快看报价','稳住，见好就收？'],
+  start:['这3D皮壳砂感绝了','拖动石头转一圈看看莽带','压灯看看水头长不长','老板这价能少点不','一刀穷一刀富！'],
+  up:['涨了涨了！！','卧槽大涨！','这水头起荧光了','老板眼睛都直了','一刀富！快看报价','稳住，见好就收？'],
   down:['垮了垮了…','哎——交学费','十赌九输啊','色没吃进去','心疼钱包三秒'],
-  mid:['有点东西但不多','转个面再开一窗？','切边试探一下？','赌徒心态要不得'],
-  wup:['喷水起荧光了！','开窗见涨！','继续扩窗还是转面看看？','水头很足啊'],
-  wdn:['喷水发灰变种了…','旁边种水退了','色浮在皮上啊','转到背面开窗碰碰运气？']
+  mid:['有点水头但不多','转到背面再磨个窗？','切边试探一下？','赌徒心态要不得'],
+  wup:['喷水化冰起光了！','开窗见涨！','转个角度再开一窗？','水头很足啊'],
+  wdn:['喷水发灰变种了…','旁边种水退了','色浮在表皮啊','转到背面碰碰运气？']
 };
 const TITLES=[[5e4,'交学费'],[1e5,'小赔怡情'],[2e5,'瑞丽小老板'],[5e5,'赌石老师傅'],[1e6,'瑞丽一霸'],[1/0,'缅甸翡翠王']];
 const store={
@@ -234,7 +251,7 @@ const store={
   set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 
-// ================= WebAudio 音效 =================
+// ================= 音效 =================
 let ac;
 function A(){ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac}
 function tone(f,to,t,type='sine',v=.18,dl=0){
@@ -255,149 +272,492 @@ const vib=ms=>{try{navigator.vibrate?.(ms)}catch(e){}};
 function firecracker(n=14){for(let i=0;i<n;i++)noise(.07,rnd(800,3200),.45,i*.085+rnd(0,.04))}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('on'),2200)}
 
-// ================= 4面立体皮壳与工作台预处理 =================
-const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
-const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-let SK=[],FI=[],benchCv=null;
+// ================= Three.js 3D 渲染引擎初始化 =================
+const stage=$('stage');
+const ren=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+if(ren.outputEncoding!==undefined)ren.outputEncoding=T.sRGBEncoding;
+stage.prepend(ren.domElement);
 
-function alphaInfo(c){
-  const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,a=new Uint8Array(w*h);
-  const top=new Int16Array(w).fill(-1),bot=new Int16Array(w).fill(-1);
-  let cnt=0,x0=w,x1=0,y0=h,y1=0,mh=0;
-  for(let x=0;x<w;x++){
-    for(let y=0;y<h;y++){
-      const v=d[(y*w+x)*4+3]>120?1:0;a[y*w+x]=v;
-      if(v){cnt++;if(top[x]<0)top[x]=y;bot[x]=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    }
-    if(top[x]>=0)mh=Math.max(mh,bot[x]-top[x]);
-  }
-  return{a,w,h,cnt:Math.max(1,cnt),top,bot,mh:Math.max(1,mh),x0,x1,y0,y1};
-}
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(34,1,.1,50);
+cam.position.set(0,1.65,7.2);
+cam.lookAt(0,-.15,0);
 
-function prepSkin(img,idx){
-  const w=320,h=280,raw=[],lit=[],al=[],red=[];
-  // 4个角度视图: 0正面(0°), 1右侧(90°侧面收窄), 2背面(180°镜像), 3左侧(270°镜像侧面收窄)
-  const cfg=[[1,1,0],[.78,1.03,0],[-1,1,0],[-.78,1.03,0]];
-  cfg.forEach(([sx,sy],s)=>{
-    const rc=mk(w,h),rx=rc.getContext('2d');
-    const sc=Math.min(w*.88/img.width,h*.86/img.height);
-    const dw=img.width*sc*Math.abs(sx),dh=img.height*sc*sy;
-    rx.save();rx.translate(w/2,h/2);rx.scale(Math.sign(sx),1);
-    rx.drawImage(img,-dw/2,-dh/2,dw,dh);rx.restore();
-    raw.push(rc);al.push(alphaInfo(rc));
-
-    // 切边预览专用：严格贴合原石轮廓的半透明红色遮罩
-    const rdc=mk(w,h),rdx=rdc.getContext('2d');
-    rdx.drawImage(rc,0,0);rdx.globalCompositeOperation='source-in';
-    rdx.fillStyle='rgba(255,52,36,.36)';rdx.fillRect(0,0,w,h);
-    red.push(rdc);
-
-    // 烘焙2.5D聚光立体明暗 + 皮壳砂感微高光 + 消除抠图白边
-    const lc=mk(w,h),lx=lc.getContext('2d');
-    lx.drawImage(rc,0,0);lx.globalCompositeOperation='source-atop';
-    let g=lx.createRadialGradient(w*.32,h*.22,w*.02,w*.35,h*.28,w*.72);
-    g.addColorStop(0,'rgba(255,244,214,.30)');g.addColorStop(.55,'rgba(255,235,195,.06)');g.addColorStop(1,'rgba(0,0,0,0)');
-    lx.fillStyle=g;lx.fillRect(0,0,w,h);
-    g=lx.createRadialGradient(w*.82,h*.38,0,w*.8,h*.4,w*.45);
-    g.addColorStop(0,'rgba(195,225,255,.11)');g.addColorStop(1,'rgba(0,0,0,0)');
-    lx.fillStyle=g;lx.fillRect(0,0,w,h);
-    g=lx.createRadialGradient(w*.55,h*.88,w*.08,w*.5,h*.52,w*.68);
-    g.addColorStop(0,'rgba(8,4,0,.52)');g.addColorStop(.55,'rgba(12,6,0,.18)');g.addColorStop(1,'rgba(0,0,0,0)');
-    lx.fillStyle=g;lx.fillRect(0,0,w,h);
-    g=lx.createLinearGradient(0,h*.58,0,h*.95);
-    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,2,0,.46)');
-    lx.fillStyle=g;lx.fillRect(0,0,w,h);
-    const R=prng(idx*313+s*71+9);
-    for(let i=0;i<420;i++){
-      lx.fillStyle=R()<.45?`rgba(255,245,220,${R()*.14})`:`rgba(15,8,2,${R()*.16})`;
-      lx.fillRect(w*.12+R()*w*.76,h*.12+R()*h*.76,1.4,1.4);
-    }
-    innerShadow(lx,rc,w,h,3,'rgba(14,8,3,.9)',0,0);
-    lit.push(lc);
-  });
-  return{w,h,raw,lit,al,red};
-}
-
-function buildBench(w,h){
-  const c=mk(w,h),x=c.getContext('2d');
-  // 深胡桃实木台面 + 切石黑色橡胶防滑垫
-  let g=x.createLinearGradient(0,0,0,h);
-  g.addColorStop(0,'#1b1109');g.addColorStop(.5,'#2a1a0e');g.addColorStop(1,'#140c06');
-  x.fillStyle=g;x.fillRect(0,0,w,h);
-  const R=prng(42);
-  x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=1;
-  for(let y=0;y<h;y+=5){
-    x.beginPath();x.moveTo(0,y);
-    for(let X=0;X<=w;X+=40)x.lineTo(X,y+Math.sin(X*.02+y*.1)*1.8);
-    x.stroke();
-  }
-  // 聚光灯暖光场
-  g=x.createRadialGradient(w*.5,h*.48,10,w*.5,h*.48,Math.max(w,h)*.62);
-  g.addColorStop(0,'rgba(255,226,170,.17)');g.addColorStop(.55,'rgba(255,190,110,.05)');g.addColorStop(1,'rgba(0,0,0,.52)');
-  x.fillStyle=g;x.fillRect(0,0,w,h);
-  // 水渍微光点
-  for(let i=0;i<35;i++){
-    x.fillStyle=`rgba(255,255,255,${R()*.03})`;
-    x.beginPath();x.ellipse(R()*w,h*.3+R()*h*.6,4+R()*16,2+R()*6,R()*3,0,7);x.fill();
-  }
-  return c;
-}
-
-function cover(x,img,w,h,ox=0,oy=0,sc=1.08){
-  const s=Math.max(w/img.width,h/img.height)*sc;
-  x.drawImage(img,(w-img.width*s)/2+ox,(h-img.height*s)/2+oy,img.width*s,img.height*s);
-}
-function innerShadow(x,shape,w,h,blur,col,ox=0,oy=1){
-  const inv=mk(w,h),y=inv.getContext('2d');
-  y.fillStyle='#000';y.fillRect(0,0,w,h);y.globalCompositeOperation='destination-out';y.drawImage(shape,0,0);
-  x.save();x.globalCompositeOperation='source-atop';x.shadowColor=col;x.shadowBlur=blur;
-  x.shadowOffsetX=w*4+ox;x.shadowOffsetY=oy;x.drawImage(inv,-w*4,0);x.restore();
-}
-
-// 绘制干磨白雾层 vs 喷水湿润水头层
-function styleJadeSurface(x,fi,w,h,wet,seed=1){
-  const t=F[fi][3],R=prng(seed);
-  if(!wet){
-    // 干磨石粉层：灰白雾感 + 砂轮磨痕，隐约透出一点点底色
-    x.fillStyle='rgba(202,193,176,.78)';x.fillRect(0,0,w,h);
-    x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;
-    for(let i=0;i<26;i++){
-      const y=R()*h;x.beginPath();x.moveTo(R()*w*.3,y);x.lineTo(w*(.7+R()*.3),y+(R()-.5)*14);x.stroke();
-    }
-    for(let i=0;i<w*h/85;i++){
-      x.fillStyle=R()<.55?`rgba(255,255,255,${R()*.32})`:`rgba(85,74,58,${R()*.25})`;
-      x.fillRect(R()*w,R()*h,1.6,1.6);
-    }
-    return;
-  }
-  // 湿润水头：内部荧光散射 + 玻璃水膜高光 + 细水珠
-  x.save();x.globalCompositeOperation='lighter';
-  let g=x.createRadialGradient(w*.46,h*.45,w*.03,w*.5,h*.5,w*.56);
-  g.addColorStop(0,F[fi][2]);g.addColorStop(1,'rgba(0,0,0,0)');
-  x.globalAlpha=.26*t;x.fillStyle=g;x.fillRect(0,0,w,h);x.restore();
-
-  g=x.createLinearGradient(w*.1,h*.08,w*.85,h*.9);
-  [[0,.36],[.24,.04],[.5,0],[.58,.18+.12*t],[.66,0],[1,.08]].forEach(([o,a])=>g.addColorStop(o,`rgba(255,255,255,${a})`));
-  x.fillStyle=g;x.fillRect(0,0,w,h);
-  // 表面晶莹透明小水珠（非死白圆点，仅暗缘+针尖高光）
-  const drops=Math.round(4+8*t);
-  for(let i=0;i<drops;i++){
-    const bx=w*(.22+R()*.56),by=h*(.22+R()*.56),br=1.4+R()*2.0;
-    x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=.8;x.beginPath();x.arc(bx+.4,by+.7,br,0,7);x.stroke();
-    x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.arc(bx,by,br,0,7);x.fill();
-    x.fillStyle='rgba(255,255,255,.82)';x.beginPath();x.arc(bx-br*.35,by-br*.35,Math.max(.7,br*.28),0,7);x.fill();
-  }
-}
-
-// ================= 全局状态与弹窗 =================
-let G=null,P=null,modalSeq=0,dmLane=0;
-const cv=$('cv'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1;
 function resize(){
-  const r=cv.getBoundingClientRect();if(!r.width)return;
-  dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;
-  cv.width=W*dpr;cv.height=H*dpr;benchCv=buildBench(W,H);
+  const w=stage.clientWidth||390,h=stage.clientHeight||520;
+  cam.aspect=w/h;cam.updateProjectionMatrix();
+  ren.setSize(w,h,false);
 }
 addEventListener('resize',resize);
+
+// 3D 灯光与胡桃木黄铜刻度转盘底座
+const ambLight=new T.AmbientLight(0xffeedd,.55);scene.add(ambLight);
+const keyLight=new T.DirectionalLight(0xfff5e4,1.15);keyLight.position.set(-2.6,4.2,3.4);scene.add(keyLight);
+const rimLight=new T.DirectionalLight(0x9ec8ff,.45);rimLight.position.set(3.2,1.8,-3.0);scene.add(rimLight);
+
+const turntable=new T.Group();turntable.position.set(0,-1.18,0);scene.add(turntable);
+{
+  // 实木底座 + 铸铁托盘 + 黄铜刻度圈
+  const baseGeo=new T.CylinderGeometry(1.88,2.05,.24,48);
+  const baseMat=new T.MeshStandardMaterial({color:0x24170e,roughness:.72,metalness:.12});
+  const baseMesh=new T.Mesh(baseGeo,baseMat);baseMesh.position.y=-.14;turntable.add(baseMesh);
+
+  const topGeo=new T.CylinderGeometry(1.76,1.82,.08,48);
+  const topMat=new T.MeshStandardMaterial({color:0x1b1918,roughness:.55,metalness:.35});
+  const topMesh=new T.Mesh(topGeo,topMat);turntable.add(topMesh);
+
+  const ringGeo=new T.TorusGeometry(1.78,.025,12,64);
+  const brassMat=new T.MeshStandardMaterial({color:0xd8a84e,roughness:.32,metalness:.82});
+  const ring=new T.Mesh(ringGeo,brassMat);ring.rotation.x=Math.PI/2;ring.position.y=.04;turntable.add(ring);
+
+  for(let i=0;i<24;i++){
+    const a=i/24*Math.PI*2,len=i%6===0?.15:.08;
+    const tick=new T.Mesh(new T.BoxGeometry(.022,.015,len),brassMat);
+    tick.position.set(Math.sin(a)*(1.72-len*.5),.045,Math.cos(a)*(1.72-len*.5));
+    tick.rotation.y=a;turntable.add(tick);
+  }
+}
+// 原石底部柔和接触阴影贴片
+const shadowTex=(()=>{
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const x=c.getContext('2d'),g=x.createRadialGradient(64,64,6,64,64,62);
+  g.addColorStop(0,'rgba(0,0,0,.86)');g.addColorStop(.55,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g;x.fillRect(0,0,128,128);
+  return new T.CanvasTexture(c);
+})();
+const shadowPlane=new T.Mesh(new T.PlaneGeometry(2.7,2.7),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
+shadowPlane.rotation.x=-Math.PI/2;shadowPlane.position.y=-1.135;scene.add(shadowPlane);
+
+// 3D 金刚石圆锯片模型 (真实金属光泽 + 锯齿圈 + 黄铜法兰盘)
+const sawGroup=new T.Group();sawGroup.visible=false;scene.add(sawGroup);
+const sawDisc=new T.Group();sawGroup.add(sawDisc);
+{
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const x=c.getContext('2d');
+  for(let i=0;i<360;i+=2){
+    const v=155+Math.sin(i*6*Math.PI/180)*38+((i*17)%19);
+    x.strokeStyle=`rgb(${v},${v+3},${v+6})`;x.lineWidth=3;
+    x.beginPath();x.moveTo(128,128);x.lineTo(128+Math.cos(i*Math.PI/180)*126,128+Math.sin(i*Math.PI/180)*126);x.stroke();
+  }
+  x.strokeStyle='rgba(40,45,50,.55)';x.lineWidth=3;
+  [45,78,108].forEach(r=>{x.beginPath();x.arc(128,128,r,0,7);x.stroke()});
+  const stTex=new T.CanvasTexture(c);
+  const bladeGeo=new T.CylinderGeometry(1.75,1.75,.022,64);
+  bladeGeo.rotateZ(Math.PI/2); // 法线朝 +X，处于 YZ 平面
+  const bladeMat=new T.MeshStandardMaterial({map:stTex,color:0xdce2e6,roughness:.24,metalness:.88});
+  sawDisc.add(new T.Mesh(bladeGeo,bladeMat));
+  const hubGeo=new T.CylinderGeometry(.26,.26,.05,32);hubGeo.rotateZ(Math.PI/2);
+  sawDisc.add(new T.Mesh(hubGeo,new T.MeshStandardMaterial({color:0xc8963e,roughness:.3,metalness:.85})));
+}
+
+// 3D 鉴玉强光手电筒模型 + 3D 砂轮打磨头模型
+const torchGroup=new T.Group();torchGroup.visible=false;scene.add(torchGroup);
+{
+  const body=new T.Mesh(new T.CylinderGeometry(.095,.085,.72,24),new T.MeshStandardMaterial({color:0x1e2126,roughness:.35,metalness:.8}));
+  body.rotation.x=Math.PI/2;body.position.z=.38;torchGroup.add(body);
+  const ring=new T.Mesh(new T.CylinderGeometry(.102,.102,.06,24),new T.MeshStandardMaterial({color:0xd8a444,roughness:.28,metalness:.9}));
+  ring.rotation.x=Math.PI/2;ring.position.z=.05;torchGroup.add(ring);
+  const lens=new T.Mesh(new T.CircleGeometry(.09,24),new T.MeshBasicMaterial({color:0xffffea}));
+  lens.rotation.y=Math.PI;lens.position.z=.018;torchGroup.add(lens);
+}
+const grinderGroup=new T.Group();grinderGroup.visible=false;scene.add(grinderGroup);
+{
+  const head=new T.Mesh(new T.SphereGeometry(.075,16,16),new T.MeshStandardMaterial({color:0xb8c2c8,roughness:.5,metalness:.7}));
+  grinderGroup.add(head);
+  const shaft=new T.Mesh(new T.CylinderGeometry(.028,.028,.45,16),new T.MeshStandardMaterial({color:0x777d84,roughness:.3,metalness:.85}));
+  shaft.rotation.x=Math.PI/2;shaft.position.z=.24;grinderGroup.add(shaft);
+  const body=new T.Mesh(new T.CylinderGeometry(.075,.07,.55,20),new T.MeshStandardMaterial({color:0x285648,roughness:.4,metalness:.4}));
+  body.rotation.x=Math.PI/2;body.position.z=.65;grinderGroup.add(body);
+}
+
+// 3D 粒子池（火花 / 石粉 / 水花）
+const partGroup=new T.Group();scene.add(partGroup);
+const spkGeo=new T.BoxGeometry(.028,.028,.09);
+const dropGeo=new T.SphereGeometry(.032,8,8);
+let parts3D=[];
+function spawnPart3D(pos,vel,col,life,kind='dust'){
+  const mat=new T.MeshBasicMaterial({color:col,transparent:true,opacity:.92});
+  const m=new T.Mesh(kind==='spark'?spkGeo:dropGeo,mat);
+  m.position.copy(pos);
+  if(kind==='dust')m.scale.setScalar(rnd(.5,1.1));
+  if(kind==='water')m.scale.setScalar(rnd(.6,1.35));
+  partGroup.add(m);
+  parts3D.push({m,v:vel.clone(),l:life,ml:life,kind});
+}
+
+// ================= 核心 PBR + 次表面散射 + 多平面三维切割 GLSL 着色器 =================
+const VERT_SHADER=`
+precision highp float;
+uniform sampler2D uWinMap;
+uniform vec4 uCuts[4];
+uniform int uCutCnt;
+varying vec3 vOrig;
+varying vec3 vPos;
+varying vec3 vWorld;
+
+vec2 dirToUV(vec3 d){
+  vec3 n=normalize(d);
+  return vec2(atan(n.z,n.x)/6.2831853+.5, asin(clamp(n.y,-1.,1.))/3.1415926+.5);
+}
+
+void main(){
+  vec2 wuv=dirToUV(position);
+  float wr=texture2D(uWinMap,wuv).r;
+  // 开窗处真实向内雕刻凹槽深度！
+  vec3 carved=position-normalize(position)*(.042*smoothstep(.08,.68,wr));
+  vOrig=carved;
+  vec3 p=carved;
+  // 两次投影迭代确保多刀切边交角严丝合缝
+  for(int pass=0;pass<2;pass++){
+    for(int i=0;i<4;i++){
+      if(i<uCutCnt){
+        vec3 cn=uCuts[i].xyz;
+        float k=dot(p,cn)-uCuts[i].w;
+        if(k>0.)p-=cn*k;
+      }
+    }
+  }
+  vPos=p;
+  vec4 wm=modelMatrix*vec4(p,1.);
+  vWorld=wm.xyz;
+  gl_Position=projectionMatrix*viewMatrix*wm;
+}`;
+
+const FRAG_SHADER=`
+precision highp float;
+uniform sampler2D uSkinTex,uWinMap,uTexWin,uTexEdge,uTexCore;
+uniform vec4 uCuts[4];
+uniform vec4 uCutWet;
+uniform int uCutCnt;
+uniform vec3 uSkinC1,uSkinC2,uFogCol,uSkinPar; // uSkinPar: x=bump, y=spec, z=skinIdx
+uniform vec3 uFeatDir,uTr; // uTr: win, edge, core translucency
+uniform float uFeatCos;
+uniform vec3 uGlowWin,uGlowEdge,uGlowCore;
+uniform int uCrackType,uCotton;
+uniform vec3 uCrackN;
+uniform float uCrackD;
+uniform vec4 uAim; // xyz=objNormal, w=d
+uniform float uAimMode; // 0=off, 1=edge, 2=full, 3=kerfDuringSaw
+uniform float uKerfY;
+uniform vec3 uLightPos; // object-space flashlight pos
+uniform float uLightOn,uLightInWin,uSkinTr;
+uniform float uTime;
+
+varying vec3 vOrig;
+varying vec3 vPos;
+varying vec3 vWorld;
+
+float hash3(vec3 p){
+  p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
+}
+float noise3(vec3 x){
+  vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);
+}
+float fbm3(vec3 p){
+  return .55*noise3(p)+.30*noise3(p*2.15)+.15*noise3(p*4.5);
+}
+vec2 dirToUV(vec3 d){
+  vec3 n=normalize(d);
+  return vec2(atan(n.z,n.x)/6.2831853+.5, asin(clamp(n.y,-1.,1.))/3.1415926+.5);
+}
+vec3 triSkin(vec3 p){
+  vec3 b=pow(abs(normalize(p)),vec3(4.));b/=b.x+b.y+b.z;
+  return texture2D(uSkinTex,p.yz*.48).rgb*b.x+texture2D(uSkinTex,p.xz*.48).rgb*b.y+texture2D(uSkinTex,p.xy*.48).rgb*b.z;
+}
+
+// 三维空间裂纹场：返回 x=裂纹暗线强度, y=裂面内反射银边高光
+vec2 evalCrack(vec3 p, float allowDeep){
+  vec2 res=vec2(0.);
+  float warp=(fbm3(p*4.2)-.5)*.11;
+  if(uCrackType==1){
+    float cf=dot(p,uCrackN)-uCrackD+warp;
+    float line=1.-smoothstep(.002,.013,abs(cf));
+    float glint=1.-smoothstep(.008,.020,abs(cf-.011));
+    res=vec2(line,glint*.55);
+  }else if(uCrackType==2 && allowDeep>.5){
+    vec3 n2=normalize(cross(uCrackN,vec3(.35,.85,-.38)));
+    float c1=dot(p,uCrackN)-uCrackD*.25+warp;
+    float c2=dot(p,n2)+warp*.85;
+    float l1=1.-smoothstep(.002,.014,abs(c1));
+    float l2=(1.-smoothstep(.002,.012,abs(c2)))*step(-.15,c1);
+    float gl=1.-smoothstep(.008,.020,abs(c1-.011));
+    res=vec2(max(l1,l2*.85),gl*.55);
+  }
+  return res;
+}
+
+// 采样含折射视差、内外层过渡、雪花棉、湿润/干磨锯痕的真实玉肉
+vec3 renderJade(vec3 pObj, vec2 uv, vec2 pOff, float depthK, float wet, vec3 N, vec3 V, vec3 L, float isCutFace, out float outSpec){
+  float nz=fbm3(pObj*3.4);
+  float featW=smoothstep(uFeatCos-.18,uFeatCos+.14,dot(normalize(pObj),uFeatDir)+(nz-.5)*.16);
+  // 浅层窗口 vs 切面深浅芯过渡 (depthK: 0=外皮边缘, >0.17=深入石芯!)
+  float coreW=isCutFace>.5 ? smoothstep(.11,.26,depthK+(nz-.5)*.05) : 0.;
+
+  vec3 wS=texture2D(uTexWin,uv).rgb, wD=texture2D(uTexWin,uv+pOff).rgb;
+  vec3 eS=texture2D(uTexEdge,uv).rgb, eD=texture2D(uTexEdge,uv+pOff).rgb;
+  vec3 cS=texture2D(uTexCore,uv*.96+.02).rgb, cD=texture2D(uTexCore,uv*.96+.02+pOff*1.25).rgb;
+
+  float trOuter=mix(uTr.y,uTr.x,featW);
+  float tr=mix(trOuter,uTr.z,coreW);
+  vec3 glowCol=mix(mix(uGlowEdge,uGlowWin,featW),uGlowCore,coreW);
+
+  // 双层折射景深混合
+  vec3 outerCol=mix(mix(eS,eD*1.08,.48*uTr.y), mix(wS,wD*1.08,.50*uTr.x), featW);
+  vec3 coreCol=mix(cS,cD*1.10,.54*uTr.z);
+  vec3 jCol=mix(outerCol,coreCol,coreW);
+
+  // 粗种豆底晶体颗粒闪光 (翠性苍蝇翅)
+  float fly=pow(hash3(floor(pObj*68.)),14.)*(1.-tr)*.32;
+  jCol+=fly;
+
+  // 雪花棉 (内层视差立体云絮)
+  if(uCotton==1 && (isCutFace>.5 || tr>.5)){
+    float ct=smoothstep(.64,.83,fbm3((pObj+vec3(pOff,0.)*1.6)*6.5));
+    jCol=mix(jCol,vec3(.95,.97,.98),ct*(isCutFace>.5?.52:.28));
+  }
+
+  // 切面外圈天然风化雾层 + 皮壳切沿
+  if(isCutFace>.5){
+    float fogMask=1.-smoothstep(.020,.082,depthK+(nz-.5)*.022);
+    float rindMask=1.-smoothstep(.0,.022,depthK+(nz-.5)*.008);
+    jCol=mix(jCol,mix(jCol,uFogCol,.76),fogMask);
+    vec3 sk=triSkin(pObj);
+    vec3 rindCol=mix(uSkinC2,uSkinC1,dot(sk,vec3(.33)))*.75;
+    jCol=mix(jCol,rindCol,rindMask);
+    tr*=(1.-rindMask*.9);
+  }
+
+  // 三维空间裂纹渲染
+  vec2 crk=evalCrack(pObj, isCutFace);
+  jCol+=vec3(.92,.95,.90)*crk.y*wet;
+  jCol=mix(jCol,vec3(.07,.04,.02),crk.x*(.55+.40*wet));
+
+  // 干磨白灰石粉 & 弧形锯片纹 vs 喷水湿润水头！
+  float sawArc=sin(length(uv-vec2(-.45,.52))*210.)*.5+.5;
+  float grind=sin((uv.x*1.4+uv.y)*240.)*.5+.5;
+  float marks=isCutFace>.5 ? sawArc : grind;
+  vec3 dryCol=mix(jCol*.75+vec3(.22), vec3(.78,.76,.71)+marks*.07, .74);
+  vec3 wetCol=jCol*(1.05+.18*tr);
+  // 玉肉内部莹光感
+  float fres=pow(1.-max(0.,dot(N,V)),4.);
+  wetCol+=glowCol*(tr*tr*.14 + fres*tr*.18);
+
+  vec3 base=mix(dryCol,wetCol,wet);
+  float diff=max(0.,dot(N,L));
+  vec3 H=normalize(L+V);
+  // 湿润双层高光：锐利水膜镜面反射 + 温润油脂光泽
+  float spSharp=pow(max(0.,dot(N,H)),110.)*(.88*wet)*(.35+.65*tr);
+  float spSoft=pow(max(0.,dot(N,H)),22.)*(.22*wet+.05);
+  outSpec=spSharp+spSoft+fres*.22*wet;
+  return base*(.52+.48*diff)+vec3(1.,.99,.96)*outSpec;
+}
+
+void main(){
+  vec3 px=dFdx(vWorld),py=dFdy(vWorld);
+  vec3 N=normalize(cross(px,py));
+  vec3 V=normalize(cameraPosition-vWorld);
+  vec3 L=normalize(vec3(-.52,.78,.56));
+  vec3 L2=normalize(vec3(.65,.32,-.58));
+
+  // 判断当前片元是否位于某一个三维切割平面上
+  int hitPlane=-1;
+  float hitK=0.;
+  for(int i=0;i<4;i++){
+    if(i<uCutCnt){
+      float kOrig=dot(vOrig,uCuts[i].xyz)-uCuts[i].w;
+      float dPl=abs(dot(vPos,uCuts[i].xyz)-uCuts[i].w);
+      if(kOrig>.0004 && dPl<.0035){
+        hitPlane=i;hitK=kOrig;
+      }
+    }
+  }
+
+  vec3 col;
+  float isCut=0.;
+
+  if(hitPlane>=0){
+    isCut=1.;
+    vec3 cn=uCuts[0].xyz;float cwet=uCutWet.x;
+    if(hitPlane==1){cn=uCuts[1].xyz;cwet=uCutWet.y;}
+    else if(hitPlane==2){cn=uCuts[2].xyz;cwet=uCutWet.z;}
+    else if(hitPlane==3){cn=uCuts[3].xyz;cwet=uCutWet.w;}
+
+    vec3 up=abs(cn.y)<.92?vec3(0,1,0):vec3(1,0,0);
+    vec3 t1=normalize(cross(up,cn)),t2=cross(cn,t1);
+    vec2 uv=vec2(dot(vPos,t1),dot(vPos,t2))*.46+.5;
+    // 世界空间切向用于折射视差计算
+    vec3 wt1=normalize((modelMatrix*vec4(t1,0.)).xyz);
+    vec3 wt2=normalize((modelMatrix*vec4(t2,0.)).xyz);
+    vec3 Rin=refract(-V,N,.60);
+    vec2 pOff=vec2(dot(Rin,wt1),dot(Rin,wt2))*.075;
+    // 水波扩散前沿特效
+    float wave=smoothstep(1.-cwet*1.35, 1.-cwet*1.35+.28, 1.-length(uv-.5)*.9);
+    float wetLocal=clamp(cwet<.02?0.:(cwet>.98?1.:wave),0.,1.);
+    float sp;
+    col=renderJade(vPos,uv,pOff,hitK,wetLocal,N,V,L,1.,sp);
+  }else{
+    // 原石外表面（含粗糙天然皮壳 + 蟒带/松花/皮裂 + 雕刻凹陷窗口！）
+    vec2 wuv=dirToUV(vOrig);
+    vec2 wm=texture2D(uWinMap,wuv).rg; // r=打磨深度, g=喷水湿度
+    vec3 skTex=triSkin(vOrig);
+    float grain=dot(skTex,vec3(.333));
+    float macro=fbm3(vOrig*2.8);
+
+    // 9种天然皮壳色彩与特征（5=凸起白黄蟒带，6=翠绿松花点，7=灰裂皮深沟）
+    vec3 skCol=mix(uSkinC2,uSkinC1,clamp(grain*1.15+(macro-.5)*.35,0.,1.));
+    if(abs(uSkinPar.z-5.)<.5){
+      float belt=exp(-pow((dot(normalize(vOrig),uFeatDir)-.15)*5.5,2.));
+      skCol=mix(skCol,vec3(.82,.76,.58),belt*.62*smoothstep(.3,.7,macro));
+    }else if(abs(uSkinPar.z-6.)<.5){
+      float moss=smoothstep(.66,.78,fbm3(vOrig*9.5))*smoothstep(uFeatCos-.25,uFeatCos+.2,dot(normalize(vOrig),uFeatDir));
+      skCol=mix(skCol,vec3(.16,.54,.24),moss*.85);
+    }else if(abs(uSkinPar.z-7.)<.5 || uCrackType==1){
+      vec2 sc=evalCrack(vOrig, uSkinPar.z>6.5?1.:0.);
+      skCol=mix(skCol,vec3(.08,.06,.05),sc.x*.85);
+    }
+
+    // 屏幕空间微凹凸法线 (真实翻砂颗粒立体触感！)
+    float hMap=grain*uSkinPar.x;
+    vec3 r1=cross(py,N),r2=cross(N,px);float det=dot(px,r1);
+    vec3 Nskin=normalize(abs(det)*N-sign(det)*.034*(dFdx(hMap)*r1+dFdy(hMap)*r2));
+
+    float df1=max(0.,dot(Nskin,L)),df2=max(0.,dot(Nskin,L2));
+    float spSkin=pow(max(0.,dot(reflect(-L,Nskin),V)),14.)*uSkinPar.y;
+    float rim=pow(1.-max(0.,dot(Nskin,V)),3.2);
+    vec3 skinLit=skCol*(.22+.96*df1+.22*df2)+vec3(1.,.96,.88)*spSkin+skCol*rim*.22;
+
+    if(wm.r>.06){
+      // 雕刻窗口：外圈白灰砂轮磨砂坡口 + 内部凹凸真实玉肉！
+      vec3 up=abs(vPos.y)<.9?vec3(0,1,0):vec3(1,0,0);
+      vec3 t1=normalize(cross(up,normalize(vPos))),t2=cross(normalize(vPos),t1);
+      vec2 jessero=vec2(dot(vPos,t1),dot(vPos,t2))*.52+.5;
+      vec3 wt1=normalize((modelMatrix*vec4(t1,0.)).xyz);
+      vec3 wt2=normalize((modelMatrix*vec4(t2,0.)).xyz);
+      vec3 Rin=refract(-V,N,.60);
+      vec2 pOff=vec2(dot(Rin,wt1),dot(Rin,wt2))*.07;
+      float sp;
+      vec3 jLit=renderJade(vPos,jessero,pOff,0.,wm.g,N,V,L,0.,sp);
+      // 砂轮磨皮白灰坡口圈 (.08 ~ .45)
+      float bevel=smoothstep(.06,.24,wm.r)*(1.-smoothstep(.34,.56,wm.r));
+      float inner=smoothstep(.36,.58,wm.r);
+      vec3 chalk=vec3(.82,.79,.73)*(.45+.55*max(0.,dot(N,L)));
+      col=mix(skinLit,jLit,inner);
+      col=mix(col,chalk,bevel*.82);
+    }else{
+      col=skinLit;
+    }
+  }
+
+  // ================= 三维激光瞄准刀线 & 锯切实时刀缝 =================
+  if(uAimMode>.5){
+    float ak=dot(vPos,uAim.xyz)-uAim.w;
+    if(uAimMode<2.5){
+      // 切边模式下被切除侧染上脉冲半透明红光网格
+      if(uAimMode<1.5 && ak>0.){
+        float pulse=.22+.08*sin(uTime*7.);
+        col=mix(col,vec3(1.,.18,.12),pulse);
+      }
+      float beam=1.-smoothstep(.004,.016,abs(ak));
+      float halo=1.-smoothstep(.012,.048,abs(ak));
+      col+=vec3(1.,.22,.15)*halo*.45+vec3(1.,.88,.82)*beam*.95;
+    }else{
+      // 正在下锯时在锯片扫过区域刻出真实黑深锯缝！
+      if(abs(ak)<.018 && vWorld.y>uKerfY){
+        col*=smoothstep(.004,.018,abs(ak))*.25;
+      }
+    }
+  }
+
+  // ================= 三维体积次表面散射强光手电 (含真实裂纹阻光效应！) =================
+  if(uLightOn>.001){
+    float d3=distance(vPos,uLightPos);
+    float featW=smoothstep(uFeatCos-.18,uFeatCos+.14,dot(normalize(uLightPos),uFeatDir));
+    float surfTr=mix(uTr.y,uTr.x,featW);
+    // 隔皮打灯探浅层，窗内打灯直透石芯！
+    float effTr=mix(surfTr*uSkinTr, mix(surfTr,uTr.z,.72), uLightInWin);
+    vec3 gCol=mix(mix(uGlowEdge,uGlowWin,featW), uGlowCore, uLightInWin*.75);
+
+    // 真实赌石“阻光效应”：光线穿过三维裂面时被强烈截断！
+    float block=1.;
+    if(uCrackType==1){
+      float sL=dot(uLightPos,uCrackN)-uCrackD;
+      float sP=dot(vPos,uCrackN)-uCrackD;
+      if(sL*sP<0.)block=.14;
+    }else if(uCrackType==2 && (uLightInWin>.5 || d3>.22)){
+      float sL=dot(uLightPos,uCrackN)-uCrackD*.25;
+      float sP=dot(vPos,uCrackN)-uCrackD*.25;
+      if(sL*sP<0.)block=.22;
+    }
+
+    float falloff=mix(7.5, 1.85, effTr);
+    float sss=exp(-d3*d3*falloff)*block*(.35+1.15*effTr);
+    float vein=fbm3(vPos*5.5);
+    float hot=exp(-d3*d3*55.);
+    // 压暗未照亮区域凸显手电透光感
+    col*=(1.-.38*uLightOn*(1.-clamp(sss,0.,1.)));
+    col+=uLightOn*(gCol*sss*(.68+.55*vein)+vec3(1.,.97,.88)*hot*.85);
+  }
+
+  // 轻微色调映射防止过曝
+  col=col/(1.+col*.14);
+  gl_FragColor=vec4(pow(max(col,0.),vec3(.95)),1.);
+}`;
+
+// ================= 纹理加载与三维原石雕刻生成 =================
+const texLoader=new T.TextureLoader();
+const loadTex=src=>new Promise(ok=>texLoader.load(src,t=>{
+  t.wrapS=t.wrapT=T.MirroredRepeatWrapping;
+  t.anisotropy=4;ok(t);
+}));
+const hexToVec3=h=>{
+  const n=parseInt(h.slice(1),16);
+  return new T.Vector3(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);
+};
+
+let skin3DTex=null,jadeTexs=[];
+
+// 为每块原石程序化雕刻独一无二的天然河床卵石/山料多面体网格 (Voronoi 棱面 + 沟壑凹凸 + 不对称块度)
+function buildBoulderGeometry(seed,skinIdx){
+  const R=prng(seed*131+17);R();
+  const geo=new T.IcosahedronGeometry(1,56); // ~62,000 三角形，细腻无锯齿且60fps丝滑
+  const pos=geo.attributes.position;
+  // 随机生成 10 个天然解理压平方向（让原石有真石头的棱面和扁度，彻底告别假圆球！）
+  const facets=[];
+  for(let i=0;i<10;i++){
+    const v=V3(R()*2-1,R()*2-1,R()*2-1).normalize();
+    facets.push({v,d:.72+R()*.22,s:.18+R()*.22});
+  }
+  const sx=.95+R()*.32, sy=.76+R()*.24, sz=.86+R()*.28;
+  const p1=R()*6.28,p2=R()*6.28,p3=R()*6.28;
+  const rough=skinIdx===4?.55:(skinIdx===8?1.25:1.0); // 水翻砂圆润，老象皮嶙峋
+
+  for(let i=0;i<pos.count;i++){
+    let x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    let r=1.0;
+    // 天然风化解理棱面压平
+    for(let j=0;j<10;j++){
+      const f=facets[j],dt=x*f.v.x+y*f.v.y+z*f.v.z;
+      if(dt>f.d)r-=(dt-f.d)*f.s;
+    }
+    // 多频天然岩层起伏与凹坑
+    const n1=Math.sin(x*2.1+p1)*Math.cos(y*2.4+p2)*Math.sin(z*1.9+p3);
+    const n2=Math.sin(x*4.7+y*2.2+p2)*Math.sin(z*4.3-x*1.8+p1);
+    const n3=Math.abs(Math.sin(x*9.5+z*8.2+p3)-.2);
+    r+=.13*n1 + .052*rough*n2 - .022*rough*n3;
+    // 底部略微压平使其稳稳落在旋转托盘上
+    let px=x*r*sx, py=y*r*sy, pz=z*r*sz;
+    if(py<-.68)py=-.68+(py+.68)*.38;
+    pos.setXYZ(i,px,py,pz);
+  }
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+// ================= 游戏全局状态 =================
+let G=null,P=null,modalSeq=0,dmLane=0;
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
 function modal(html,btns){
   const seq=++modalSeq;
@@ -415,17 +775,17 @@ function flash(bg,dur=1200){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition=`opacity ${dur}ms`;f.style.opacity=0}));
 }
 function dm(list,n=2){
-  const box=$('dm'),lanes=[15,22,29,36,43];
+  const box=$('dm'),lanes=[14,22,30,38,46];
   for(let i=0;i<n;i++)setTimeout(()=>{
     const s=document.createElement('div');s.className='d';s.textContent=list[Math.random()*list.length|0];
     s.style.top=lanes[(dmLane++)%lanes.length]+'%';
     s.style.color=['#fff','#ffe08a','#8dffb0','#ffb3a8'][Math.random()*4|0];
     box.appendChild(s);setTimeout(()=>s.remove(),5900);
-  },i*rnd(380,920));
+  },i*rnd(380,900));
 }
 function tip(t){$('tip').textContent=t}
 
-// ================= 首页、榜单、图鉴 =================
+// ================= 首页、排行榜、图鉴 =================
 function home(){
   show('home');
   const r=store.get('ydks_rank',[]);
@@ -450,86 +810,18 @@ function showRank(){
   }).join(''):'<p style="opacity:.7;margin:14px 0">虚位以待，快去开第一刀！</p>'),[['关闭',null,'sec']]);
 }
 
-// ================= 空间物理模型 (打灯 = 开窗 = 切面 100% 一致) =================
-// 每块石头在 4 个面上的浅层真实分布：
-// - 正面 (side 0) 以 (pu, pv) 为中心有一块半径 pr 的特征区 (d[5]: 松花/蟒带/雾区)，其余区域与另外三面过渡为外层肉 d[6]
-// - 若 d[8]===1 (边裂)：裂固定在原石右端 (+X端, dir=+1) 或左端 (-X端, dir=-1)：
-//   在正面(0)位于 u≈0.82(或0.18)，背面(2)镜像在 u≈0.18(或0.82)，对应端面(右侧1 或 左侧3)位于正中 u≈0.50！
-function crackUVOnSide(P,s){
-  if(P.d[8]!==1||P.crackGone)return null;
-  const dir=P.cdir; // +1 右端(+X), -1 左端(-X)
-  if(s===0)return{u:dir>0?.81:.19,v:P.cv};
-  if(s===2)return{u:dir>0?.19:.81,v:P.cv};
-  if((dir>0&&s===1)||(dir<0&&s===3))return{u:.50,v:P.cv};
-  return null;
+// ================= 清理场景中的旧原石模型 =================
+function clearStoneMeshes(){
+  if(!P)return;
+  [P.mesh,P.half2,P.chip].forEach(m=>{
+    if(m){scene.remove(m);m.material?.dispose()}
+  });
+  P.geo?.dispose();
+  P.winTex?.dispose();
+  sawGroup.visible=false;torchGroup.visible=false;grinderGroup.visible=false;
 }
 
-// 查询某面 (u,v) 处的浅层玉肉权重: 返回 [w5 (d[5]权重 0..1), hasEdgeCrackHere]
-function shallowAt(P,s,u,v){
-  let w5=0;
-  if(P.d[5]===P.d[6])w5=1;
-  else if(s===0){
-    const dist=Math.hypot((u-P.pu)*1.05,(v-P.pv)*1.15);
-    w5=clamp(1-(dist-P.pr*.55)/(P.pr*.65),0,1);
-  }else if((s===1&&P.pu>.52)||(s===3&&P.pu<.48)){
-    // 蟒带/色带顺着边缘往相邻侧面延伸一小截
-    const edgeU=s===1?.24:.76;
-    const dist=Math.hypot((u-edgeU)*1.3,(v-P.pv)*1.2);
-    w5=clamp(1-dist/.26,0,1)*.75;
-  }
-  const c=crackUVOnSide(P,s);
-  const onCrk=c?Math.hypot((u-c.u)*1.25,(v-c.v)*.75)<.11:false;
-  return[w5,onCrk];
-}
-
-// 为第 s 面预烘焙干窗底图 & 湿窗底图 (包含真实空间过渡 + 边裂纹理)
-function buildSideJadeTex(P,s){
-  const w=P.sk.w,h=P.sk.h,d=P.d;
-  // 先合成空间混合原图 base
-  const base=mk(w,h),bx=base.getContext('2d');
-  cover(bx,FI[d[6]],w,h,(s-1)*10,0);
-  if(d[5]!==d[6]){
-    const feat=mk(w,h),fx=feat.getContext('2d');
-    cover(fx,FI[d[5]],w,h,0,0);
-    // 用有机渐变遮罩裁剪特征区
-    const m=mk(w,h),mx=m.getContext('2d'),R=prng(P.seed+s*97);
-    if(s===0||((s===1&&P.pu>.52)||(s===3&&P.pu<.48))){
-      const cu=(s===0?P.pu:(s===1?.22:.78))*w,cv2=P.pv*h,rad=(s===0?P.pr:.22)*w;
-      for(let i=0;i<7;i++){
-        const ox=cu+(R()-.5)*rad*.55,oy=cv2+(R()-.5)*rad*.45,rr=rad*(.55+R()*.45);
-        const g=mx.createRadialGradient(ox,oy,rr*.15,ox,oy,rr);
-        g.addColorStop(0,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');
-        mx.fillStyle=g;mx.beginPath();mx.arc(ox,oy,rr,0,7);mx.fill();
-      }
-    }
-    fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0);
-    bx.drawImage(feat,0,0);
-  }
-  // 如果该面有边裂，把裂纹真实画进玉肉层
-  const c=crackUVOnSide(P,s);
-  const drawCrk=x=>{
-    if(!c)return;
-    const R=prng(P.seed+55);
-    let px=c.u*w,py=(c.v-.24)*h,ang=Math.PI/2+(R()-.5)*.35;
-    const pts=[[px,py]];
-    for(let i=0;i<12;i++){ang+=(R()-.5)*.42;px+=Math.cos(ang)*h*.042;py+=Math.sin(ang)*h*.042;pts.push([px,py])}
-    [['rgba(20,10,4,.92)',2.4,0],['rgba(255,250,235,.42)',1,1.2]].forEach(([col,lw,o])=>{
-      x.strokeStyle=col;x.lineWidth=lw;x.beginPath();
-      pts.forEach(([a,b],i)=>i?x.lineTo(a+o,b+o):x.moveTo(a+o,b+o));x.stroke();
-    });
-  };
-  const dry=mk(w,h),dx=dry.getContext('2d');
-  dx.drawImage(base,0,0);styleJadeSurface(dx,d[5],w,h,false,P.seed+s);drawCrk(dx);
-
-  const wet=mk(w,h),wx=wet.getContext('2d');
-  wx.drawImage(base,0,0);
-  // 混合高光与水头
-  const dom=(s===0)?d[5]:d[6];
-  styleJadeSurface(wx,dom,w,h,true,P.seed+s+40);drawCrk(wx);
-  return{dry,wet};
-}
-
-// ================= 开局与买石 =================
+// ================= 开局与摊位选石 =================
 function startGame(){
   G={money:1e5,round:0,streak:0,pool:[...S.keys()].sort(()=>Math.random()-.5),log:[]};
   show('game');nextRound();
@@ -540,120 +832,164 @@ function hud(){
   $('gStreak').textContent=G.streak>1?'连涨×'+G.streak+'🔥':'';
 }
 function nextRound(){
+  clearStoneMeshes();P=null;
   if(G.round>=5)return endGame();
-  G.round++;hud();$('play').style.display='none';$('cutbar').classList.remove('on');
+  G.round++;hud();$('play').style.display='none';$('cutbar').classList.remove('on');$('cutlbl').classList.remove('on');
   const sh=$('shop');sh.style.display='flex';
-  const ids=G.pool.splice(0,3);let h='<h2>🏪 瑞丽早市摊位 · 挑一块原石</h2>',can=false;
+  const ids=G.pool.splice(0,3);let h='<h2>🏪 瑞丽早市摊位 · 挑一块 3D 原石</h2>',can=false;
   ids.forEach(i=>{
     const d=S[i],ok=d[4]<=G.money;can||=ok;
-    h+=`<div class="card"><img src="${IMG.stones[d[2]]}"><div class="t"><b>${d[0]}</b><span class="tag">${d[1]}</span><i>重量 ${d[3].toFixed(1)}kg · 皮壳：${['黄沙','白盐砂','黑乌砂','红沙','水翻砂','蟒带','松花','灰裂皮','老象皮'][d[2]]}</i><i>“${d[10]}”</i></div><button data-id="${i}" ${ok?'':'disabled'}>${yen(d[4])}<br>买下</button></div>`;
+    h+=`<div class="card"><img src="${IMG.stones[d[2]]}"><div class="t"><b>${d[0]}</b><span class="tag">${d[1]}</span><i>重量 ${d[3].toFixed(1)}kg · ${SKINS[d[2]][0]}</i><i>“${d[10]}”</i></div><button data-id="${i}" ${ok?'':'disabled'}>${yen(d[4])}<br>买下</button></div>`;
   });
   sh.innerHTML=h;
   sh.querySelectorAll('button').forEach(b=>b.onclick=()=>buy(+b.dataset.id));
   if(!can)modal('<h3>本金不足</h3><p>摊位上的原石都买不起了，提前收摊结算！</p>',[['看战绩结算',endGame]]);
 }
 
-function buy(id){
-  const d=S[id],sk=SK[d[2]];G.money-=d[4];hud();tone(880,1320,.15,'triangle',.16);
-  $('shop').style.display='none';$('play').style.display='flex';resize();
-  const R=prng(id*7919+137);R();
-  P={
-    id,d,sk,side:0,lights:6,mode:'light',phase:'stone',
-    pu:.38+R()*.24,pv:.42+R()*.16,pr:.28+R()*.07,
-    cdir:R()<.5?1:-1,cv:.38+R()*.24,crackGone:false,winCrackSeen:false,edgeCrackSeen:false,
-    cuts:[], // {pair:0|1, nx, ny, off}
-    mask:[0,1,2,3].map(()=>mk(sk.w,sk.h)),
-    wet:[0,1,2,3].map(()=>mk(sk.w,sk.h)),
-    wc:[0,1,2,3].map(()=>mk(sk.w,sk.h)),
-    stex:[],dirty:[0,0,0,0],has:[0,0,0,0],needWet:[0,0,0,0],
-    wstat:[0,1,2,3].map(()=>({a:0,val:0})),
-    edgeSeen:false,edgeFaceIdx:d[6],full:false,
-    face:null,face2:null,faceS:1,dust:0,spray:0,light:null,anim:null,aim:null,spin:null,
-    rf:rnd(.95,1.05),parts:[],seed:id*977+13,lastBid:0,bossNote:''
-  };
-  P.stex=[0,1,2,3].map(s=>buildSideJadeTex(P,s));
-  $('info').innerHTML=`<b>${d[0]}</b> · ${d[1]} <span id="wkg">${d[3].toFixed(1)}</span>kg<br>买入 ${yen(d[4])}　<span id="lt"></span>`;
-  renderSideTabs();
-  tip('按住原石移动手电打灯（6次），或擦窗、转圈查看');
-  dm(DM.start,2);P.lastBid=bid();upd();
-}
-
-function renderSideTabs(){
-  if(!P)return;
-  $('sides').innerHTML=SNAME.map((n,i)=>`<span data-s="${i}" class="${P.side===i?'on':''} ${P.wstat[i].a>.01?'dot':''}">${n[0]}</span>`).join('');
-  $('sides').querySelectorAll('span').forEach(el=>el.onclick=()=>{
-    const to=+el.dataset.s;if(!P||to===P.side||['anim','dust','spin'].includes(P.phase)||P.full)return;
-    A();spinTo(to);
+// 创建原石 ShaderMaterial 实例
+function makeStoneMat(uniBase){
+  const u={};
+  for(const k in uniBase){
+    const val=uniBase[k].value;
+    if(Array.isArray(val))u[k]={value:val.map(v=>v.clone?v.clone():v)};
+    else if(val&&val.clone)u[k]={value:val.clone()};
+    else u[k]={value:val};
+  }
+  return new T.ShaderMaterial({
+    uniforms:u,vertexShader:VERT_SHADER,fragmentShader:FRAG_SHADER,
+    extensions:{derivatives:true}
   });
 }
 
-// ================= 切割半平面几何 (支持 4面 + 竖/斜/横 任意位置) =================
-const ANG_VEC=[[1,0],[.78,.62],[.78,-.62],[0,1]]; // 竖｜, 斜／, 斜＼, 横—
-function sideCutVec(c,s){
-  if(c.pair!==(s&1))return null;
-  const sg=s>=2?-1:1;
-  return{nx:c.nx*sg,ny:c.ny,off:c.off};
+function buy(id){
+  clearStoneMeshes();
+  const d=S[id],sk=SKINS[d[2]];
+  G.money-=d[4];hud();tone(880,1320,.15,'triangle',.16);
+  $('shop').style.display='none';$('play').style.display='flex';resize();
+
+  const R=prng(id*7919+137);R();
+  const geo=buildBoulderGeometry(id+1,d[2]);
+  // 采样 600 个内部体素点用于精确计算任意三维切刀后的剩余重量与切除比例！
+  const pos=geo.attributes.position,samples=[];
+  for(let i=0;i<pos.count;i+=Math.max(1,(pos.count/450)|0)){
+    const vx=pos.getX(i),vy=pos.getY(i),vz=pos.getZ(i);
+    for(const sc of[.42,.74,.96])samples.push(V3(vx*sc,vy*sc,vz*sc));
+  }
+
+  // 球面开窗贴图 (512x256: R=打磨深度, G=喷水湿度)
+  const winCv=document.createElement('canvas');winCv.width=512;winCv.height=256;
+  const winCtx=winCv.getContext('2d');winCtx.fillStyle='#000';winCtx.fillRect(0,0,512,256);
+  const winTex=new T.CanvasTexture(winCv);
+  winTex.wrapS=T.RepeatWrapping;winTex.wrapT=T.ClampToEdgeWrapping;
+
+  // 特征色带方向 (默认朝向正面偏微侧，方便玩家转石寻找)
+  const featDir=V3((R()-.5)*.7,(R()-.5)*.45,.85).normalize();
+  const featCos=d[5]===d[6]?-1.2:.38; // d[5]===d[6] 时全身皮下一致
+  // 边裂三维平面 (例如位于右侧或左侧约 0.56 处)
+  const cSign=R()<.5?1:-1;
+  const crackN=V3(cSign*(.85+R()*.15),(R()-.5)*.3,(R()-.5)*.3).normalize();
+  const crackD=d[8]===1?(.46+R()*.10):.05;
+
+  const uni={
+    uSkinTex:{value:skin3DTex},uWinMap:{value:winTex},
+    uTexWin:{value:jadeTexs[d[5]]},uTexEdge:{value:jadeTexs[d[6]]},uTexCore:{value:jadeTexs[d[7]]},
+    uCuts:{value:[new T.Vector4(1,0,0,9),new T.Vector4(1,0,0,9),new T.Vector4(1,0,0,9),new T.Vector4(1,0,0,9)]},
+    uCutWet:{value:new T.Vector4(0,0,0,0)},
+    uCutCnt:{value:0},
+    uSkinC1:{value:V3(...sk[1])},uSkinC2:{value:V3(...sk[2])},uFogCol:{value:V3(...sk[6])},
+    uSkinPar:{value:V3(sk[4],sk[5],d[2])},
+    uFeatDir:{value:featDir},uFeatCos:{value:featCos},
+    uTr:{value:V3(F[d[5]][3],F[d[6]][3],F[d[7]][3])},
+    uGlowWin:{value:hexToVec3(F[d[5]][2])},uGlowEdge:{value:hexToVec3(F[d[6]][2])},uGlowCore:{value:hexToVec3(F[d[7]][2])},
+    uCrackType:{value:d[8]},uCotton:{value:d[9]},
+    uCrackN:{value:crackN},uCrackD:{value:crackD},
+    uAim:{value:new T.Vector4(1,0,0,0)},uAimMode:{value:0},uKerfY:{value:99},
+    uLightPos:{value:V3(0,0,1)},uLightOn:{value:0},uLightInWin:{value:0},uSkinTr:{value:sk[3]},
+    uTime:{value:0}
+  };
+
+  const mat=makeStoneMat(uni);
+  const mesh=new T.Mesh(geo,mat);
+  mesh.position.set(0,-.22,0);
+  scene.add(mesh);
+
+  P={
+    id,d,sk,geo,mesh,mat,uni,samples,
+    winCv,winCtx,winTex,
+    dryPts:[],wetPts:[],needWetWindow:false,needWetCut:-1,
+    winArea:0,winUnitVal:F[d[6]][1],winZones:new Set(),winCrackSeen:false,
+    cuts:[], // {n:Vector3, d:number, wet:number, faceFi:number}
+    crackN,crackD,featDir,featCos,crackGone:false,edgeSeen:false,edgeFaceIdx:d[6],edgeCrackSeen:false,full:false,
+    half2:null,chip:null,
+    lights:6,lightT0:0,
+    mode:'orbit',phase:'stone', // stone | saw | dust | split
+    yaw:0,pitch:.08,vyaw:.008,vpitch:0,targetYaw:null,
+    aim:null,sawAnim:null,sprayAnim:null,
+    rf:rnd(.95,1.05),lastBid:0,bossNote:''
+  };
+
+  $('info').innerHTML=`<b>${d[0]}</b> · ${d[1]} <span id="wkg">${d[3].toFixed(1)}</span>kg<br>买入 ${yen(d[4])}　<span id="lt"></span>`;
+  tip('手指任意拖动 360° 旋转原石，观察立体皮壳、莽带与裂纹');
+  dm(DM.start,2);P.lastBid=bid();upd();
 }
-function pixelKept(s,x,y){
-  const w=P.sk.w,h=P.sk.h,dx=x/w-.5,dy=y/h-.5;
-  for(const c of P.cuts){
-    const v=sideCutVec(c,s);
-    if(v&&v.nx*dx+v.ny*dy>v.off)return false;
+
+// ================= 三维体素采样：剩余重量、切除比例、边裂切除判定 =================
+function ptKept(p,cuts=P.cuts){
+  for(let i=0;i<cuts.length;i++){
+    if(p.dot(cuts[i].n)>cuts[i].d)return false;
   }
   return true;
 }
 function weightFrac(){
-  if(!P.cuts.length)return 1;
-  let f=1;
-  for(const p of[0,1]){
-    const a=P.sk.al[p];let k=0;
-    for(let y=0;y<a.h;y+=2)for(let x=0;x<a.w;x+=2)if(a.a[y*a.w+x]&&pixelKept(p,x,y))k++;
-    f*=clamp(k*4/a.cnt,.25,1);
-  }
-  return clamp(f,.28,1);
+  if(!P||!P.cuts.length)return 1;
+  let k=0;
+  for(let i=0;i<P.samples.length;i++)if(ptKept(P.samples[i]))k++;
+  return clamp(k/P.samples.length,.25,1);
 }
-// 预览当前瞄准刀线会切掉多少比例 (返回 [左/上半比例, 右/下半比例])
-function aimSplitFrac(s,nx,ny,off){
-  const a=P.sk.al[s],w=a.w,h=a.h;let neg=0,pos=0;
-  for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){
-    if(!a.a[y*w+x]||!pixelKept(s,x,y))continue;
-    (nx*(x/w-.5)+ny*(y/h-.5)<=off)?neg++:pos++;
+function splitRatio(nObj,dVal){
+  let keep=0,cut=0;
+  for(let i=0;i<P.samples.length;i++){
+    const p=P.samples[i];if(!ptKept(p))continue;
+    if(p.dot(nObj)<=dVal)keep++;else cut++;
   }
-  const tot=Math.max(1,neg+pos);
-  return[neg/tot,pos/tot];
+  const tot=Math.max(1,keep+cut);
+  return[keep/tot,cut/tot];
+}
+function checkCrackRemaining(){
+  if(P.d[8]!==1)return false;
+  // 检查留存体素中是否还有落在边裂平面附近的点
+  let near=0;
+  for(let i=0;i<P.samples.length;i++){
+    const p=P.samples[i];if(!ptKept(p))continue;
+    if(Math.abs(p.dot(P.crackN)-P.crackD)<.11)near++;
+  }
+  return near>6;
 }
 
-// ================= 翡翠估值与涨跌系统 =================
+// ================= 翡翠估值与持续涨跌逻辑 =================
 function crackActive(){return P.d[8]===1&&!P.crackGone}
 function trueV(){
   const d=P.d,kg=d[3]*weightFrac();
   const cm=d[8]===2?.30:crackActive()?.76:1;
   return F[d[7]][1]*kg*cm*(d[9]?.74:1);
 }
-function totalWinStats(){
-  let a=0,valSum=0,sides=0;
-  for(let s=0;s<4;s++)if(P.wstat[s].a>.008){a+=P.wstat[s].a;valSum+=P.wstat[s].val*P.wstat[s].a;sides++}
-  return{a,pct:Math.min(99,Math.max(1,Math.round(a*32))),sides,unitVal:a>0?valSum/a:0};
-}
 function bid(){
-  const d=P.d,kg=d[3]*weightFrac(),price=d[4],ws=totalWinStats();
+  const d=P.d,wf=weightFrac(),kg=d[3]*wf,price=d[4];
   let v;
   if(P.full){
     v=trueV()*.95;
   }else{
-    // 基础原石回收价 (随剩余重量调整)
-    const rawBase=price*.88*(.35+.65*weightFrac());
-    let seen=rawBase,conf=0;
-    if(ws.a>.008){
-      const wv=ws.unitVal*kg*(P.winCrackSeen&&crackActive()?.78:1);
-      // 随开窗总面积 + 多面开窗数量提升老板信心度 (持续判断涨跌!)
-      conf=clamp(Math.sqrt(ws.a/.38)*(1+.10*(ws.sides-1)),.16,.80);
+    const rawBase=price*.88*(.35+.65*wf);
+    let seen=rawBase;
+    if(P.winArea>.008){
+      const wv=P.winUnitVal*kg*(P.winCrackSeen&&crackActive()?.78:1);
+      const zonesBonus=1+.08*Math.max(0,P.winZones.size-1);
+      const conf=clamp(Math.sqrt(P.winArea/.26)*zonesBonus,.18,.82);
       seen=rawBase*(1-conf)+wv*.90*conf;
     }
     if(P.edgeSeen){
       const ev=F[P.edgeFaceIdx][1]*kg*(P.edgeCrackSeen&&crackActive()?.76:1)*.88;
-      // 如果既有开窗又有切边，综合两者信息（切边权重更高）
-      seen=ws.a>.008?(seen*.35+ev*.65):(rawBase*.22+ev*.78);
+      seen=P.winArea>.008?(seen*.35+ev*.65):(rawBase*.22+ev*.78);
     }
     v=seen;
   }
@@ -672,413 +1008,528 @@ function animNum(el,a,b){
 
 function upd(){
   if(!P)return;
-  const b=bid(),p=P.d[4],busy=['anim','dust','spin'].includes(P.phase),ws=totalWinStats(),wf=weightFrac();
+  const b=bid(),p=P.d[4],busy=P.phase==='saw',wf=weightFrac();
   const wkg=$('wkg');if(wkg)wkg.textContent=(P.d[3]*wf).toFixed(1);
   let pre;
   if(P.full){
     const d=P.d;
-    pre=`一刀两半，芯是【${F[d[7]][0]}】`+(d[8]===2?'，贯穿恶裂！':'')+(crackActive()?'，带边裂':'')+(d[9]?'，有棉絮':'');
-  }else if(P.edgeSeen){
-    pre=`切边见【${F[P.edgeFaceIdx][0]}】`+(P.crackGone?'（边裂已切净！）':P.edgeCrackSeen&&crackActive()?'（切面见裂）':'')+(ws.a>.01?`，已开${ws.sides}面窗`:'');
-  }else if(ws.a>.008){
-    pre=(P.bossNote||`已开${ws.sides}面窗(${ws.pct}%)`)
+    pre=`3D一刀两半，石芯【${F[d[7]][0]}】`+(d[8]===2?'，贯穿恶裂！':'')+(crackActive()?'，带边裂':'')+(d[9]?'，带雪花棉':'');
+  }else if(P.edgeSeen&&P.needWetCut<0){
+    pre=`切面见【${F[P.edgeFaceIdx][0]}】`+(P.crackGone?'（边裂已切净！）':P.edgeCrackSeen&&crackActive()?'（切面见裂）':'')+(P.winArea>.01?`，另开${P.winZones.size}处窗`:'');
+  }else if(P.winArea>.008){
+    pre=(P.bossNote||`已开${P.winZones.size}处窗(${Math.min(99,Math.round(P.winArea*100))}%)`)
       +(P.winCrackSeen&&crackActive()?'，窗内见裂':'');
   }else{
     pre='原石未开，我按行情八八折收';
   }
+
+  const waitDust=P.needWetCut>=0;
   const dlt=b-P.lastBid;
-  const ar=busy||!dlt?'':dlt>0?`<span class="ar up">↑涨 ${yen(dlt)}</span>`:`<span class="ar dn">↓跌 ${yen(-dlt)}</span>`;
-  $('boss').innerHTML=busy?'……切石机轰鸣，屏住呼吸……':
+  const ar=(busy||waitDust||!dlt)?'':dlt>0?`<span class="ar up">↑涨 ${yen(dlt)}</span>`:`<span class="ar dn">↓跌 ${yen(-dlt)}</span>`;
+  $('boss').innerHTML=busy?'……金刚石锯片切入中，屏住呼吸……':waitDust?'……切面盖满白浆锯痕，快点💧喷水冲开看货！……':
     `${pre}<br>我出 <b class="${b>=p?'up':''}" id="bv">${yen(P.lastBid)}</b>${ar} <small>（比买价${b>=p?'赚 ':'亏 '}${yen(Math.abs(b-p))}）</small>`;
-  if(!busy){const el=$('bv');if(el&&dlt)animNum(el,P.lastBid,b);P.lastBid=b}
+  if(!busy&&!waitDust){const el=$('bv');if(el&&dlt)animNum(el,P.lastBid,b);P.lastBid=b}
 
   const q=s=>document.querySelector(`[data-a="${s}"]`);
-  q('win').disabled=busy||P.full;q('win').classList.toggle('on',P.mode==='scratch');q('win').textContent=P.mode==='scratch'?'擦窗中':'擦窗';
-  q('spin').disabled=busy||P.full;
-  q('edge').disabled=busy||P.full||wf<.45;q('edge').classList.toggle('on',P.aim?.type==='edge');q('edge').textContent=P.aim?.type==='edge'?'✓下刀':'切边';
-  q('full').disabled=busy||P.full;q('full').classList.toggle('on',P.aim?.type==='full');q('full').textContent=P.aim?.type==='full'?'✓下刀':'一刀切';
-  q('sell').disabled=busy;
-  $('cutbar').classList.toggle('on',!!(P.aim&&P.phase==='stone'));
-  const showW=!!(P.phase==='dust'||(P.phase==='stone'&&P.needWet[P.side]));
+  q('orbit').disabled=busy;q('orbit').classList.toggle('on',P.mode==='orbit'&&!P.aim);
+  q('light').disabled=busy||P.full;q('light').classList.toggle('on',P.mode==='light');
+  q('win').disabled=busy||P.full||waitDust;q('win').classList.toggle('on',P.mode==='win');q('win').textContent=P.mode==='win'?'打磨中':'擦窗';
+  q('edge').disabled=busy||P.full||waitDust||wf<.44||P.cuts.length>=3;
+  q('edge').classList.toggle('on',P.aim?.type==='edge');q('edge').textContent=P.aim?.type==='edge'?'✓下刀':'切边';
+  q('full').disabled=busy||P.full||waitDust||P.cuts.length>=3;
+  q('full').classList.toggle('on',P.aim?.type==='full');q('full').textContent=P.aim?.type==='full'?'✓下刀':'一刀切';
+  q('sell').disabled=busy||waitDust;
+
+  $('cutbar').classList.toggle('on',!!(P.aim&&!busy));
+  $('cutlbl').classList.toggle('on',!!(P.aim&&!busy));
+  const showW=!!(waitDust||P.needWetWindow);
   $('water').style.display=showW?'block':'none';
-  $('stage').classList.toggle('has-w',showW);
-  const lt=$('lt');if(lt)lt.textContent=`🔦×${P.lights} · ${SNAME[P.side]}`;
-  renderSideTabs();
+  stage.classList.toggle('has-w',showW);
+  const lt=$('lt');if(lt)lt.textContent=`🔦×${P.lights}`;
 }
 
-// ================= 按钮与操作控制 =================
-document.querySelectorAll('#acts button').forEach(b=>b.onclick=()=>act(b.dataset.a));
+// ================= 三维激光选刀平面计算 (随当前玩家旋转视角自适应！) =================
+const ANG_LIST=[0, Math.PI*.23, -Math.PI*.23, Math.PI*.5]; // 竖｜, 斜／, 斜＼, 横—
+function updateAimPlane(wantScreenOff){
+  if(!P?.aim)return;
+  const ang=ANG_LIST[P.aim.ai];
+  // 屏幕空间的切面法线转换到当前原石局部三维坐标系！
+  const nWorld=V3(Math.cos(ang),Math.sin(ang),0).normalize();
+  const invQ=P.mesh.quaternion.clone().invert();
+  const nObj=nWorld.clone().applyQuaternion(invQ).normalize();
+
+  // 搜索符合切边(切除 10%~35%) 或 一刀切(两半 32%~68%) 的三维平面偏移 d
+  let bestD=0,bestDist=99,bestKeep=.5,bestCut=.5,bestFlip=1;
+  for(let d=-.78;d<=.78;d+=.03){
+    const[fKeep,fCut]=splitRatio(nObj,d);
+    if(P.aim.type==='edge'){
+      // 允许切右侧/下侧 (fCut 为小块) 或切左侧/上侧 (fKeep 为小块)！
+      const mn=Math.min(fKeep,fCut);
+      if(mn>=.09&&mn<=.36&&Math.abs(d-wantScreenOff)<bestDist){
+        bestDist=Math.abs(d-wantScreenOff);bestD=d;bestKeep=fKeep;bestCut=fCut;
+        bestFlip=fCut<=fKeep?1:-1; // 确保法线正侧 (+n) 始终指向被切掉的小块！
+      }
+    }else{
+      const mn=Math.min(fKeep,fCut);
+      if(mn>=.30&&Math.abs(d-wantScreenOff)<bestDist){
+        bestDist=Math.abs(d-wantScreenOff);bestD=d;bestKeep=fKeep;bestCut=fCut;bestFlip=1;
+      }
+    }
+  }
+  const finalN=nObj.clone().multiplyScalar(bestFlip);
+  const finalD=bestD*bestFlip;
+  P.aim.nObj=finalN;P.aim.d=finalD;P.aim.rawOff=bestD;
+  const cutPct=P.aim.type==='edge'?Math.min(bestKeep,bestCut):bestCut;
+  P.aim.cutPct=cutPct;
+  P.uni.uAim.value.set(finalN.x,finalN.y,finalN.z,finalD);
+  P.uni.uAimMode.value=P.aim.type==='edge'?1:2;
+
+  const kgNow=P.d[3]*weightFrac();
+  $('cutlbl').textContent=P.aim.type==='edge'?
+    `✂ 3D激光选位：切去 ${Math.round(cutPct*100)}%（约 ${(kgNow*cutPct).toFixed(1)}kg）· 拖动红线可移位`:
+    `✂ 3D一刀两半：${Math.round((1-cutPct)*100)}% / ${Math.round(cutPct*100)}% · 拖动红线可移位`;
+}
+
+// ================= 顶部/底部按钮操作 =================
+$('bSpin90').onclick=()=>{
+  if(!P||P.phase==='saw')return;A();
+  P.targetYaw=(P.targetYaw??P.yaw)+Math.PI/2;
+  if(P.aim)setTimeout(()=>updateAimPlane(P.aim.rawOff),320);
+  tone(420,560,.08,'sine',.08);
+};
 $('water').onclick=()=>{A();spray()};
-$('bCutGo').onclick=()=>{A();if(P?.aim)doCut()};
+$('bCutGo').onclick=()=>{A();if(P?.aim)startSaw()};
+
 document.querySelectorAll('#cutbar button[data-ang]').forEach(b=>b.onclick=()=>{
   if(!P?.aim)return;A();
   const ai=+b.dataset.ang;P.aim.ai=ai;
   document.querySelectorAll('#cutbar button[data-ang]').forEach(e=>e.classList.toggle('on',+e.dataset.ang===ai));
-  const[nx,ny]=ANG_VEC[ai];P.aim.nx=nx;P.aim.ny=ny;
-  clampAimOffset(P.aim.off);tone(600,760,.07,'sine',.1);
+  updateAimPlane(P.aim.rawOff);
+  tone(600,760,.07,'sine',.1);
 });
 
-function spinTo(to){
-  P.aim=null;P.mode='light';P.phase='spin';
-  P.spin={t0:performance.now(),to,sw:0};
-  noise(.32,550,.11);tip('');upd();
-}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
 
-function clampAimOffset(want){
-  // 根据切边(切掉 10%~36%) 或 一刀切(对半 32%~68%) 约束刀线偏移
-  const{nx,ny,type}=P.aim;
-  let best=0,bd=99;
-  for(let o=-.44;o<=.44;o+=.02){
-    const[f1,f2]=aimSplitFrac(P.side,nx,ny,o);
-    const mn=Math.min(f1,f2);
-    const ok=type==='edge'?(mn>=.09&&mn<=.37):(mn>=.30);
-    if(ok&&Math.abs(o-want)<bd){bd=Math.abs(o-want);best=o}
-  }
-  P.aim.off=best;
-  const[f1,f2]=aimSplitFrac(P.side,nx,ny,best);
-  P.aim.f1=f1;P.aim.f2=f2;P.aim.discardPos=f2<=f1; // edge切掉较小的一侧
+function clearAim(){
+  if(!P)return;
+  P.aim=null;P.uni.uAimMode.value=0;
+  $('cutbar').classList.remove('on');$('cutlbl').classList.remove('on');
 }
 
 function act(a){
-  if(!P)return;A();
+  if(!P||P.phase==='saw')return;A();
   if(a==='sell')return sell();
-  if(a==='win'){
-    P.aim=null;P.mode=P.mode==='scratch'?'light':'scratch';P.phase='stone';
-    tip(P.mode==='scratch'?'手指在石头上来回磨开窗口，磨完点💧喷水看涨跌':'按住石头移动手电打灯，观察水头与阻光');
+  if(P.needWetCut>=0&&(a==='win'||a==='edge'||a==='full')){
+    tip('请先点右下角「💧喷水」冲掉切面石粉看清切面！');return;
+  }
+  torchGroup.visible=false;grinderGroup.visible=false;
+  if(a==='orbit'){
+    clearAim();P.mode='orbit';
+    tip('手指上下左右拖动，360° 自由旋转观察立体原石');upd();return;
+  }
+  if(a==='light'){
+    clearAim();P.mode=P.mode==='light'?'orbit':'light';
+    tip(P.mode==='light'?'按住原石任意部位滑动 3D 强光手电，探水头与内部阻光裂纹':'手指拖动 360° 自由旋转原石');
     upd();return;
   }
-  if(a==='spin'){spinTo((P.side+1)%4);return}
-  if(P.aim&&P.aim.type===a)return doCut();
-  P.mode='aim';P.phase='stone';
-  const ai=P.aim?P.aim.ai:0,[nx,ny]=ANG_VEC[ai];
+  if(a==='win'){
+    clearAim();P.mode=P.mode==='win'?'orbit':'win';
+    tip(P.mode==='win'?'手指在 3D 原石上摩擦雕刻开窗（可先转到任意面再磨），磨完点💧喷水':'手指拖动 360° 自由旋转原石');
+    upd();return;
+  }
+  // 切边 或 一刀切
+  if(P.aim&&P.aim.type===a)return startSaw();
+  P.mode='aim';
+  const ai=P.aim?P.aim.ai:0;
   document.querySelectorAll('#cutbar button[data-ang]').forEach(e=>e.classList.toggle('on',+e.dataset.ang===ai));
-  P.aim={type:a,ai,nx,ny,off:0,f1:.5,f2:.5,discardPos:true};
-  // 若该面有已知边裂，默认刀线放在右侧或正中供玩家自由拖选
-  clampAimOffset(a==='edge'?.22:0);
-  tip(a==='edge'?'拖动红线选切边位置（可换刀向切掉边裂），再点「✓下刀」':'拖动红线选一刀两断的位置与角度，再点「✓下刀」');
+  P.aim={type:a,ai,nObj:V3(1,0,0),d:0,rawOff:a==='edge'?.38:0,cutPct:.2};
+  updateAimPlane(P.aim.rawOff);
+  tip(a==='edge'?'在原石上拖动三维激光红线选切边位置（也可点右上🔄转90°换面切），再点「✓下刀」':'拖动三维激光红线选一刀两断位置与角度，再点「✓下刀」');
   upd();
 }
 
-function doCut(){
-  const am=P.aim;P.aim=null;P.mode='light';P.phase='anim';
-  P.anim={...am,t0:performance.now(),hit:false};
-  noise(1.35,2700,.17);tone(145,92,1.35,'sawtooth',.06);tip('');upd();
+// ================= 启动三维金刚石圆锯切割动画 =================
+function startSaw(){
+  if(!P?.aim)return;
+  const am={...P.aim,nObj:P.aim.nObj.clone()};
+  clearAim();
+  P.mode='orbit';P.phase='saw';
+  torchGroup.visible=false;grinderGroup.visible=false;P.uni.uLightOn.value=0;
+
+  // 将三维锯片平面精确对齐到原石世界空间中的激光切面！
+  const nWorld=am.nObj.clone().applyQuaternion(P.mesh.quaternion).normalize();
+  const centerWorld=P.mesh.position.clone().add(nWorld.clone().multiplyScalar(am.d));
+  const qSaw=new T.Quaternion().setFromUnitVectors(V3(1,0,0),nWorld);
+  sawGroup.quaternion.copy(qSaw);
+  sawGroup.visible=true;
+
+  P.uni.uAim.value.set(am.nObj.x,am.nObj.y,am.nObj.z,am.d);
+  P.uni.uAimMode.value=3; // 实时雕刻深黑锯缝
+  P.uni.uKerfY.value=2.5;
+
+  P.sawAnim={am,t0:performance.now(),centerWorld,nWorld,hit:false,doneSplit:false};
+  noise(1.55,2650,.18);tone(135,88,1.5,'sawtooth',.07);
+  tip('');upd();
 }
 
-// ================= 触控交互：按住滑动打灯 / 擦窗 / 拖动刀线 / 转盘滑动 =================
-function rectOf(t){
-  const s=Math.min(W*.82/P.sk.w,H*.60/P.sk.h),w=P.sk.w*s,h=P.sk.h*s;
-  return{x:(W-w)/2,y:H*.51-h/2+Math.sin(t/950)*2.2,w,h,s};
-}
-function toImg(e){
-  const b=cv.getBoundingClientRect(),R=rectOf(performance.now());
-  return{x:(e.clientX-b.left-R.x)/R.s,y:(e.clientY-b.top-R.y)/R.s,sx:e.clientX-b.left,sy:e.clientY-b.top};
-}
-function hit(p){
-  const a=P.sk.al[P.side],x=p.x|0,y=p.y|0;
-  return x>=0&&y>=0&&x<a.w&&y<a.h&&a.a[y*a.w+x]&&pixelKept(P.side,x,y);
-}
+// 锯片切透瞬间：物理分离两个真实 3D 网格！（切边碎块滚落 / 一刀切双半块像书本一样向左右摊开！）
+function execute3DSplit(sa){
+  const am=sa.am,slot=P.cuts.length;
+  // 判断这一刀切面露出的真实玉肉
+  const probe=am.nObj.clone().multiplyScalar(Math.max(.2,am.d));
+  const featDot=probe.clone().normalize().dot(P.featDir);
+  const eFi=featDot>P.featCos?P.d[5]:P.d[6];
 
-let scratching=false,draggingAim=false,holdingLight=false,turnDragX=null,lastScr=0;
+  // 1. 主石压入该三维切割平面 (初始湿度 0 = 白浆锯痕层)
+  P.cuts.push({n:am.nObj.clone(),d:am.d,wet:0,faceFi:eFi});
+  syncCutsToUniforms(P.uni,P.cuts);
+  P.needWetCut=slot;
 
-cv.addEventListener('pointerdown',e=>{
-  if(!P)return;A();
-  cv.setPointerCapture?.(e.pointerId);
-  if(P.phase==='dust')return spray();
-  if(P.phase==='face'){
-    if(!P.full){P.phase='stone';tip('已切去边角！可继续擦窗、转圈、再切边或一刀切');upd()}
-    return;
+  // 2. 构建互补切面的第二块真实 3D 原石网格！
+  const compCuts=P.cuts.slice(0,-1).map(c=>({n:c.n.clone(),d:c.d,wet:c.wet}));
+  compCuts.push({n:am.nObj.clone().negate(),d:-am.d,wet:0});
+  const mat2=makeStoneMat(P.uni);
+  mat2.uniforms.uWinMap.value=P.winTex;
+  syncCutsToUniforms(mat2.uniforms,compCuts);
+  mat2.uniforms.uAimMode.value=0;
+
+  const mesh2=new T.Mesh(P.geo,mat2);
+  mesh2.position.copy(P.mesh.position);
+  mesh2.quaternion.copy(P.mesh.quaternion);
+  scene.add(mesh2);
+
+  if(am.type==='edge'){
+    // 切边：小块 3D 原石沿切面法线物理弹开并滚落桌面消失！
+    if(P.chip){scene.remove(P.chip);P.chip.material.dispose()}
+    P.chip=mesh2;
+    const outDir=sa.nWorld.clone();
+    P.chip.userData={
+      v:outDir.multiplyScalar(.045).add(V3(0,.025,.01)),
+      rot:V3(rnd(-.06,.06),rnd(-.05,.05),rnd(-.07,.07)),
+      age:0
+    };
+    // 主石自动微微转向镜头展示新鲜切面
+    const targetN=V3(.28,.18,.94).normalize();
+    const curN=am.nObj.clone().applyQuaternion(P.mesh.quaternion);
+    const dq=new T.Quaternion().setFromUnitVectors(curN,targetN);
+    P.rotAnim={t0:performance.now(),q0:P.mesh.quaternion.clone(),q1:dq.multiply(P.mesh.quaternion.clone())};
+
+    P.edgeSeen=true;P.edgeFaceIdx=eFi;
+    // 检测是否把三维边裂整个切掉了！
+    if(P.d[8]===1&&!P.crackGone){
+      if(!checkCrackRemaining()){
+        P.crackGone=true;
+      }else if(Math.abs(am.nObj.dot(P.crackN)*am.d - P.crackD)<.14){
+        P.edgeCrackSeen=true;
+      }
+    }
+  }else{
+    // 一刀切：左右两半真实 3D 原石像翻书一样在转盘上对半摊开，双切面同时朝向镜头！
+    P.full=true;
+    P.half2=mesh2;P.half2Slot=compCuts.length-1;
+    const qFaceCamL=new T.Quaternion().setFromUnitVectors(am.nObj,V3(.22,.14,.96).normalize());
+    const qFaceCamR=new T.Quaternion().setFromUnitVectors(am.nObj.clone().negate(),V3(-.22,.14,.96).normalize());
+    P.openAnim={
+      t0:performance.now(),
+      p0:P.mesh.position.clone(),
+      q0:P.mesh.quaternion.clone(),
+      qL:qFaceCamL,qR:qFaceCamR
+    };
   }
-  if(P.phase!=='stone')return;
-  const p=toImg(e),R=rectOf(performance.now());
+  tone(320,160,.18,'triangle',.16);vib(40);
+  tip('👆 三维切面盖满白灰石粉！点切面或点「💧喷水」冲水揭晓！');
+  upd();
+}
+
+function syncCutsToUniforms(u,cuts){
+  u.uCutCnt.value=cuts.length;
+  const w=[0,0,0,0];
+  for(let i=0;i<4;i++){
+    if(i<cuts.length){
+      u.uCuts.value[i].set(cuts[i].n.x,cuts[i].n.y,cuts[i].n.z,cuts[i].d);
+      w[i]=cuts[i].wet;
+    }else u.uCuts.value[i].set(1,0,0,9);
+  }
+  u.uCutWet.value.set(w[0],w[1],w[2],w[3]);
+}
+
+// ================= 三维射线拾取：自由360°转石 / 3D压灯滑动 / 3D凹槽打磨擦窗 / 拖动3D激光线 =================
+const ray=new T.Raycaster();
+let ptrDown=false,lastX=0,lastY=0,lastGrindSound=0;
+
+function rayHitStone(clientX,clientY){
+  const b=ren.domElement.getBoundingClientRect();
+  const ndc={x:((clientX-b.left)/b.width)*2-1,y:1-((clientY-b.top)/b.height)*2};
+  ray.setFromCamera(ndc,cam);
+  const targets=P.half2?[P.mesh,P.half2]:[P.mesh];
+  const h=ray.intersectObjects(targets,false)[0];
+  return{h,ndc};
+}
+
+function objDirToWinUV(pObj){
+  const n=pObj.clone().normalize();
+  let u=Math.atan2(n.z,n.x)/(Math.PI*2)+.5;
+  let v=1-(Math.asin(clamp(n.y,-1,1))/Math.PI+.5); // Canvas Y 轴向下，对应 WebGL flipY=true
+  return{u,v};
+}
+
+// 在球面贴图上画圆刷（自动处理经度 u=0/1 环绕与高纬度拉伸补偿，任何角度开窗都圆润无接缝！）
+function paintSpherical(ctx,u,v,rad,rgbaCenter,rgbaEdge){
+  const latScale=1/Math.max(.35,Math.sin(clamp(v,.08,.92)*Math.PI));
+  const rx=rad*512*Math.min(2.2,latScale),ry=rad*256;
+  const cy=v*256;
+  for(const off of[-512,0,512]){
+    const cx=u*512+off;
+    if(cx+rx<0||cx-rx>512)continue;
+    ctx.save();ctx.translate(cx,cy);ctx.scale(rx/ry,1);
+    const g=ctx.createRadialGradient(0,0,0,0,0,ry);
+    g.addColorStop(0,rgbaCenter);g.addColorStop(.58,rgbaCenter);g.addColorStop(1,rgbaEdge);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,ry,0,7);ctx.fill();
+    ctx.restore();
+  }
+}
+
+ren.domElement.addEventListener('pointerdown',e=>{
+  if(!P||P.phase==='saw')return;A();
+  ren.domElement.setPointerCapture?.(e.pointerId);
+  ptrDown=true;lastX=e.clientX;lastY=e.clientY;P.targetYaw=null;
+
+  // 若刚切开盖着石粉，点石头直接触发喷水清洗！
+  if(P.needWetCut>=0){
+    const{h}=rayHitStone(e.clientX,e.clientY);
+    if(h){spray();ptrDown=false;return}
+  }
+
   if(P.mode==='aim'&&P.aim){
-    draggingAim=true;
-    const u=p.x/P.sk.w-.5,v=p.y/P.sk.h-.5;
-    clampAimOffset(P.aim.nx*u+P.aim.ny*v);return;
+    dragAimTo(e.clientX,e.clientY);return;
   }
-  if(P.mode==='scratch'){
-    if(hit(p)){scratching=true;scratch(p);return}
+  if(P.mode==='win'&&!P.full){
+    const{h}=rayHitStone(e.clientX,e.clientY);
+    if(h){grindAtHit(h);return}
   }
-  // 底部转盘左右滑动也可转圈
-  if(!hit(p)&&p.sy>R.y+R.h*.78){turnDragX=p.sx;return}
-  if(!hit(p))return;
-  // 打灯：若当前灯还亮着，直接移动不重复扣电；否则消耗1次电量并可按住拖动3秒！
-  const now=performance.now();
-  if(!P.light||(now-P.light.t0)>2900){
-    if(!P.lights){tip('手电没电了，靠擦窗或下刀判断吧！');tone(200,150,.12,'square',.08);return}
-    P.lights--;
-    P.light={p,t0:now};
-    tone(980,1020,.05,'square',.07);
+  if(P.mode==='light'&&!P.full){
+    const{h}=rayHitStone(e.clientX,e.clientY);
+    if(h){
+      const now=performance.now();
+      if(now-P.lightT0>3100){
+        if(!P.lights){tip('手电没电了！可擦窗或选位置下刀');tone(200,145,.12,'square',.08);return}
+        P.lights--;P.lightT0=now;tone(980,1040,.05,'square',.07);upd();
+      }
+      shineAtHit(h);return;
+    }
   }
-  holdingLight=true;
-  updateLightAt(p);
-  upd();
+  // 默认：自由 3D 旋转原石（或双半块）
+  P.vyaw=0;P.vpitch=0;
 });
 
-cv.addEventListener('pointermove',e=>{
-  if(!P)return;
-  const p=toImg(e);
-  if(scratching&&P.phase==='stone')scratch(p);
-  else if(draggingAim&&P.aim){
-    clampAimOffset(P.aim.nx*(p.x/P.sk.w-.5)+P.aim.ny*(p.y/P.sk.h-.5));
-  }else if(holdingLight&&P.light&&P.phase==='stone'){
-    if(hit(p))updateLightAt(p);
-  }else if(turnDragX!==null&&Math.abs(p.sx-turnDragX)>42){
-    const dir=p.sx<turnDragX?1:3;turnDragX=null;
-    if(!P.full&&P.phase==='stone')spinTo((P.side+dir)%4);
+ren.domElement.addEventListener('pointermove',e=>{
+  if(!ptrDown||!P||P.phase==='saw')return;
+  const dx=e.clientX-lastX,dy=e.clientY-lastY;
+  lastX=e.clientX;lastY=e.clientY;
+
+  if(P.mode==='aim'&&P.aim){
+    dragAimTo(e.clientX,e.clientY);return;
   }
+  if(P.mode==='win'&&!P.full){
+    const{h}=rayHitStone(e.clientX,e.clientY);
+    if(h)grindAtHit(h);
+    else rotateStoneBy(dx,dy); // 手指滑出石头外也能顺手转石！
+    return;
+  }
+  if(P.mode==='light'&&!P.full){
+    const{h}=rayHitStone(e.clientX,e.clientY);
+    if(h&&performance.now()-P.lightT0<=3200)shineAtHit(h);
+    else rotateStoneBy(dx,dy);
+    return;
+  }
+  rotateStoneBy(dx,dy);
 });
 
 addEventListener('pointerup',()=>{
-  draggingAim=false;holdingLight=false;turnDragX=null;
-  if(!scratching||!P)return;
-  scratching=false;
-  if(P.needWet[P.side]){tip('磨出白灰石粉了！点右下角「💧喷水」清洗看涨跌');upd()}
+  if(!ptrDown)return;ptrDown=false;
+  grinderGroup.visible=false;
+  if(P&&P.mode==='win'&&P.needWetWindow){
+    tip('磨出三维凹槽白雾了！点右下角「💧喷水」清洗看水头涨跌');upd();
+  }
 });
 
-// 打灯逻辑：严格与该位置真实皮壳厚度、浅层玉肉、是否已开湿窗(探深层芯肉)、是否有裂阻光完全一致！
-function updateLightAt(p){
-  const s=P.side,u=p.x/P.sk.w,v=p.y/P.sk.h;
-  const wx=P.wet[s].getContext('2d').getImageData(clamp(p.x|0,0,P.sk.w-1),clamp(p.y|0,0,P.sk.h-1),1,1).data[3]>110;
-  const[w5,onEdgeCrk]=shallowAt(P,s,u,v);
-  const surfFi=w5>=.5?P.d[5]:P.d[6];
-  // 在原石皮壳上打灯探的是皮下浅层；在已喷水的窗口内打灯能往深处探到石芯 d[7]！
-  const fi=wx?P.d[7]:surfFi;
-  const skinTr=wx?1.0:SKIN_TR[P.d[2]];
-  const tr=F[fi][3]*skinTr;
-  const deepCrk=wx&&P.d[8]===2;
-  const crk=onEdgeCrk||deepCrk;
-  const cpos=crackUVOnSide(P,s);
+function rotateStoneBy(dx,dy){
+  P.vyaw=dx*.0095;
+  P.vpitch=dy*.0075;
+  P.yaw+=P.vyaw;
+  P.pitch=clamp(P.pitch+P.vpitch,-.85,.95);
+}
 
-  P.light.p=p;P.light.c=F[fi][2];P.light.k=.30+tr*.85;P.light.wx=wx;
-  P.light.crk=crk;P.light.cpos=onEdgeCrk?cpos:null;P.light.deepCrk=deepCrk;
+function dragAimTo(clientX,clientY){
+  const b=ren.domElement.getBoundingClientRect();
+  const sx=((clientX-b.left)/b.width)*2-1,sy=1-((clientY-b.top)/b.height)*2;
+  const ang=ANG_LIST[P.aim.ai];
+  const proj=(sx*Math.cos(ang)+sy*Math.sin(ang))*1.15;
+  updateAimPlane(proj);
+}
 
-  let msg=wx?'【窗内深照】':'【隔皮打灯】';
+// 3D 砂轮打磨雕刻开窗
+function grindAtHit(h){
+  const pObj=P.mesh.worldToLocal(h.point.clone());
+  // 若点在已切开的平面上则不重复打磨切面
+  for(const c of P.cuts)if(Math.abs(pObj.dot(c.n)-c.d)<.025)return;
+
+  const{u,v}=objDirToWinUV(pObj);
+  // 只写 Red 通道(打磨深度)，保持已有的 Green(湿润)不变：用 lighten 混合模式！
+  P.winCtx.globalCompositeOperation='lighten';
+  paintSpherical(P.winCtx,u,v,.045,'rgb(255,0,0)','rgb(0,0,0)');
+  P.winCtx.globalCompositeOperation='source-over';
+  P.winTex.needsUpdate=true;
+  P.dryPts.push(pObj.clone());
+  P.needWetWindow=true;
+
+  // 放置 3D 旋转打磨钻头 + 飞溅三维白石粉粒子
+  const nW=h.point.clone().sub(P.mesh.position).normalize();
+  grinderGroup.visible=true;
+  grinderGroup.position.copy(h.point).addScaledVector(nW,.05);
+  grinderGroup.lookAt(h.point.clone().add(nW).add(V3(.35,.35,.2)));
+
+  const now=performance.now();
+  if(now-lastGrindSound>80){lastGrindSound=now;noise(.07,rnd(1400,2500),.11)}
+  for(let i=0;i<2;i++){
+    spawnPart3D(h.point,V3(rnd(-.03,.03),rnd(.01,.04),rnd(-.03,.03)),0xe2dac8,22,'dust');
+  }
+}
+
+// 3D 压灯次表面透视（与三维空间玉肉分布和三维裂面阻光 100% 一致！）
+function shineAtHit(h){
+  const pObj=P.mesh.worldToLocal(h.point.clone());
+  P.uni.uLightPos.value.copy(pObj);
+  P.uni.uLightOn.value=1;
+
+  // 放置紧贴石面的 3D 黑色强光手电筒
+  const nW=h.point.clone().sub(P.mesh.position).normalize();
+  torchGroup.visible=true;
+  torchGroup.position.copy(h.point).addScaledVector(nW,.03);
+  torchGroup.lookAt(h.point.clone().add(nW).add(V3(.25,-.18,.25)));
+
+  // 检查照射点是否位于已喷水的三维凹窗内
+  const{u,v}=objDirToWinUV(pObj);
+  const px=P.winCtx.getImageData(clamp((u*512)|0,0,511),clamp((v*256)|0,0,255),1,1).data;
+  const inWetWin=px[0]>110&&px[1]>110;
+  P.uni.uLightInWin.value=inWetWin?1:0;
+
+  const featDot=pObj.clone().normalize().dot(P.featDir);
+  const surfFi=featDot>P.featCos?P.d[5]:P.d[6];
+  const fi=inWetWin?P.d[7]:surfFi;
+  const onEdgeCrk=crackActive()&&Math.abs(pObj.dot(P.crackN)-P.crackD)<.15;
+  const deepCrk=inWetWin&&P.d[8]===2;
+
+  let msg=inWetWin?'【3D窗内深照】':'【3D隔皮压灯】';
   if(onEdgeCrk){
-    msg+='⚠️光线在此处突然阻断！皮下有道边裂（可用切边切掉）';
+    msg+='⚠️看！手电光在此处被一道黑影硬生生截断（阻光边裂，可转角度用切边切掉！）';
   }else if(deepCrk){
-    msg+='⚠️往芯里照光感支离破碎！小心内有贯穿恶裂！';
-  }else if(wx&&F[P.d[7]][1]<F[surfFi][1]*.45){
-    msg+=`⚠️表层虽好，往深处照却${F[fi][4]}——小心色浮底变！`;
-  }else if(wx&&F[P.d[7]][1]>F[surfFi][1]*1.5){
-    msg+=`🔥窗口深处${F[fi][4]}！好肉在芯里化开了！`;
+    msg+='⚠️往石芯深照光感散碎阻光！小心内部有贯穿恶裂！';
+  }else if(inWetWin&&F[P.d[7]][1]<F[surfFi][1]*.45){
+    msg+=`⚠️表皮虽绿，往窗底深照却${F[fi][4]}——典型色浮底灰！`;
+  }else if(inWetWin&&F[P.d[7]][1]>F[surfFi][1]*1.5){
+    msg+=`🔥窗底深处${F[fi][4]}！好肉在石芯化开了！`;
   }else{
-    msg+=(!wx&&skinTr<.58?'皮壳较厚吃光，':'')+F[fi][4]+(wx&&P.d[9]?'（隐见棉点）':'');
+    msg+=(!inWetWin&&P.sk[3]<.58?'老厚皮壳较吃光，':'')+F[fi][4]+(inWetWin&&P.d[9]?'（可见立体雪花棉）':'');
   }
   tip(msg);
 }
 
-// 擦窗打磨
-function scratch(p){
-  if(!hit(p))return;
-  const s=P.side,x=P.mask[s].getContext('2d'),r=P.sk.w*.062;
-  const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-  g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.62,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');
-  x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill();
-  P.has[s]=1;P.dirty[s]=1;P.needWet[s]=1;
-  const now=performance.now();
-  if(now-lastScr>85){lastScr=now;noise(.075,rnd(1300,2400),.11)}
-  if(Math.random()<.65)P.parts.push({x:p.x,y:p.y,img:1,vx:rnd(-.9,.9),vy:rnd(-1.7,-.4),l:28,c:'#dfd5c0',s:rnd(1.1,2.4),gr:.08});
-}
-
-// 扫描第 s 面湿窗真实露出的像素：精确统计面积、特征肉 vs 外层肉占比、是否擦出边裂
-function measureWetSide(s){
-  const a=P.sk.al[s],w=a.w,h=a.h,wd=P.wet[s].getContext('2d').getImageData(0,0,w,h).data;
-  let tot=0,n=0,valAcc=0,sawCrk=false,n5=0;
-  for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){
-    const idx=y*w+x;
-    if(!a.a[idx]||!pixelKept(s,x,y))continue;
-    tot++;
-    if(wd[idx*4+3]>110){
-      n++;
-      const[w5,onCrk]=shallowAt(P,s,x/w,y/h);
-      if(w5>.45)n5++;
-      valAcc+=w5*F[P.d[5]][1]+(1-w5)*F[P.d[6]][1];
-      if(onCrk)sawCrk=true;
-    }
-  }
-  if(sawCrk)P.winCrackSeen=true;
-  const area=n/Math.max(1,tot),unitVal=n>0?valAcc/n:0;
-  return{a:area,val:unitVal,f5:n>0?n5/n:0,sawCrk};
-}
-
+// ================= 三维喷水冲刷（冲开切面锯痕白浆 / 冲亮三维雕刻开窗并判断涨跌！） =================
 function spray(){
-  if(P.phase==='dust'){
-    if(P.spray)return;
-    P.spray=performance.now();
-  }else if(P.phase==='stone'&&P.needWet[P.side]){
-    const s=P.side;P.needWet[s]=0;
-    const prevBid=bid(),prevSide=P.wstat[s].a;
-    const w=P.wet[s].getContext('2d');
-    w.clearRect(0,0,P.sk.w,P.sk.h);w.drawImage(P.mask[s],0,0);P.dirty[s]=1;
-    const st=measureWetSide(s);
-    P.wstat[s]={a:st.a,val:st.val};
-    const nextBid=bid(),dlt=nextBid-prevBid;
-    const shownFi=st.f5>=.45?P.d[5]:P.d[6];
-    // 生成符合市场逻辑的老板涨跌点评
-    if(st.sawCrk&&crackActive()){
-      P.bossNote=`${SNAME[s]}窗口见【${F[shownFi][0]}】，但擦出了一道裂`;
-    }else if(dlt>prevBid*.06){
-      P.bossNote=prevSide>.02?`${SNAME[s]}扩窗水色更足，【${F[shownFi][0]}】稳涨！`:`${SNAME[s]}开窗见【${F[shownFi][0]}】，水头喜人！`;
-    }else if(dlt<-prevBid*.05){
-      P.bossNote=P.d[5]!==P.d[6]&&st.f5<.45?`${SNAME[s]}擦开变种成【${F[P.d[6]][0]}】，色没贯通`:`${SNAME[s]}开出【${F[shownFi][0]}】，种水不及预期`;
-    }else{
-      P.bossNote=`${SNAME[s]}窗见【${F[shownFi][0]}】（全石开窗${totalWinStats().pct}%）`;
+  if(!P||P.phase==='saw')return;
+  if(P.needWetCut<0&&!P.needWetWindow)return;
+
+  noise(.8,5800,.17);
+  // 喷射 3D 晶莹水柱粒子飞向原石
+  const targetPos=P.mesh.position.clone();
+  for(let i=0;i<55;i++){
+    const start=V3(1.6+rnd(-.15,.15),-1.0+rnd(-.15,.15),2.2);
+    const vel=targetPos.clone().sub(start).multiplyScalar(.048).add(V3(rnd(-.022,.022),rnd(.015,.045),rnd(-.02,.02)));
+    spawnPart3D(start,vel,0xcaf0ff,rnd(24,42),'water');
+  }
+
+  // 情况 A：清洗刚锯开的三维切面（包含一刀切的双半块！）
+  if(P.needWetCut>=0){
+    const slot=P.needWetCut;P.needWetCut=-1;
+    P.sprayAnim={slot,t0:performance.now()};
+    return;
+  }
+
+  // 情况 B：清洗三维打磨开窗，精确统计三维球面所有湿窗玉肉与涨跌！
+  if(P.needWetWindow){
+    P.needWetWindow=false;
+    const prevBid=bid(),prevArea=P.winArea;
+    // 把所有已磨开的干窗点写入 Green 湿润通道
+    P.winCtx.globalCompositeOperation='lighten';
+    for(const pt of P.dryPts){
+      const{u,v}=objDirToWinUV(pt);
+      paintSpherical(P.winCtx,u,v,.048,'rgb(0,255,0)','rgb(0,0,0)');
+      // 记录开窗覆盖的球面象限（最多6个方位：前/后/左/右/顶/底）
+      const n=pt.clone().normalize();
+      const zone=Math.abs(n.x)>Math.abs(n.z)?(n.x>0?'右':'左'):(n.z>0?'正':'背');
+      P.winZones.add(Math.abs(n.y)>.68?(n.y>0?'顶':'底'):zone);
     }
+    P.winCtx.globalCompositeOperation='source-over';
+    P.winTex.needsUpdate=true;
+    P.wetPts.push(...P.dryPts);P.dryPts=[];
+
+    // 对球面湿窗像素做立体面积积分（含 cos(lat) 球面立体角权重！）
+    const imgD=P.winCtx.getImageData(0,0,512,256).data;
+    let totW=0,wetW=0,valAcc=0,nFeat=0,nPix=0,sawCrk=false;
+    for(let y=4;y<252;y+=4){
+      const phi=(.5-y/256)*Math.PI,cosP=Math.cos(phi),sinP=Math.sin(phi);
+      for(let x=0;x<512;x+=4){
+        const th=(x/512-.5)*Math.PI*2;
+        const dir=V3(cosP*Math.cos(th),sinP,cosP*Math.sin(th));
+        if(!ptKept(dir.clone().multiplyScalar(.85)))continue;
+        totW+=cosP;
+        const idx=(y*512+x)*4;
+        if(imgD[idx]>100&&imgD[idx+1]>100){
+          wetW+=cosP;nPix++;
+          const fw=dir.dot(P.featDir)>P.featCos?1:0;
+          if(fw)nFeat++;
+          valAcc+=cosP*(fw?F[P.d[5]][1]:F[P.d[6]][1]);
+          if(crackActive()&&Math.abs(dir.multiplyScalar(.9).dot(P.crackN)-P.crackD)<.11)sawCrk=true;
+        }
+      }
+    }
+    if(sawCrk)P.winCrackSeen=true;
+    P.winArea=wetW/Math.max(1,totW);
+    P.winUnitVal=wetW>0?valAcc/wetW:F[P.d[6]][1];
+
+    const nextBid=bid(),dlt=nextBid-prevBid;
+    const domFi=(nPix>0&&nFeat/nPix>=.45)?P.d[5]:P.d[6];
+    if(sawCrk&&crackActive()){
+      P.bossNote=`开窗见【${F[domFi][0]}】，但窗里擦出了一道裂`;
+    }else if(dlt>prevBid*.05){
+      P.bossNote=prevArea>.015?`继续扩窗水色更稳，【${F[domFi][0]}】再涨！`:`3D开窗见【${F[domFi][0]}】，水头喜人！`;
+    }else if(dlt<-prevBid*.04){
+      P.bossNote=P.d[5]!==P.d[6]&&domFi===P.d[6]?`转面扩窗变种成【${F[P.d[6]][0]}】，色没吃透`:`窗见【${F[domFi][0]}】，种水不及预期`;
+    }else{
+      P.bossNote=`已开${P.winZones.size}处窗(${Math.min(99,Math.max(1,Math.round(P.winArea*100)))}%)，见【${F[domFi][0]}】`;
+    }
+
     setTimeout(()=>{
       if(!P)return;
       if(dlt>400){tone(680,1180,.22,'triangle',.16);dm(DM.wup,2)}
       else if(dlt<-400){tone(330,195,.32,'triangle',.13);dm(DM.wdn,2)}
-      tip('可继续擦大窗口、🔄转圈开别面判断涨跌，或直接下刀/卖掉');
+      tip('可拖动原石转到背面/侧面继续擦窗判断涨跌，或切边、一刀切、卖掉');
       upd();
-    },360);
-  }else return;
-
-  noise(.75,5800,.16);
-  for(let i=0;i<75;i++){
-    P.parts.push({x:W-36,y:H-26,vx:rnd(-10.5,-3.8),vy:rnd(-12.5,-5.5),l:rnd(28,52),c:'rgba(210,244,255,.88)',s:rnd(1.5,3.6),gr:.42,drop:1});
+    },320);
   }
   upd();
 }
 
-// ================= 真实感半块原石切面渲染 (皮壳背立体厚度 + 雾层 + 内外层过渡 + 裂/棉) =================
-function buildCutBoulder(P,isFull,fiOuter,fiCore,crackMode,cotton,flipHalf=false){
-  const sk=P.sk,raw=sk.raw[P.side],w=sk.w,h=sk.h,R=prng(P.seed+(isFull?91:37)+(flipHalf?199:0));R();
-  const dxOff=flipHalf?-14:14,dyOff=16;
-  const c=mk(w+28,h+28),x=c.getContext('2d');
-  const ox=14+(flipHalf?6:-6),oy=6;
-
-  // 1. 半块原石背后的立体皮壳厚度 (3D dome behind cut face)
-  for(let st=5;st>=1;st--){
-    const tx=ox+dxOff*st/5,ty=oy+dyOff*st/5;
-    x.drawImage(sk.lit[P.side],tx,ty);
-  }
-  x.save();x.globalCompositeOperation='source-atop';
-  x.fillStyle='rgba(12,7,3,.46)';x.fillRect(0,0,c.width,c.height);x.restore();
-
-  // 2. 切面外圈粗糙皮壳切沿
-  const rim=mk(w,h),rx=rim.getContext('2d');
-  rx.drawImage(raw,0,0);rx.globalCompositeOperation='source-atop';
-  rx.fillStyle='rgba(45,30,15,.25)';rx.fillRect(0,0,w,h);
-  x.drawImage(rim,ox,oy);
-
-  // 3. 雾层 (皮壳与玉肉之间的天然风化雾圈: 黄雾/白雾/黑雾/红雾)
-  const kFog=.93,fogShape=mk(w,h),fsx=fogShape.getContext('2d');
-  fsx.drawImage(raw,w*(1-kFog)/2,h*(1-kFog)/2,w*kFog,h*kFog);
-  const fog=mk(w,h),fgx=fog.getContext('2d');
-  fgx.fillStyle=SKIN_FOG[P.d[2]];fgx.fillRect(0,0,w,h);
-  fgx.globalCompositeOperation='destination-in';fgx.drawImage(fogShape,0,0);
-  x.save();x.globalAlpha=.72;x.drawImage(fog,ox,oy);x.restore();
-
-  // 4. 玉肉主体：外层肉 fiOuter + 内芯 fiCore 自然渗透过渡 (色浮/化心一目了然！)
-  const kJade=.87,shape=mk(w,h);
-  shape.getContext('2d').drawImage(raw,w*(1-kJade)/2,h*(1-kJade)/2,w*kJade,h*kJade);
-  const t=mk(w,h),y=t.getContext('2d');
-  if(flipHalf){y.save();y.translate(w,0);y.scale(-1,1)}
-  cover(y,FI[fiOuter],w,h);
-  if(fiCore!==fiOuter){
-    const coreCv=mk(w,h),cx2=coreCv.getContext('2d');
-    cover(cx2,FI[fiCore],w,h,12,-8,1.12);
-    const cm=mk(w,h),cmx=cm.getContext('2d');
-    const cg=cmx.createRadialGradient(w*.5,h*.5,w*.08,w*.5,h*.5,w*.39);
-    cg.addColorStop(0,'rgba(0,0,0,1)');cg.addColorStop(.68,'rgba(0,0,0,.88)');cg.addColorStop(1,'rgba(0,0,0,0)');
-    cmx.fillStyle=cg;cmx.fillRect(0,0,w,h);
-    cx2.globalCompositeOperation='destination-in';cx2.drawImage(cm,0,0);
-    y.drawImage(coreCv,0,0);
-  }
-  if(flipHalf)y.restore();
-
-  // 叠加水头荧光与玻璃光泽
-  styleJadeSurface(y,fiCore,w,h,true,P.seed+(flipHalf?77:11));
-
-  // 棉絮
-  if(cotton){
-    for(let i=0;i<9;i++){
-      const cx3=w*(.22+R()*.56),cy3=h*(.22+R()*.56),rr=w*(.04+R()*.075);
-      const g=y.createRadialGradient(cx3,cy3,0,cx3,cy3,rr);
-      g.addColorStop(0,'rgba(255,255,255,.52)');g.addColorStop(.5,'rgba(245,250,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');
-      y.fillStyle=g;y.fillRect(0,0,w,h);
-    }
-  }
-  // 裂纹 (1=边裂, 2=贯穿恶裂带分支)
-  if(crackMode){
-    const n=crackMode===2?2:1;
-    for(let k=0;k<n;k++){
-      let px=crackMode===2?w*(.12+k*.1):w*(.62+R()*.18);
-      let py=crackMode===2?h*(.22+R()*.5):h*.14;
-      let ang=crackMode===2?rnd(-.28,.28):Math.PI*.5+rnd(-.35,.35);
-      const len=crackMode===2?w*.92:h*.68,pts=[[px,py]],br=[];
-      for(let s=0;s<16;s++){
-        ang+=(R()-.5)*.38;px+=Math.cos(ang)*len/16;py+=Math.sin(ang)*len/16;pts.push([px,py]);
-        if(crackMode===2&&s%5===3){
-          let bx=px,by=py,ba=ang+(R()<.5?.7:-.7);const bp=[[bx,by]];
-          for(let j=0;j<5;j++){ba+=(R()-.5)*.3;bx+=Math.cos(ba)*11;by+=Math.sin(ba)*11;bp.push([bx,by])}
-          br.push(bp);
-        }
-      }
-      const strokePts=(arr,lw,col,o=0)=>{
-        y.strokeStyle=col;y.lineWidth=lw;y.beginPath();
-        arr.forEach(([a,b],i)=>i?y.lineTo(a+o,b+o):y.moveTo(a+o,b+o));y.stroke();
-      };
-      strokePts(pts,2.7,'rgba(18,10,4,.92)',0);strokePts(pts,1.1,'rgba(255,252,240,.48)',1.3);
-      br.forEach(bp=>{strokePts(bp,1.6,'rgba(22,12,5,.82)',0);strokePts(bp,.8,'rgba(255,252,240,.35)',1)});
-    }
-  }
-  y.globalCompositeOperation='destination-in';y.drawImage(shape,0,0);
-  innerShadow(y,shape,w,h,9,'rgba(15,8,2,.78)');
-  x.drawImage(t,ox,oy);
-
-  // 5. 刚切开时的石粉锯痕遮罩层 (喷水前盖住)
-  const ds=mk(w+28,h+28),zx=ds.getContext('2d'),tmp=mk(w,h),tx2=tmp.getContext('2d');
-  cover(tx2,FI[fiCore],w,h);styleJadeSurface(tx2,fiCore,w,h,false,P.seed+5);
-  // 平行锯片纹路
-  tx2.strokeStyle='rgba(255,255,255,.24)';tx2.lineWidth=1.2;
-  for(let i=-h;i<w+h;i+=9){tx2.beginPath();tx2.moveTo(i,0);tx2.lineTo(i+h*.45,h);tx2.stroke()}
-  tx2.globalCompositeOperation='destination-in';tx2.drawImage(shape,0,0);
-  zx.drawImage(tmp,ox,oy);
-  return{face:c,dust:ds};
-}
-
-// 切完喷水揭晓
-function reveal(){
-  const an=P.anim;P.phase='face';P.anim=null;P.rf=rnd(.95,1.05);
-  if(an.type==='full'){
-    P.full=true;
-  }else{
-    P.edgeSeen=true;
-    // 把这一刀永久记入原石几何裁剪
-    const keepNeg=an.discardPos; // discardPos=true 表示切掉 nx*dx+ny*dy > off 的较小侧
-    const sg=P.side>=2?-1:1;
-    const nx0=(keepNeg?an.nx:-an.nx)*sg,ny0=keepNeg?an.ny:-an.ny,off0=keepNeg?an.off:-an.off;
-    P.cuts.push({pair:P.side&1,nx:nx0,ny:ny0,off:off0});
-
-    // 检查这一刀是否把边裂整个切掉了，或者切在边裂上！
-    const cpos=crackUVOnSide(P,P.side);
-    if(cpos&&P.d[8]===1&&!P.crackGone){
-      const val=an.nx*(cpos.u-.5)+an.ny*(cpos.v-.5)-an.off;
-      const discarded=keepNeg?(val>0.015):(val<-0.015);
-      if(discarded){
-        P.crackGone=true;
-        dm(['神之一刀！边裂切干净了！','裂没了！净度暴涨','老手刀法啊！'],3);
-        tone(620,1320,.28,'triangle',.18);
-      }else if(Math.abs(val)<.09){
-        P.edgeCrackSeen=true;
-      }
-    }
-    // 顺便在对应的垂直侧面留下一块平整切口湿窗，转圈过去也能看见！
-    if(Math.abs(an.nx)>.6){
-      const cutRight=keepNeg?(an.nx>0):(an.nx<0);
-      const perpSide=(P.side&1)===0?(cutRight^(P.side===2)?1:3):(cutRight^(P.side===3)?2:0);
-      const pm=P.mask[perpSide].getContext('2d'),pw=P.wet[perpSide].getContext('2d');
-      pm.fillStyle='#000';pm.beginPath();pm.ellipse(P.sk.w*.5,P.sk.h*.5,P.sk.w*.22,P.sk.h*.24,0,0,7);pm.fill();
-      pw.drawImage(P.mask[perpSide],0,0);P.has[perpSide]=1;P.dirty[perpSide]=1;
-      P.wstat[perpSide]=measureWetSide(perpSide);
-    }
-    // 重新测量各面剩余有效开窗面积
-    for(let s=0;s<4;s++)if(P.has[s]){P.dirty[s]=1;P.wstat[s]=measureWetSide(s)}
-  }
-
+// 切面喷水清洗完成后的市场揭晓特效
+function onCutRevealed(){
+  P.rf=rnd(.95,1.05);
   const b=bid(),p=P.d[4];
+  if(!P.full&&P.crackGone&&!P._announcedCrackGone){
+    P._announcedCrackGone=true;
+    dm(['神之一刀！3D边裂彻底切净！','裂切掉了！净度大涨','老手刀法！'],3);
+    tone(620,1320,.28,'triangle',.18);
+  }
   if(P.full&&P.d[7]===11){
     flash('radial-gradient(circle,rgba(0,255,110,.86),transparent 75%)',2100);
     firecracker(22);vib([80,50,80,50,140]);
@@ -1090,19 +1541,53 @@ function reveal(){
     tone(220,82,.75,'sawtooth',.14);vib([30,30,30]);dm(DM.down,3);
   }else dm(DM.mid,2);
 
-  tip(P.full?'一刀两断尘埃落定，点「卖了」成交吧':'👆 点切面返回原石（可继续转圈/擦窗/再切），或直接「卖了」');
+  tip(P.full?'手指可拖动旋转欣赏双半块 3D 切面水头，点下方「卖给老板」成交！':'手指可 360° 旋转查看立体切面与原石，可继续擦窗、再切边或一刀切');
   upd();
 }
 
-// ================= 卖出成交 & 5轮总结算战绩贴图 =================
+// ================= 截取真实 3D 切面快照 & 卖出结算 & 战绩海报 =================
+function capture3DSnapshot(forceTrueCore=false){
+  // 若玩家没切到底就卖了，临时生成一张真实一刀切 3D 切面图供揭晓与战绩单展示！
+  const savedCuts=P.cuts.map(c=>({...c,n:c.n.clone()}));
+  const savedQ=P.mesh.quaternion.clone(),savedPos=P.mesh.position.clone();
+  const h2Vis=P.half2?.visible;
+  if(forceTrueCore&&!P.full){
+    if(P.half2)P.half2.visible=false;
+    const n=V3(.18,.12,.97).normalize();
+    syncCutsToUniforms(P.uni,[{n,d:.02,wet:1}]);
+    P.mesh.position.set(0,-.18,0);
+    P.mesh.quaternion.identity();
+  }
+  torchGroup.visible=false;grinderGroup.visible=false;sawGroup.visible=false;
+  const oldLit=P.uni.uLightOn.value;P.uni.uLightOn.value=0;
+  ren.render(scene,cam);
+
+  // 从 WebGL 画布中心裁剪高清缩略图
+  const src=ren.domElement,sw=src.width,sh=src.height,sz=Math.min(sw,sh)*.76;
+  const c=document.createElement('canvas');c.width=260;c.height=210;
+  const cx=c.getContext('2d');
+  cx.drawImage(src,(sw-sz)/2,(sh-sz*.82)/2,sz,sz*.82,0,0,260,210);
+
+  // 还原现场
+  P.uni.uLightOn.value=oldLit;
+  if(forceTrueCore&&!P.full){
+    syncCutsToUniforms(P.uni,savedCuts);
+    P.mesh.position.copy(savedPos);P.mesh.quaternion.copy(savedQ);
+    if(P.half2)P.half2.visible=h2Vis;
+    ren.render(scene,cam);
+  }
+  return c;
+}
+
 function sell(){
+  if(!P)return;
   const b=bid(),d=P.d,p=d[4],prof=b-p,tb=Math.round(trueV()*.95/100)*100;
   G.money+=b;G.streak=prof>0?G.streak+1:0;
-  // 生成真实原石切面缩略图存入本局战绩（不再用假圆片！）
-  const trueCut=buildCutBoulder(P,true,d[6],d[7],d[8]===2?2:crackActive()?1:0,d[9],false).face;
-  const thumbUrl=trueCut.toDataURL('image/webp',.82);
-  const how=P.full?'一刀切':P.edgeSeen?'切边半明料':totalWinStats().a>.008?'擦窗半赌料':'原石盲卖';
-  G.log.push({n:d[0],mine:d[1],f:d[7],buy:p,sell:b,how,img:trueCut,url:thumbUrl});
+
+  const snapCv=capture3DSnapshot(true);
+  const thumbUrl=snapCv.toDataURL('image/webp',.86);
+  const how=P.full?'一刀切':P.edgeSeen?'切边半明料':P.winArea>.008?'开窗半赌料':'原石盲卖';
+  G.log.push({n:d[0],mine:d[1],f:d[7],buy:p,sell:b,how,img:snapCv,url:thumbUrl});
   const dx=store.get('ydks_dex',{});dx[P.id]=1;store.set('ydks_dex',dx);
 
   if(prof>=p*1.8){flash('radial-gradient(circle,rgba(255,215,90,.88),transparent 70%)',1400);firecracker();vib([60,40,60])}
@@ -1112,23 +1597,23 @@ function sell(){
   hud();
   let regret='';
   if(!P.full){
-    regret=tb>b*1.35?`<p class="neg">😱 买家切开竟是【${F[d[7]][0]}】，净值 ${yen(tb)}！卖早了！</p>`:
-      tb<b*.72?`<p class="pos">😏 买家切开里面是【${F[d[7]][0]}】${d[8]===2?'(贯穿裂)':''}，只值 ${yen(tb)}，逃顶漂亮！</p>`:
-      `<p style="font-size:13px;opacity:.82">买家切开里面是【${F[d[7]][0]}】，实值约 ${yen(tb)}</p>`;
+    regret=tb>b*1.35?`<p class="neg">😱 买家一刀切开竟是【${F[d[7]][0]}】，实值 ${yen(tb)}！卖早了！</p>`:
+      tb<b*.72?`<p class="pos">😏 买家切开石芯是【${F[d[7]][0]}】${d[8]===2?'(贯穿恶裂)':''}，只值 ${yen(tb)}，逃顶漂亮！</p>`:
+      `<p style="font-size:13px;opacity:.82">买家切开石芯是【${F[d[7]][0]}】，实值约 ${yen(tb)}</p>`;
   }
   modal(`<h3>${prof>=0?'🎉 成交！大赚一笔':'💸 成交，割肉离场'}</h3>
     <img class="cut-prev" src="${thumbUrl}">
-    <p style="font-size:13px;opacity:.8">${d[0]}（${how}） · 买入 ${yen(p)} → 卖出 ${yen(b)}</p>
+    <p style="font-size:13px;opacity:.82">${d[0]}（${how}） · 买入 ${yen(p)} → 卖出 ${yen(b)}</p>
     <p class="${prof>=0?'pos':'neg'}" style="font-size:24px;font-weight:900">${prof>=0?'净赚 +':'净亏 -'}${yen(Math.abs(prof))}</p>
     ${regret}
     ${G.streak>1?`<p style="color:#ff9d4a;font-weight:700">🔥 连涨×${G.streak}！下一块老板出价 +${Math.min(G.streak,3)*10}%</p>`:''}`,
-    [[G.round>=5?'📊 查看总战绩':'下一轮挑石 →',()=>{P=null;nextRound()}]]);
+    [[G.round>=5?'📊 查看总战绩':'下一轮挑石 →',()=>nextRound()]]);
 }
 
 function buildShareText(m,t){
-  const prof=m-1e5,pct=Math.round(prof/1e3)/100;
+  const prof=m-1e5;
   const best=[...G.log].sort((a,b)=>(b.sell-b.buy)-(a.sell-a.buy))[0];
-  let lines=[`🪨【一刀开石 · 瑞丽战绩单】`,
+  let lines=[`🪨【一刀开石 3D · 瑞丽战绩单】`,
     `本金 ¥100,000 ➔ 结算 ${yen(m)}`,
     `${prof>=0?'🔥 净赚 +':'💸 净亏 -'}${yen(Math.abs(prof))}（${prof>=0?'+':''}${Math.round(prof/1000)}%）｜称号【${t}】`];
   G.log.forEach((e,i)=>{
@@ -1141,14 +1626,14 @@ function buildShareText(m,t){
 }
 
 function poster(m,t){
-  const c=mk(720,1120),x=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=720;c.height=1120;
+  const x=c.getContext('2d');
   let g=x.createLinearGradient(0,0,0,1120);
   g.addColorStop(0,'#331e0e');g.addColorStop(.5,'#1d1108');g.addColorStop(1,'#0e0804');
   x.fillStyle=g;x.fillRect(0,0,720,1120);
   g=x.createRadialGradient(360,190,10,360,190,460);
   g.addColorStop(0,'rgba(255,205,112,.34)');g.addColorStop(1,'rgba(0,0,0,0)');
   x.fillStyle=g;x.fillRect(0,0,720,1120);
-  // 金色双线边框
   x.strokeStyle='rgba(255,212,130,.38)';x.lineWidth=3;x.strokeRect(20,20,680,1080);
   x.strokeStyle='rgba(255,212,130,.15)';x.lineWidth=1;x.strokeRect(28,28,664,1064);
 
@@ -1158,11 +1643,9 @@ function poster(m,t){
   const prof=m-1e5;
   x.font='27px sans-serif';x.fillStyle='#d8c3a0';
   x.fillText(`本金 ¥100,000  ➔  最终资产 ${yen(m)}`,360,152);
-
   x.font='bold 78px sans-serif';x.fillStyle=prof>=0?'#6dff9a':'#ff7868';
   x.fillText((prof>=0?'净赚 +':'净亏 -')+yen(Math.abs(prof)),360,245);
 
-  // 印章式称号框
   x.fillStyle='rgba(255,208,110,.14)';
   x.beginPath();x.roundRect?x.roundRect(190,275,340,60,30):x.rect(190,275,340,60);x.fill();
   x.strokeStyle='#e8b858';x.lineWidth=2;x.stroke();
@@ -1177,14 +1660,13 @@ function poster(m,t){
     x.fillStyle=i===bestIdx&&bestP>0?'rgba(255,205,95,.13)':'rgba(0,0,0,.38)';
     x.beginPath();x.roundRect?x.roundRect(42,y,636,112,16):x.rect(42,y,636,112);x.fill();
     x.strokeStyle=i===bestIdx&&bestP>0?'rgba(255,212,115,.5)':'rgba(255,255,255,.08)';x.lineWidth=1.5;x.stroke();
-    // 真实半块原石切面图
-    x.drawImage(e.img,52,y+8,108,96);
+    x.drawImage(e.img,48,y+8,118,96);
     x.textAlign='left';x.fillStyle='#ffe6b0';x.font='bold 28px sans-serif';
-    x.fillText((i===bestIdx&&bestP>0?'👑 ':'')+e.n,172,y+44);
+    x.fillText((i===bestIdx&&bestP>0?'👑 ':'')+e.n,176,y+44);
     x.fillStyle='#c9b594';x.font='22px sans-serif';
-    x.fillText(`${F[e.f][0]}（${e.how}）`,172,y+74);
+    x.fillText(`${F[e.f][0]}（${e.how}）`,176,y+74);
     x.fillStyle='#9e8b6e';x.font='20px sans-serif';
-    x.fillText(`买 ${yen(e.buy)} ➔ 卖 ${yen(e.sell)}`,172,y+100);
+    x.fillText(`买 ${yen(e.buy)} ➔ 卖 ${yen(e.sell)}`,176,y+100);
 
     const p=e.sell-e.buy;
     x.textAlign='right';x.font='bold 33px sans-serif';x.fillStyle=p>=0?'#6dff9a':'#ff7868';
@@ -1192,12 +1674,13 @@ function poster(m,t){
     x.textAlign='center';
   });
   x.fillStyle='rgba(255,230,185,.55)';x.font='24px sans-serif';
-  x.fillText('瑞丽赌石 · 一刀穷一刀富 · 来测测你的眼力！',360,1068);
+  x.fillText('真 3D 瑞丽赌石 · 一刀穷一刀富 · 来测测你的眼力！',360,1068);
   return c.toDataURL('image/jpeg',.90);
 }
 
 function endGame(){
-  P=null;$('cutbar').classList.remove('on');
+  clearStoneMeshes();P=null;
+  $('cutbar').classList.remove('on');$('cutlbl').classList.remove('on');
   const m=G.money,prof=m-1e5,t=TITLES.find(x=>m<x[0])[1];
   const r=store.get('ydks_rank',[]),rank=r.filter(e=>e.score>m).length,enter=rank<10;
   let saved=false;hud();
@@ -1215,7 +1698,7 @@ function endGame(){
       <div style="font-size:13px;color:#ffd98a">获得称号：【${t}】</div>
     </div>
     <img id="poster" src="${pUrl}">
-    <p style="font-size:11.5px;opacity:.68">长按战绩图可保存晒图，或一键复制战绩文案贴出去</p>
+    <p style="font-size:11.5px;opacity:.68">长按战绩图保存晒图，或一键复制战绩文案贴出去</p>
     ${enter?`<p style="font-size:13.5px;color:#ffe094;margin-top:4px">🏆 荣登风云榜第 ${rank+1} 名！留个名号：</p><input id="nm" maxlength="8" placeholder="输入名字（默认：无名赌客）">`:''}`,
     [
       ['🔁 再来一次',()=>{save();startGame()}],
@@ -1225,7 +1708,7 @@ function endGame(){
         return false;
       },'sec'],
       ['💾 保存图片',()=>{
-        const a=document.createElement('a');a.href=pUrl;a.download=`一刀开石战绩_${Math.round(m)}.jpg`;a.click();
+        const a=document.createElement('a');a.href=pUrl;a.download=`一刀开石3D战绩_${Math.round(m)}.jpg`;a.click();
         toast('已触发保存（手机也可直接长按上方战绩图）');return false;
       },'sec'],
       ['🏆 榜单',()=>{save();home();setTimeout(showRank,60)},'sec']
@@ -1233,382 +1716,143 @@ function endGame(){
   if(prof>0){flash('radial-gradient(circle,rgba(255,215,90,.6),transparent 70%)');if(prof>=1e5)firecracker(12)}
 }
 
-// ================= Canvas 舞台渲染 (60fps) =================
-function buildWin(s){
-  const w=P.sk.w,h=P.sk.h,c=P.wc[s],x=c.getContext('2d');
-  x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);
-  // 1. 外圈打磨白灰磨砂坡口边 (让开窗像真砂轮磨出来的凹槽!)
-  x.save();x.shadowColor='rgba(232,225,210,.85)';x.shadowBlur=4;
-  x.drawImage(P.mask[s],0,0);x.restore();
-  x.globalCompositeOperation='source-in';
-  x.fillStyle='rgba(222,214,198,.85)';x.fillRect(0,0,w,h);
-  x.globalCompositeOperation='source-over';
-  // 2. 干石粉层
-  const dl=mk(w,h),d=dl.getContext('2d');
-  d.drawImage(P.stex[s].dry,0,0);d.globalCompositeOperation='destination-in';d.drawImage(P.mask[s],0,0);
-  x.drawImage(dl,0,0);
-  // 3. 已喷水湿润层
-  const wl=mk(w,h),e=wl.getContext('2d');
-  e.drawImage(P.stex[s].wet,0,0);e.globalCompositeOperation='destination-in';e.drawImage(P.wet[s],0,0);
-  x.drawImage(wl,0,0);
-  // 4. 凹槽内阴影 + 原石轮廓裁剪
-  innerShadow(x,P.mask[s],w,h,6,'rgba(8,4,0,.9)',1,2);
-  x.globalCompositeOperation='destination-in';x.drawImage(P.sk.raw[s],0,0);
-  x.globalCompositeOperation='source-over';P.dirty[s]=0;
-}
+// ================= 60FPS 主渲染循环 =================
+let lastT=0;
+ren.setAnimationLoop(t=>{
+  const dt=Math.min(2.5,(t-lastT)/16.67||1);lastT=t;
+  const now=performance.now();
 
-function drawTurntable(cx,cy,rx,angDeg){
-  ctx.save();
-  // 转盘底座投影
-  let g=ctx.createRadialGradient(cx,cy+6,rx*.2,cx,cy+6,rx*1.12);
-  g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy+6,rx*1.12,rx*.30,0,0,7);ctx.fill();
-  // 铸铁黄铜刻度转盘
-  g=ctx.createLinearGradient(cx-rx,cy,cx+rx,cy);
-  g.addColorStop(0,'#2a231c');g.addColorStop(.5,'#473c30');g.addColorStop(1,'#211b15');
-  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,rx,rx*.25,0,0,7);ctx.fill();
-  ctx.strokeStyle='rgba(225,180,105,.38)';ctx.lineWidth=1.5;ctx.stroke();
-  // 旋转刻度线
-  const rad=angDeg*Math.PI/180;
-  ctx.strokeStyle='rgba(255,215,140,.42)';ctx.lineWidth=1.2;
-  for(let i=0;i<16;i++){
-    const a=rad+i*Math.PI/8,c1=Math.cos(a),s1=Math.sin(a);
-    if(s1<-.15)continue; // 只画前半圈可见刻度
-    ctx.beginPath();
-    ctx.moveTo(cx+c1*rx*.86,cy+s1*rx*.215);
-    ctx.lineTo(cx+c1*rx*.98,cy+s1*rx*.245);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
+  if(P){
+    P.uni.uTime.value=t/1000;
+    if(P.half2)P.half2.material.uniforms.uTime.value=t/1000;
 
-function applyStoneCutsClip(R,s){
-  const cx=R.x+R.w*.5,cy=R.y+R.h*.5;
-  for(const c of P.cuts){
-    const v=sideCutVec(c,s);if(!v)continue;
-    // 裁剪保留 v.nx*dx + v.ny*dy <= v.off 的半平面
-    const nx=v.nx/R.w,ny=v.ny/R.h,len=Math.hypot(nx,ny);
-    const ux=nx/len,uy=ny/len,px=cx+ux*(v.off/len),py=cy+uy*(v.off/len);
-    const ang=Math.atan2(uy,ux);
-    ctx.translate(px,py);ctx.rotate(ang);
-    ctx.beginPath();ctx.rect(-3000,-3000,3000,6000);ctx.clip();
-    ctx.rotate(-ang);ctx.translate(-px,-py);
-  }
-}
-
-function clipHalfPlane(R,nx,ny,off,keepPositive){
-  const cx=R.x+R.w*.5,cy=R.y+R.h*.5;
-  const gx=nx/R.w,gy=ny/R.h,len=Math.hypot(gx,gy);
-  const ux=gx/len,uy=gy/len,px=cx+ux*(off/len),py=cy+uy*(off/len);
-  const ang=Math.atan2(uy,ux);
-  ctx.translate(px,py);ctx.rotate(ang);
-  ctx.beginPath();
-  keepPositive?ctx.rect(0,-3000,3000,6000):ctx.rect(-3000,-3000,3000,6000);
-  ctx.clip();
-  ctx.rotate(-ang);ctx.translate(-px,-py);
-}
-
-function drawBody(R,s=P.side){
-  ctx.drawImage(P.sk.lit[s],R.x,R.y,R.w,R.h);
-  if(P.has[s]){
-    if(P.dirty[s])buildWin(s);
-    ctx.drawImage(P.wc[s],R.x,R.y,R.w,R.h);
-  }
-}
-
-// 在已切边的断口处画一条浅玉色切痕棱线
-function drawCutSeams(R,s){
-  const a=P.sk.al[s];
-  for(const c of P.cuts){
-    const v=sideCutVec(c,s);if(!v)continue;
-    const pts=[];
-    for(let t=-.6;t<=.6;t+=.02){
-      const du=v.nx*v.off-v.ny*t,dv=v.ny*v.off+v.nx*t;
-      const ix=((du+.5)*a.w)|0,iy=((dv+.5)*a.h)|0;
-      if(ix>=0&&iy>=0&&ix<a.w&&iy<a.h&&a.a[iy*a.w+ix])pts.push([R.x+(du+.5)*R.w,R.y+(dv+.5)*R.h]);
+    // 1. 强光手电 3.2s 自动渐隐
+    if(P.lightT0){
+      const age=(now-P.lightT0)/1000;
+      if(age>3.2){P.lightT0=0;P.uni.uLightOn.value=0;torchGroup.visible=false}
+      else P.uni.uLightOn.value=Math.min(1,age*7)*Math.min(1,(3.2-age)*2.5);
     }
-    if(pts.length>1){
-      ctx.save();ctx.strokeStyle='rgba(225,242,225,.75)';ctx.lineWidth=2.5;
-      ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore();
+
+    // 2. 切面喷水水波冲刷动画
+    if(P.sprayAnim){
+      const k=clamp((now-P.sprayAnim.t0)/880,0,1);
+      P.cuts[P.sprayAnim.slot].wet=k;
+      syncCutsToUniforms(P.uni,P.cuts);
+      if(P.half2){
+        const v=P.half2.material.uniforms.uCutWet.value;
+        const arr=[v.x,v.y,v.z,v.w];arr[P.half2Slot]=k;
+        v.set(arr[0],arr[1],arr[2],arr[3]);
+      }
+      if(k>=1){P.sprayAnim=null;onCutRevealed()}
     }
-  }
-}
 
-function shadow(cx,cy,rw){
-  const g=ctx.createRadialGradient(cx,cy,rw*.08,cx,cy,rw);
-  g.addColorStop(0,'rgba(0,0,0,.72)');g.addColorStop(.6,'rgba(0,0,0,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.save();ctx.translate(cx,cy);ctx.scale(1,.24);ctx.translate(-cx,-cy);
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rw,0,7);ctx.fill();ctx.restore();
-}
-
-function drawSaw(cx,cy,r,rotAngle,lineAng){
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(lineAng);
-  // 旋转金刚石锯片圆盘
-  ctx.save();ctx.rotate(rotAngle);
-  const g=ctx.createRadialGradient(-r*.18,-r*.18,r*.04,0,0,r);
-  g.addColorStop(0,'#f5f7f7');g.addColorStop(.72,'#8b9698');g.addColorStop(1,'#4d5658');
-  ctx.fillStyle=g;ctx.beginPath();
-  for(let i=0;i<64;i++){const a=i/64*Math.PI*2,k=i%2?1:.962;ctx.lineTo(Math.cos(a)*r*k,Math.sin(a)*r*k)}
-  ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.26)';ctx.lineWidth=1;
-  for(let i=1;i<4;i++){ctx.beginPath();ctx.arc(0,0,r*i/4.4,0,7);ctx.stroke()}
-  ctx.fillStyle='#2b2b2b';ctx.beginPath();ctx.arc(0,0,r*.11,0,7);ctx.fill();
-  ctx.restore();ctx.restore();
-}
-
-// 绘制金属强光手电筒头 + 原石内部透光散射 + 裂纹阻光阴影
-function drawFlashlight(R,now){
-  const L=P.light;if(!L||P.phase!=='stone')return;
-  const age=(now-L.t0)/1000;if(age>3.0){P.light=null;return}
-  const k=Math.min(1,age*8)*Math.min(1,(3.0-age)*2.6);
-  const lx=R.x+L.p.x*R.s,ly=R.y+L.p.y*R.s,rr=R.w*(.17+.26*L.k);
-
-  // 压暗环境灯光凸显打灯水头
-  ctx.fillStyle=`rgba(0,0,0,${.56*k})`;ctx.fillRect(0,0,W,H);
-
-  // 关键：打灯光晕严格限制在原石轮廓内部(玉石内部次表面散射)，绝不飘在空气里！
-  ctx.save();
-  applyStoneCutsClip(R,P.side);
-  // 用临时画布裁剪到原石自身 alpha 轮廓
-  const glCv=mk(Math.ceil(R.w),Math.ceil(R.h)),gx=glCv.getContext('2d');
-  const px=L.p.x*R.s,py=L.p.y*R.s;
-  const g=gx.createRadialGradient(px,py,1,px,py,rr);
-  g.addColorStop(0,'#ffffff');
-  g.addColorStop(.14,L.c);
-  g.addColorStop(.52,L.c+'88');
-  g.addColorStop(1,'rgba(0,0,0,0)');
-  gx.fillStyle=g;gx.fillRect(0,0,glCv.width,glCv.height);
-
-  // 真实赌石“阻光效应”：若照到边裂，裂纹另一侧的光线被明显截断变暗，并显出裂线！
-  if(L.cpos){
-    const cxp=L.cpos.u*R.w,cyp=L.cpos.v*R.h;
-    const blockRight=px<cxp;
-    gx.fillStyle='rgba(0,0,0,.78)';
-    gx.fillRect(blockRight?cxp:0,0,blockRight?glCv.width-cxp:cxp,glCv.height);
-    gx.strokeStyle='rgba(12,5,0,.95)';gx.lineWidth=2.6;gx.beginPath();
-    const R2=prng(P.seed+55);
-    let qx=cxp,qy=cyp-rr*.65;gx.moveTo(qx,qy);
-    for(let i=0;i<11;i++){qy+=rr*.12;qx+=(R2()-.5)*7;gx.lineTo(qx,qy)}
-    gx.stroke();
-  }else if(L.deepCrk){
-    gx.strokeStyle='rgba(15,6,0,.88)';gx.lineWidth=2;
-    const R2=prng(P.seed+99);
-    for(let j=0;j<3;j++){
-      let qx=px+(R2()-.5)*rr*.5,qy=py-rr*.45;gx.beginPath();gx.moveTo(qx,qy);
-      for(let i=0;i<7;i++){qy+=rr*.14;qx+=(R2()-.5)*14;gx.lineTo(qx,qy)}
-      gx.stroke();
-    }
-  }
-  gx.globalCompositeOperation='destination-in';
-  gx.drawImage(P.sk.raw[P.side],0,0,glCv.width,glCv.height);
-
-  ctx.globalCompositeOperation='lighter';
-  ctx.globalAlpha=k*clamp(.42+L.k*.65,0,1);
-  ctx.drawImage(glCv,R.x,R.y);
-  ctx.restore();
-
-  // 画贴在原石表面的黑色鉴玉强光手电筒头
-  ctx.save();ctx.globalAlpha=k;
-  const ang=.68; // 右下斜靠
-  ctx.translate(lx,ly);ctx.rotate(ang);
-  const tg=ctx.createLinearGradient(-13,0,13,0);
-  tg.addColorStop(0,'#1b1d20');tg.addColorStop(.45,'#555b62');tg.addColorStop(1,'#121416');
-  ctx.fillStyle=tg;
-  ctx.beginPath();ctx.roundRect?ctx.roundRect(-11,6,22,56,4):ctx.rect(-11,6,22,56);ctx.fill();
-  // 金色灯头散热环
-  ctx.fillStyle='#cfa048';ctx.fillRect(-12,6,24,5);
-  ctx.fillStyle='rgba(255,255,230,.9)';ctx.beginPath();ctx.ellipse(0,5,9,3,0,0,7);ctx.fill();
-  ctx.restore();
-}
-
-function frame(t){
-  requestAnimationFrame(frame);
-  if(!P||!W)return;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  if(benchCv)ctx.drawImage(benchCv,0,0,W,H);else ctx.clearRect(0,0,W,H);
-  const R=rectOf(t),now=performance.now();
-
-  // 切面展示阶段（刚切开盖满石粉 / 喷水揭晓后）
-  if(P.phase==='face'||P.phase==='dust'){
-    drawTurntable(W*.5,R.y+R.h*.93,R.w*.54,P.side*90);
-    if(P.spray&&P.phase==='dust'){
-      P.dust=Math.max(0,1-(now-P.spray)/880);
-      if(P.dust<=0)reveal();
-    }
-    const drawHalf=(fo,cx,cy,sc,rot=0)=>{
-      const fw=R.w*sc,fh=fw*fo.face.height/fo.face.width;
-      shadow(cx,cy+fh*.45,fw*.52);
-      ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
-      ctx.drawImage(fo.face,-fw/2,-fh/2,fw,fh);
-      if(P.phase==='dust'){
-        ctx.globalAlpha=P.dust;ctx.drawImage(fo.dust,-fw/2,-fh/2,fw,fh);ctx.globalAlpha=1;
+    // 3. 金刚石圆锯三维切入动画
+    if(P.sawAnim){
+      const sa=P.sawAnim,p=(now-sa.t0)/1000;
+      sawDisc.rotation.x=now*.045; // 高速旋转锯盘
+      if(p<1.42){
+        const prog=clamp(p/1.40,0,1);
+        const yOff=2.35-prog*3.25; // 从上往下切透三维原石
+        sawGroup.position.copy(sa.centerWorld).add(V3(0,yOff,0));
+        P.uni.uKerfY.value=sawGroup.position.y-1.72;
+        // 机身高频微震 + 切线方向真实 3D 火花飞溅
+        P.mesh.position.x=(Math.random()-.5)*.018;
+        if(prog>.15&&prog<.92){
+          if(!sa.hit){sa.hit=true;vib(45)}
+          for(let i=0;i<4;i++){
+            const spPos=sa.centerWorld.clone().add(V3(rnd(-.06,.06),yOff-1.55+rnd(-.15,.15),.55+rnd(-.25,.25)));
+            spawnPart3D(spPos,V3(rnd(-.05,.05),rnd(-.02,.07),rnd(.05,.14)),i%2?0xffcc44:0xfff6c0,rnd(12,22),'spark');
+          }
+        }
+      }else if(!sa.doneSplit){
+        sa.doneSplit=true;
+        P.mesh.position.x=0;
+        P.uni.uAimMode.value=0;
+        execute3DSplit(sa);
+      }else if(p<1.82){
+        const lift=(p-1.42)/.40;
+        sawGroup.position.copy(sa.centerWorld).add(V3(0,-.9+lift*3.6,0));
       }else{
-        // 水润流光扫过切面
-        const sh=(now/2400%1)*1.9-.45;
-        const g=ctx.createLinearGradient(-fw/2+fw*sh-28,-fh/2,-fw/2+fw*sh+28,fh/2);
-        g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.20)');g.addColorStop(1,'rgba(255,255,255,0)');
-        ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;
-        ctx.beginPath();ctx.ellipse(0,0,fw*.39,fh*.39,0,0,7);ctx.fill();
+        sawGroup.visible=false;P.sawAnim=null;P.phase='stone';upd();
       }
-      ctx.restore();
-    };
-    if(P.face2){
-      // 一刀两半：左小右主双半块同时摊开在切石台上！
-      drawHalf(P.face2,W*.26,H*.55,.56,-.12);
-      drawHalf(P.face,W*.62,H*.51,.76,.05);
-    }else{
-      drawHalf(P.face,W*.5,H*.51,P.faceS,0);
     }
-  }else{
-    // 原石工作台阶段（含转圈动画 / 锯石动画 / 选刀线 / 打灯擦窗）
-    let spinDeg=P.side*90;
-    if(P.phase==='spin'&&P.spin){
-      const p=clamp((now-P.spin.t0)/480,0,1);
-      spinDeg+=p*90;
-      if(p>=.5&&!P.spin.sw){P.spin.sw=1;P.side=P.spin.to}
-      if(p>=1){P.phase='stone';P.spin=null;tip(`已转到【${SNAME[P.side]}】，可打灯、擦窗或选位置下刀`);upd()}
-      drawTurntable(W*.5,R.y+R.h*.93,R.w*.54,spinDeg);
-      shadow(W*.5,R.y+R.h*.92,R.w*.48);
-      const sx=Math.max(.05,Math.abs(Math.cos(Math.PI*p)));
-      const shift=Math.sin(Math.PI*2*p)*18;
-      ctx.save();ctx.translate(W*.5+shift,0);ctx.scale(sx,1);ctx.translate(-W*.5,0);
-      applyStoneCutsClip(R,P.side);drawBody(R);drawCutSeams(R,P.side);ctx.restore();
-    }else if(P.anim){
-      const an=P.anim,p=(now-an.t0)/1000;
-      drawTurntable(W*.5,R.y+R.h*.93,R.w*.54,spinDeg);
-      shadow(W*.5,R.y+R.h*.92,R.w*.48);
-      const e=clamp((p-1.35)/.58,0,1)**2;
-      // 切口法向与切线方向
-      const gx=an.nx/R.w,gy=an.ny/R.h,glen=Math.hypot(gx,gy),ux=gx/glen,uy=gy/glen;
-      const tx=-uy,ty=ux; // 沿着刀缝推进方向
-      const midX=R.x+R.w*.5+ux*(an.off/glen),midY=R.y+R.h*.5+uy*(an.off/glen);
-
-      const moveNeg=an.type==='full'||!an.discardPos;
-      const movePos=an.type==='full'||an.discardPos;
-      const dist=R.w*(an.type==='full'?.15:.34)*e;
-      // 切割微震动
-      const shk=p<1.35?(Math.random()-.5)*2.2:0;
-
-      // 负半块
-      ctx.save();ctx.translate(shk,0);
-      clipHalfPlane(R,an.nx,an.ny,an.off,false);
-      if(moveNeg){ctx.translate(-ux*dist,-uy*dist+e*(an.type==='edge'?18:0));if(an.type==='edge')ctx.globalAlpha=1-e}
-      applyStoneCutsClip(R,P.side);drawBody(R);drawCutSeams(R,P.side);ctx.restore();
-
-      // 正半块
-      ctx.save();ctx.translate(-shk,0);
-      clipHalfPlane(R,an.nx,an.ny,an.off,true);
-      if(movePos){ctx.translate(ux*dist,uy*dist+e*(an.type==='edge'?18:0));if(an.type==='edge')ctx.globalAlpha=1-e}
-      applyStoneCutsClip(R,P.side);drawBody(R);drawCutSeams(R,P.side);ctx.restore();
-
-      // 金刚石锯片沿选定角度切入
-      const span=Math.hypot(R.w,R.h)*.58;
-      const prog=clamp(p/1.32,0,1);
-      const sx0=midX-tx*span,sy0=midY-ty*span;
-      const sxNow=sx0+tx*(span*2*prog),syNow=sy0+ty*(span*2*prog);
-      const lineAng=Math.atan2(ty,tx);
-      if(p<1.35){
-        ctx.strokeStyle='rgba(15,8,2,.9)';ctx.lineWidth=2.6;
-        ctx.beginPath();ctx.moveTo(sx0,sy0);ctx.lineTo(sxNow,syNow);ctx.stroke();
-        drawSaw(sxNow,syNow,R.h*.52,now/24,lineAng);
-        if(prog>.12&&prog<.9){
-          for(let i=0;i<5;i++)P.parts.push({x:sxNow,y:syNow,vx:tx*rnd(2,8)+rnd(-4,4),vy:ty*rnd(2,8)+rnd(-6,1),l:rnd(10,22),c:i%2?'#ffd05b':'#fff7cc',s:rnd(1.1,2.2),gr:.28,spark:1});
-          if(!an.hit){an.hit=true;vib(35)}
-        }
-      }else if(p<1.7){
-        const lift=(p-1.35)/.35;
-        drawSaw(sxNow+tx*lift*90,syNow+ty*lift*90-lift*50,R.h*.52,now/24,lineAng);
+    // 4. 切边后平滑转向切面动画
+    else if(P.rotAnim){
+      const k=clamp((now-P.rotAnim.t0)/520,0,1),e=k*k*(3-2*k);
+      P.mesh.quaternion.slerpQuaternions(P.rotAnim.q0,P.rotAnim.q1,e);
+      if(k>=1){
+        const eu=new T.Euler().setFromQuaternion(P.mesh.quaternion,'YXZ');
+        P.yaw=eu.y;P.pitch=clamp(eu.x,-.85,.95);P.rotAnim=null;
       }
-      if(p>2.05){
-        const full=an.type==='full';
-        // 判断切边切在了哪一侧玉肉：若在正面切到了特征区则见 d[5]/d[6]，否则见 d[6]
-        const probeU=clamp(.5+(an.discardPos?1:-1)*an.nx*.28,0,1),probeV=clamp(.5+(an.discardPos?1:-1)*an.ny*.28,0,1);
-        const[w5]=shallowAt(P,P.side,probeU,probeV);
-        const eFi=w5>.55?P.d[5]:P.d[6];
-        P.edgeFaceIdx=eFi;
-        const cpos=crackUVOnSide(P,P.side);
-        let cr=0;
-        if(full){
-          cr=P.d[8]===2?2:(crackActive()?1:0);
-        }else if(cpos&&crackActive()){
-          const val=an.nx*(cpos.u-.5)+an.ny*(cpos.v-.5)-an.off;
-          if(Math.abs(val)<.09)cr=1;
-        }
-        P.face=buildCutBoulder(P,full,full?P.d[6]:eFi,full?P.d[7]:eFi,cr,full&&P.d[9],false);
-        P.face2=full?buildCutBoulder(P,true,P.d[6],P.d[7],cr,P.d[9],true):null;
-        P.faceS=full?.84:clamp(.48+Math.min(an.f1,an.f2)*1.05,.52,.82);
-        P.phase='dust';P.spray=0;P.dust=1;an.t0=1e15;
-        tip('👆 锯开了！点切面或点「💧喷水」冲掉石粉揭晓！');
-        tone(420,820,.14,'triangle',.12);upd();
+    }
+    // 5. 一刀切双半块对半摊开动画 + 摊开后仍支持手指 3D 拖动观赏！
+    else if(P.openAnim){
+      const k=clamp((now-P.openAnim.t0)/680,0,1),e=1-(1-k)**3;
+      P.mesh.position.lerpVectors(P.openAnim.p0,V3(-.74,-.24,0),e);
+      P.half2.position.lerpVectors(P.openAnim.p0,V3(.74,-.24,0),e);
+      P.mesh.scale.setScalar(1-.16*e);
+      P.half2.scale.setScalar(1-.16*e);
+      P.mesh.quaternion.slerpQuaternions(P.openAnim.q0,P.openAnim.qL,e);
+      P.half2.quaternion.slerpQuaternions(P.openAnim.q0,P.openAnim.qR,e);
+      if(k>=1){
+        P.baseQL=P.openAnim.qL.clone();P.baseQR=P.openAnim.qR.clone();
+        P.yaw=0;P.pitch=0;P.vyaw=0;P.vpitch=0;P.openAnim=null;
       }
-    }else{
-      // 静止观察 / 擦窗 / 瞄准刀线 / 打灯
-      drawTurntable(W*.5,R.y+R.h*.93,R.w*.54,spinDeg);
-      shadow(W*.5,R.y+R.h*.92,R.w*.48);
-      ctx.save();applyStoneCutsClip(R,P.side);drawBody(R);ctx.restore();
-      drawCutSeams(R,P.side);
+    }
+    // 6. 自由 360° 惯性旋转（原石状态 & 一刀切双半块联动倾斜观赏）
+    else{
+      if(P.targetYaw!==null){
+        const diff=P.targetYaw-P.yaw;
+        P.yaw+=diff*.16*dt;
+        turntable.rotation.y=P.yaw;
+        if(Math.abs(diff)<.005){P.yaw=P.targetYaw;P.targetYaw=null}
+      }else if(!ptrDown&&!P.aim){
+        P.yaw+=P.vyaw*dt;P.pitch=clamp(P.pitch+P.vpitch*dt,-.85,.95);
+        P.vyaw*=Math.pow(.92,dt);P.vpitch*=Math.pow(.90,dt);
+        if(Math.abs(P.vyaw)<.0004&&!P.lightT0&&P.mode==='orbit'&&!P.full)P.yaw+=.0022*dt;
+      }
+      if(P.full&&P.half2&&P.baseQL){
+        const tiltQ=new T.Quaternion().setFromEuler(new T.Euler(clamp(P.pitch,-.55,.55),clamp(P.yaw,-.8,.8),0,'YXZ'));
+        P.mesh.quaternion.copy(tiltQ).multiply(P.baseQL);
+        P.half2.quaternion.copy(tiltQ).multiply(P.baseQR);
+        turntable.rotation.y=clamp(P.yaw,-.8,.8)*.5;
+      }else if(!P.aim){
+        P.mesh.quaternion.setFromEuler(new T.Euler(P.pitch,P.yaw,0,'YXZ'));
+        turntable.rotation.y=P.yaw;
+      }
+    }
 
-      // 瞄准选切位置红激光线
-      if(P.aim){
-        const am=P.aim,gx=am.nx/R.w,gy=am.ny/R.h,glen=Math.hypot(gx,gy),ux=gx/glen,uy=gy/glen;
-        const tx=-uy,ty=ux,midX=R.x+R.w*.5+ux*(am.off/glen),midY=R.y+R.h*.5+uy*(am.off/glen);
-        // 切边时把将被切掉的小块标上红色半透明区
-        if(am.type==='edge'){
-          ctx.save();
-          applyStoneCutsClip(R,P.side);
-          clipHalfPlane(R,am.nx,am.ny,am.off,am.discardPos);
-          ctx.drawImage(P.sk.red[P.side],R.x,R.y,R.w,R.h);
-          ctx.restore();
-        }
-        const L2=Math.hypot(R.w,R.h)*.56;
-        ctx.save();
-        ctx.shadowColor='#ff2a1a';ctx.shadowBlur=8;
-        ctx.strokeStyle='#ff4d3d';ctx.lineWidth=2.6;ctx.setLineDash([8,6]);
-        ctx.beginPath();ctx.moveTo(midX-tx*L2,midY-ty*L2);ctx.lineTo(midX+tx*L2,midY+ty*L2);ctx.stroke();
-        ctx.setLineDash([]);
-        // 拖动把手与实时切重提示
-        const kgNow=P.d[3]*weightFrac();
-        const lbl=am.type==='edge'?
-          `✂ 切去 ${Math.round(Math.min(am.f1,am.f2)*100)}% (${(kgNow*Math.min(am.f1,am.f2)).toFixed(1)}kg)`:
-          `✂ 两半 ${Math.round(am.f1*100)}% / ${Math.round(am.f2*100)}%`;
-        ctx.font='bold 12.5px sans-serif';
-        const tw=ctx.measureText(lbl).width+16;
-        const bx=clamp(midX,58,W-58),by=clamp(midY-R.h*.36,88,H-60);
-        ctx.shadowBlur=0;ctx.fillStyle='rgba(20,10,6,.88)';
-        ctx.beginPath();ctx.roundRect?ctx.roundRect(bx-tw/2,by-13,tw,24,12):ctx.rect(bx-tw/2,by-13,tw,24);ctx.fill();
-        ctx.strokeStyle='#ff5b4a';ctx.lineWidth=1.2;ctx.stroke();
-        ctx.fillStyle='#ffd8cf';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillText(lbl,bx,by-1);
-        ctx.restore();
-      }
-      drawFlashlight(R,now);
+    // 7. 切边掉落碎块 3D 重力物理弹跳
+    if(P.chip){
+      const u=P.chip.userData;u.age+=dt;
+      u.v.y-=.0036*dt;
+      P.chip.position.addScaledVector(u.v,dt);
+      P.chip.rotation.x+=u.rot.x*dt;P.chip.rotation.y+=u.rot.y*dt;P.chip.rotation.z+=u.rot.z*dt;
+      if(P.chip.position.y<-.92&&u.v.y<0){P.chip.position.y=-.92;u.v.y*=-.32;u.v.x*=1.15}
+      if(u.age>72){scene.remove(P.chip);P.chip.material.dispose();P.chip=null}
     }
   }
 
-  // 粒子系统（擦窗石粉 / 锯石火花 / 喷水水珠）
-  P.parts=P.parts.filter(q=>{
-    q.vy+=q.gr||.2;q.x+=q.vx;q.y+=q.vy;q.l--;
-    const x=q.img?R.x+q.x*R.s:q.x,y=q.img?R.y+q.y*R.s:q.y;
-    if(q.spark){
-      ctx.strokeStyle=q.c;ctx.lineWidth=q.s;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-q.vx*1.6,y-q.vy*1.6);ctx.stroke();
-    }else if(q.drop){
-      ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(x,y,q.s,0,7);ctx.fill();
-      ctx.fillStyle='#fff';ctx.fillRect(x-q.s*.4,y-q.s*.5,q.s*.5,q.s*.5);
-    }else{
-      ctx.fillStyle=q.c;ctx.fillRect(x,y,q.s*1.5,q.s*1.5);
-    }
-    return q.l>0;
+  // 8. 更新三维粒子
+  parts3D=parts3D.filter(p=>{
+    p.v.y-=(p.kind==='spark'?.0028:.0022)*dt;
+    p.m.position.addScaledVector(p.v,dt);
+    if(p.kind==='spark')p.m.lookAt(p.m.position.clone().add(p.v));
+    p.l-=dt;
+    p.m.material.opacity=clamp(p.l/p.ml,0,1);
+    if(p.l>0)return true;
+    partGroup.remove(p.m);p.m.material.dispose();return false;
   });
-}
 
-// ================= 启动加载 =================
-Promise.all([...IMG.stones.map(load),...IMG.faces.map(load)]).then(a=>{
-  SK=a.slice(0,9).map(prepSkin);
-  FI=a.slice(9);
+  ren.render(scene,cam);
+});
+
+// ================= 启动加载所有三维贴图 =================
+Promise.all([loadTex(IMG.skin3d),...IMG.faces.map(loadTex)]).then(all=>{
+  skin3DTex=all[0];
+  jadeTexs=all.slice(1);
   $('homeStone').src=IMG.stones[5];
   home();
-  requestAnimationFrame(frame);
 });
 </script>
 </body>
