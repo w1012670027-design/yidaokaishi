@@ -1542,7 +1542,7 @@ function spray(){
   const camDir=targetPos.clone().sub(cam.position).normalize();
   const camRight=V3(1,0,0).applyQuaternion(cam.quaternion).normalize();
   const camUp=V3(0,1,0).applyQuaternion(cam.quaternion).normalize();
-  const nozzle=cam.position.clone().addScaledVector(camDir,-.18).addScaledVector(camRight,.34).addScaledVector(camUp,-.22);
+  const nozzle=cam.position.clone().addScaledVector(camDir,.24).addScaledVector(camRight,.34).addScaledVector(camUp,-.22);
   for(let i=0;i<55;i++){
     const start=nozzle.clone().addScaledVector(camRight,rnd(-.045,.045)).addScaledVector(camUp,rnd(-.035,.035));
     const vel=targetPos.clone().sub(start).multiplyScalar(.052)
