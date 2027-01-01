@@ -286,7 +286,7 @@ cam.lookAt(0,-.15,0);
 
 function resize(){
   const w=stage.clientWidth||390,h=stage.clientHeight||520;
-  cam.aspect=w/h;cam.updateProjectionMatrix();
+  cam.aspect=w/h;cam.fov=Math.max(34,2*Math.atan(.26*h/w)*180/Math.PI);cam.updateProjectionMatrix();
   ren.setSize(w,h,false);
 }
 addEventListener('resize',resize);
@@ -345,7 +345,7 @@ const sawDisc=new T.Group();sawGroup.add(sawDisc);
   const stTex=new T.CanvasTexture(c);
   const bladeGeo=new T.CylinderGeometry(1.75,1.75,.022,64);
   bladeGeo.rotateZ(Math.PI/2); // 法线朝 +X，处于 YZ 平面
-  const bladeMat=new T.MeshStandardMaterial({map:stTex,color:0xdce2e6,roughness:.24,metalness:.88});
+  const bladeMat=new T.MeshStandardMaterial({map:stTex,color:0xdce2e6,roughness:.38,metalness:.52});
   sawDisc.add(new T.Mesh(bladeGeo,bladeMat));
   const hubGeo=new T.CylinderGeometry(.26,.26,.05,32);hubGeo.rotateZ(Math.PI/2);
   sawDisc.add(new T.Mesh(hubGeo,new T.MeshStandardMaterial({color:0xc8963e,roughness:.3,metalness:.85})));
@@ -443,7 +443,7 @@ uniform vec3 uCrackN;
 uniform float uCrackD;
 uniform vec4 uAim;
 uniform float uAimMode;
-uniform float uKerfY;
+uniform float uKerfY; uniform vec3 uFeed;
 uniform vec3 uLightPos,uCamObj;
 uniform float uLightOn,uLightInWin,uSkinTr;
 uniform float uTime;
@@ -682,7 +682,7 @@ void main(){
       float halo=1.-smoothstep(.012,.048,abs(ak));
       col+=vec3(1.,.22,.15)*halo*.45+vec3(1.,.88,.82)*beam*.95;
     }else{
-      if(abs(ak)<.018 && dot(vOrig,uAim.xyz)>uKerfY){
+      if(abs(ak)<.018 && dot(vPos,uFeed)>uKerfY){
         col*=smoothstep(.004,.018,abs(ak))*.25;
       }
     }
@@ -866,7 +866,7 @@ function showRank(){
 }
 
 // ================= 清理场景中的旧原石模型 =================
-function clearStoneMeshes(){
+function clearStoneMeshes(){for(const p of parts3D){partGroup.remove(p.m);p.m.material.dispose()}parts3D=[];
   if(!P)return;
   [P.mesh,P.half2,P.chip].forEach(m=>{
     if(m){scene.remove(m);m.material?.dispose()}
@@ -979,7 +979,7 @@ function buy(id){
     uGlowWin:{value:hexToVec3(F[d[5]][2])},uGlowEdge:{value:hexToVec3(F[d[6]][2])},uGlowCore:{value:hexToVec3(F[d[7]][2])},
     uCrackType:{value:d[8]},uCotton:{value:d[9]},
     uCrackN:{value:crackN},uCrackD:{value:crackD},
-    uAim:{value:new T.Vector4(1,0,0,0)},uAimMode:{value:0},uKerfY:{value:99},
+    uAim:{value:new T.Vector4(1,0,0,0)},uAimMode:{value:0},uKerfY:{value:99},uFeed:{value:V3(0,1,0)},
     uLightPos:{value:V3(0,0,1)},uCamObj:{value:V3(0,1.65,7.2)},uLightOn:{value:0},uLightInWin:{value:0},uSkinTr:{value:sk[3]},
     uTime:{value:0}
   };
@@ -1086,7 +1086,7 @@ function animNum(el,a,b){
 
 function upd(){
   if(!P)return;
-  const b=bid(),p=P.d[4],busy=P.phase==='saw',wf=weightFrac();
+  const b=bid(),p=P.d[4],busy=P.phase==='saw'||!!(P.openAnim||P.rotAnim||P.sprayAnim),wf=weightFrac();
   const wkg=$('wkg');if(wkg)wkg.textContent=(P.d[3]*wf).toFixed(1);
   let pre;
   if(P.full){
@@ -1116,7 +1116,7 @@ function upd(){
   q('edge').classList.toggle('on',P.aim?.type==='edge');q('edge').textContent=P.aim?.type==='edge'?'✓下刀':'切边';
   q('full').disabled=busy||P.full||waitDust||P.cuts.length>=3;
   q('full').classList.toggle('on',P.aim?.type==='full');q('full').textContent=P.aim?.type==='full'?'✓下刀':'一刀切';
-  q('sell').disabled=busy||waitDust;
+  q('sell').disabled=busy||waitDust||(!G.practice&&P.needWetWindow);
   q('sell').textContent=G.practice?'跳过练习，开始正式挑石':'🤝 按当前报价卖给老板';
   if(G.practice){
     q('edge').disabled=q('full').disabled=true;
@@ -1126,7 +1126,7 @@ function upd(){
 
   $('cutbar').classList.toggle('on',!!(P.aim&&!busy));
   $('cutlbl').classList.toggle('on',!!(P.aim&&!busy));
-  const showW=!!(waitDust||P.needWetWindow);
+  const showW=!busy&&!!(waitDust||P.needWetWindow);
   $('water').style.display=showW?'block':'none';
   stage.classList.toggle('has-w',showW);
   const lt=$('lt');if(lt)lt.textContent=`🔦×${P.lights}`;
@@ -1179,9 +1179,9 @@ function updateAimPlane(wantScreenOff){
 
 // ================= 顶部/底部按钮操作 =================
 $('bSpin90').onclick=()=>{
-  if(!P||P.phase==='saw')return;A();
+  if(!P||P.phase==='saw'||P.sprayAnim||P.openAnim||P.rotAnim)return;A();
   P.targetYaw=(P.targetYaw??P.yaw)+Math.PI/2;
-  if(P.aim)setTimeout(()=>updateAimPlane(P.aim.rawOff),320);
+  if(P.aim)setTimeout(()=>{if(P?.aim)updateAimPlane(P.aim.rawOff)},320);
   tone(420,560,.08,'sine',.08);
 };
 $('water').onclick=()=>{A();spray()};
@@ -1208,7 +1208,7 @@ function finishPractice(){
   startGame();
 }
 function act(a){
-  if(!P||P.phase==='saw')return;A();
+  if(!P||P.phase==='saw'||P.sprayAnim||P.openAnim||P.rotAnim)return;A();
   if(a==='sell'&&G.practice)return finishPractice();
   if(a==='sell')return sell();
   if(P.needWetCut>=0&&(a==='win'||a==='edge'||a==='full')){
@@ -1259,8 +1259,8 @@ function startSaw(){
   P.uni.uAimMode.value=3; // 实时雕刻深黑锯缝
   P.uni.uKerfY.value=2.5;
 
-  P.sawAnim={am,t0:performance.now(),centerWorld,nWorld,hit:false,doneSplit:false};
-  noise(1.55,2650,.18);tone(135,88,1.5,'sawtooth',.07);
+  P.sawAnim={eye:cam.position.clone(),feed:V3(0,0,1).applyQuaternion(cam.quaternion).cross(nWorld).normalize(),am,t0:performance.now(),centerWorld,nWorld,hit:false,doneSplit:false};
+  P.uni.uFeed.value.copy(P.sawAnim.feed).applyQuaternion(P.mesh.quaternion.clone().invert()),noise(1.55,2650,.18);tone(135,88,1.5,'sawtooth',.07);
   tip('');upd();
 }
 
@@ -1382,7 +1382,7 @@ function paintSpherical(ctx,u,v,rad,rgbaCenter,rgbaEdge){
 }
 
 ren.domElement.addEventListener('pointerdown',e=>{
-  if(!P||P.phase==='saw')return;A();
+  if(!P||P.phase==='saw'||P.sprayAnim||P.openAnim||P.rotAnim)return;A();
   ren.domElement.setPointerCapture?.(e.pointerId);
   ptrDown=true;lastX=e.clientX;lastY=e.clientY;P.targetYaw=null;
 
@@ -1533,29 +1533,18 @@ function shineAtHit(h){
 
 // ================= 三维喷水冲刷（冲开切面锯痕白浆 / 冲亮三维雕刻开窗并判断涨跌！） =================
 function spray(){
-  if(!P||P.phase==='saw')return;
-  if(P.needWetCut<0&&!P.needWetWindow)return;
-
-  noise(.8,5800,.17);
-  // 从当前镜头前方喷向原石，玩家旋转视角后水柱仍落在可见石面
-  const targetPos=P.mesh.getWorldPosition(V3());
-  const camDir=targetPos.clone().sub(cam.position).normalize();
-  const camRight=V3(1,0,0).applyQuaternion(cam.quaternion).normalize();
-  const camUp=V3(0,1,0).applyQuaternion(cam.quaternion).normalize();
-  const nozzle=cam.position.clone().addScaledVector(camDir,.24).addScaledVector(camRight,.34).addScaledVector(camUp,-.22);
-  for(let i=0;i<55;i++){
-    const start=nozzle.clone().addScaledVector(camRight,rnd(-.045,.045)).addScaledVector(camUp,rnd(-.035,.035));
-    const vel=targetPos.clone().sub(start).multiplyScalar(.052)
-      .addScaledVector(camRight,rnd(-.012,.012))
-      .addScaledVector(camUp,rnd(-.008,.018))
-      .addScaledVector(camDir,rnd(-.012,.012));
-    spawnPart3D(start,vel,0xcaf0ff,rnd(24,42),'water');
-  }
-
-  // 情况 A：清洗刚锯开的三维切面（包含一刀切的双半块！）
-  if(P.needWetCut>=0){
+ if(!P||P.sawAnim||P.sprayAnim||P.openAnim||P.rotAnim||P.needWetCut<0&&!P.needWetWindow)return;
+ noise(.8,5800,.17);
+ const right=V3(1,0,0).applyQuaternion(cam.quaternion),upDir=V3(0,1,0).applyQuaternion(cam.quaternion),front=V3(0,0,1).applyQuaternion(cam.quaternion);
+ const start=cam.position.clone().addScaledVector(front,-4.6).addScaledVector(right,.69).addScaledVector(upDir,.78);
+ for(let i=0;i<60;i++){
+ const target=(P.half2&&i%2?P.half2:P.mesh).getWorldPosition(V3()).addScaledVector(right,rnd(-.26,.26)).addScaledVector(upDir,rnd(-.23,.27)).addScaledVector(front,P.half2?.32:.84);
+ const frames=rnd(10,14),v=target.sub(start).multiplyScalar(1/frames);v.y+=.0011*(frames+1);
+ spawnPart3D(start,v,0xb0e7ff,frames+3,'water');const drop=parts3D[parts3D.length-1];drop.m.scale.set(.63,.63,rnd(2.2,4.8));drop.m.lookAt(start.clone().add(v));drop.delay=i*.55;drop.m.visible=false;
+ }
+ if(P.needWetCut>=0){
     const slot=P.needWetCut;P.needWetCut=-1;
-    P.sprayAnim={slot,t0:performance.now()};
+    P.sprayAnim={slot,t0:performance.now()};upd();
     return;
   }
 
@@ -1687,7 +1676,7 @@ function capture3DSnapshot(forceTrueCore=false){
   return c;
 }
 
-function sell(){
+function sell(){if(!P||P.sawAnim||P.sprayAnim||P.rotAnim||P.openAnim||P.needWetCut>=0||P.needWetWindow)return;
   if(!P)return;
   const b=bid(),d=P.d,p=d[4],prof=b-p,tb=Math.round(trueV()*.95/100)*100;
   G.money+=b;G.streak=prof>0?G.streak+1:0;
@@ -1847,7 +1836,7 @@ ren.setAnimationLoop(t=>{
 
     // 2. 切面喷水水波冲刷动画
     if(P.sprayAnim){
-      const k=clamp((now-P.sprayAnim.t0)/880,0,1);
+      const k=clamp((now-P.sprayAnim.t0-155)/725,0,1);
       P.cuts[P.sprayAnim.slot].wet=k;
       syncCutsToUniforms(P.uni,P.cuts);
       if(P.half2){
@@ -1860,59 +1849,44 @@ ren.setAnimationLoop(t=>{
 
     // 3. 金刚石圆锯三维切入动画
     if(P.sawAnim){
-      const sa=P.sawAnim,p=(now-sa.t0)/1000;
-      sawDisc.rotation.x=now*.045; // 高速旋转锯盘
-      if(p<1.42){
-        const prog=clamp(p/1.40,0,1);
-        const bladeOffset=2.35-prog*3.25; // 沿切面法线推进，匹配任意刀向
-        sawGroup.position.copy(sa.centerWorld).addScaledVector(sa.nWorld,bladeOffset);
-        P.uni.uKerfY.value=sa.am.d+bladeOffset;
-        // 机身高频微震 + 切线方向真实 3D 火花飞溅
-        P.mesh.position.x=(Math.random()-.5)*.018;
-        if(prog>.15&&prog<.92){
-          if(!sa.hit){sa.hit=true;vib(45)}
-          for(let i=0;i<4;i++){
-            const tangent=V3(0,0,1).cross(sa.nWorld).normalize();
-            const spPos=sa.centerWorld.clone().addScaledVector(sa.nWorld,bladeOffset-1.55+rnd(-.15,.15)).addScaledVector(tangent,rnd(-.25,.25));
-            const sparkVel=sa.nWorld.clone().multiplyScalar(rnd(.035,.095))
-              .addScaledVector(tangent,rnd(-.055,.055))
-              .add(V3(0,rnd(.005,.035),0));
-            spawnPart3D(spPos,sparkVel,i%2?0xffcc44:0xfff6c0,rnd(12,22),'spark');
-          }
-        }
-      }else if(!sa.doneSplit){
-        sa.doneSplit=true;
-        P.mesh.position.x=0;
-        P.uni.uAimMode.value=0;
-        execute3DSplit(sa);
-      }else if(p<1.82){
-        const lift=(p-1.42)/.40;
-        sawGroup.position.copy(sa.centerWorld).addScaledVector(sa.nWorld,-.9+lift*3.6);
-      }else{
-        sawGroup.visible=false;P.sawAnim=null;P.phase='stone';upd();
-      }
-    }
-    // 4. 切边后平滑转向切面动画
-    else if(P.rotAnim){
+ const sa=P.sawAnim,p=(now-sa.t0)/1000,depth=p<1.42?Math.min(1,p/1.4):Math.max(0,1-(p-1.42)/.4),offset=3.2-depth*3.03;
+ const ease=Math.min(1,depth*3.1);
+ cam.position.copy(sa.eye).addScaledVector(sa.nWorld,1.85*ease*ease*(3-2*ease));cam.lookAt(0,-.15,0);cam.updateMatrixWorld();
+ P.uni.uCamObj.value.copy(cam.position);P.mesh.worldToLocal(P.uni.uCamObj.value);
+ sawDisc.rotation.x=now*.045;
+ sawGroup.position.copy(sa.centerWorld).addScaledVector(sa.feed,offset);
+ if(p<1.42){
+ P.uni.uKerfY.value=offset-1.75;
+ if(offset<2.92&&offset>.62){
+ if(!sa.hit){sa.hit=true;vib(45)}
+ const front=V3(0,0,1).applyQuaternion(cam.quaternion);
+ const r=Math.sqrt(Math.max(.25,1.36-sa.am.d*sa.am.d)),y=clamp((offset*offset+r*r-3.0625)/(2*offset),-r,r);
+ const pos=sa.centerWorld.clone().addScaledVector(sa.feed,y).addScaledVector(front,Math.sqrt(Math.max(0,r*r-y*y))+.06);
+ for(let i=0;i<3;i++)spawnPart3D(pos,front.clone().multiplyScalar(rnd(.03,.09)).addScaledVector(sa.nWorld,rnd(-.064,.064)).addScaledVector(sa.feed,rnd(-.04,.035)),i%2?0xffcc44:0xfff6c0,rnd(9,17),'spark')
+ }
+ }else if(p>=1.82){
+ sawGroup.visible=false;P.uni.uAimMode.value=0;execute3DSplit(sa);P.sawAnim=null;P.phase="stone";upd()
+ }
+ }else if(P.rotAnim){
       const k=clamp((now-P.rotAnim.t0)/520,0,1),e=k*k*(3-2*k);
       P.mesh.quaternion.slerpQuaternions(P.rotAnim.q0,P.rotAnim.q1,e);
       if(k>=1){
         const eu=new T.Euler().setFromQuaternion(P.mesh.quaternion,'YXZ');
-        P.yaw=eu.y;P.pitch=clamp(eu.x,-.85,.95);P.rotAnim=null;
+        P.yaw=eu.y;P.pitch=clamp(eu.x,-.85,.95);P.rotAnim=null,upd();
       }
     }
     // 5. 一刀切双半块对半摊开动画 + 摊开后仍支持手指 3D 拖动观赏！
     else if(P.openAnim){
       const k=clamp((now-P.openAnim.t0)/680,0,1),e=1-(1-k)**3;
-      P.mesh.position.lerpVectors(P.openAnim.p0,V3(-.74,-.24,0),e);
-      P.half2.position.lerpVectors(P.openAnim.p0,V3(.74,-.24,0),e);
-      P.mesh.scale.setScalar(1-.16*e);
-      P.half2.scale.setScalar(1-.16*e);
+      P.mesh.position.lerpVectors(P.openAnim.p0,V3(-.93,-.24,0),e);
+      P.half2.position.lerpVectors(P.openAnim.p0,V3(.93,-.24,0),e);
+      P.mesh.scale.setScalar(1-.37*e);
+      P.half2.scale.setScalar(1-.37*e);
       P.mesh.quaternion.slerpQuaternions(P.openAnim.q0,P.openAnim.qL,e);
       P.half2.quaternion.slerpQuaternions(P.openAnim.q0,P.openAnim.qR,e);
       if(k>=1){
         P.baseQL=P.openAnim.qL.clone();P.baseQR=P.openAnim.qR.clone();
-        P.yaw=0;P.pitch=0;P.vyaw=0;P.vpitch=0;P.openAnim=null;
+        P.yaw=0;P.pitch=0;P.vyaw=0;P.vpitch=0;P.openAnim=null,upd();
       }
     }
     // 6. 自由 360° 惯性旋转（原石状态 & 一刀切双半块联动倾斜观赏）
@@ -1950,7 +1924,7 @@ ren.setAnimationLoop(t=>{
   }
 
   // 8. 更新三维粒子
-  parts3D=parts3D.filter(p=>{
+  parts3D=parts3D.filter(p=>{if(p.delay>0){p.delay-=dt;return true}p.m.visible=true;
     p.v.y-=(p.kind==='spark'?.0028:.0022)*dt;
     p.m.position.addScaledVector(p.v,dt);
     if(p.kind==='spark')p.m.lookAt(p.m.position.clone().add(p.v));
@@ -1974,3 +1948,4 @@ Promise.all([...IMG.skins.map(loadTex),...IMG.faces.map(loadTex)]).then(all=>{
 </script>
 </body>
 </html>
+
