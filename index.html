@@ -647,8 +647,9 @@ void main(){
     float wr=clamp(wm.r+chipNoise,0.,1.);
     if(wr>.08){
       vec3 nObj=normalize(vPos);
-      vec3 Nw=toWorldN(nBase);
-      // 正确构建不经过原点的局部切平面坐标，完整展现窗口内玉肉飘花、冰丝与晶体！
+      // 打磨抛光后的玉石窗口表面是平滑弧面，消除原石皮壳坑洼阶梯反光！
+      vec3 nPolish=normalize(mix(nBase,nObj,.65));
+      vec3 Nw=toWorldN(nPolish);
       vec3 an=abs(nObj);
       vec3 t1=an.z>=an.x&&an.z>=an.y ? vec3(1,0,0) : (an.x>=an.y ? vec3(0,0,1) : vec3(1,0,0));
       vec3 t2=an.z>=an.x&&an.z>=an.y ? vec3(0,1,0) : (an.x>=an.y ? vec3(0,1,0) : vec3(0,0,1));
@@ -658,7 +659,6 @@ void main(){
       vec2 pOff=vec2(dot(Rin,t1),dot(Rin,t2))*.065;
       float sp;
       vec3 jLit=renderJade(vPos,winUV,pOff,.08,wm.g,Nw,V,L,0.,sp);
-      // 窗沿内凹暗影圈 + 细窄天然磨砂白雾皮口
       float bevel=smoothstep(.08,.22,wr)*(1.-smoothstep(.24,.44,wr));
       float inner=smoothstep(.26,.46,wr);
       float cavShadow=1.-.38*smoothstep(.20,.38,wr)*(1.-smoothstep(.38,.62,wr));
@@ -719,7 +719,7 @@ void main(){
   gl_FragColor=vec4(pow(max(col,1e-4),vec3(.96)),1.);
 }`;
 
-// ================= 纹理加载与真实皮壳高度图三维雕刻 =================
+// ================= 纹理加载与真实皮壳双线性平滑高度图三维雕刻 =================
 const texLoader=new T.TextureLoader();
 const maxAniso=ren.capabilities.getMaxAnisotropy?.()||4;
 const loadTex=src=>new Promise(ok=>texLoader.load(src,t=>{
@@ -735,7 +735,9 @@ let skinTexs=[],skinHeights=[],jadeTexs=[];
 
 function extractHeightField(tex){
   const im=tex.image,c=document.createElement('canvas');c.width=c.height=64;
-  const x=c.getContext('2d');x.drawImage(im,0,0,64,64);
+  const x=c.getContext('2d');
+  x.filter='blur(1.5px)';
+  x.drawImage(im,0,0,64,64);
   const d=x.getImageData(0,0,64,64).data,arr=new Float32Array(64*64);
   for(let i=0;i<4096;i++)arr[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/(255*3);
   return arr;
@@ -743,8 +745,12 @@ function extractHeightField(tex){
 function sampleSkinH(hf,px,py,pz){
   if(!hf)return .5;
   const rd=(u,v)=>{
-    const x=clamp(u,0,1)*63|0,y=(1-clamp(v,0,1))*63|0;
-    return hf[y*64+x];
+    const fx=clamp(u,0,1)*63,fy=(1-clamp(v,0,1))*63;
+    const x0=fx|0,y0=fy|0,x1=Math.min(63,x0+1),y1=Math.min(63,y0+1);
+    const tx=fx-x0,ty=fy-y0;
+    const a=hf[y0*64+x0]*(1-tx)+hf[y0*64+x1]*tx;
+    const b=hf[y1*64+x0]*(1-tx)+hf[y1*64+x1]*tx;
+    return a*(1-ty)+b*ty;
   };
   const l=Math.hypot(px,py,pz)||1,ax=Math.abs(px/l)**5,ay=Math.abs(py/l)**5,az=Math.abs(pz/l)**5,sm=ax+ay+az||1;
   const hx=rd(pz*.36+.52,py*.36+.49);
