@@ -682,7 +682,7 @@ void main(){
       float halo=1.-smoothstep(.012,.048,abs(ak));
       col+=vec3(1.,.22,.15)*halo*.45+vec3(1.,.88,.82)*beam*.95;
     }else{
-      if(abs(ak)<.018 && dot(vPos,uAim.xyz)>uKerfY){
+      if(abs(ak)<.018 && dot(vOrig,uAim.xyz)>uKerfY){
         col*=smoothstep(.004,.018,abs(ak))*.25;
       }
     }
@@ -1874,7 +1874,10 @@ ren.setAnimationLoop(t=>{
           for(let i=0;i<4;i++){
             const tangent=V3(0,0,1).cross(sa.nWorld).normalize();
             const spPos=sa.centerWorld.clone().addScaledVector(sa.nWorld,bladeOffset-1.55+rnd(-.15,.15)).addScaledVector(tangent,rnd(-.25,.25));
-            spawnPart3D(spPos,V3(rnd(-.05,.05),rnd(-.02,.07),rnd(.05,.14)),i%2?0xffcc44:0xfff6c0,rnd(12,22),'spark');
+            const sparkVel=sa.nWorld.clone().multiplyScalar(rnd(.035,.095))
+              .addScaledVector(tangent,rnd(-.055,.055))
+              .add(V3(0,rnd(.005,.035),0));
+            spawnPart3D(spPos,sparkVel,i%2?0xffcc44:0xfff6c0,rnd(12,22),'spark');
           }
         }
       }else if(!sa.doneSplit){
