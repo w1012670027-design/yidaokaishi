@@ -68,7 +68,7 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
 #tip{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:13px;color:#fff5e0;
  text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.95);pointer-events:none;padding:0 10px;line-height:1.42;z-index:4;transition:right .15s}
 #stage.has-w #tip{right:106px;text-align:left;padding:0 4px}
-#water{position:absolute;right:11px;bottom:10px;padding:10px 13px;font-size:14.5px;display:none;z-index:6;
+#water{position:absolute;right:11px;bottom:10px;min-width:92px;min-height:48px;padding:12px 15px;font-size:15px;font-weight:800;display:none;z-index:30;pointer-events:auto;touch-action:manipulation;isolation:isolate;
  background:linear-gradient(180deg,#e3f7ff 0%,#57b8f2 55%,#2682c4 100%);color:#03253d;
  box-shadow:inset 0 1px 0 #fff,0 3px 0 #124b75,0 0 18px rgba(80,195,255,.65);animation:pulse 1.05s ease-in-out infinite}
 @keyframes pulse{50%{filter:brightness(1.16)}}
@@ -1534,11 +1534,15 @@ function spray(){
   if(P.needWetCut<0&&!P.needWetWindow)return;
 
   noise(.8,5800,.17);
-  // 喷射 3D 晶莹水柱粒子飞向原石
-  const targetPos=P.mesh.position.clone();
+  // 从当前镜头前方喷向原石，玩家旋转视角后水柱仍落在可见石面
+  const targetPos=P.mesh.getWorldPosition(V3());
+  const camDir=targetPos.clone().sub(cam.position).normalize();
+  const camRight=V3(1,0,0).applyQuaternion(cam.quaternion).normalize();
+  const camUp=V3(0,1,0).applyQuaternion(cam.quaternion).normalize();
+  const nozzle=cam.position.clone().addScaledVector(camDir,-.18).addScaledVector(camRight,.34).addScaledVector(camUp,-.22);
   for(let i=0;i<55;i++){
-    const start=V3(1.6+rnd(-.15,.15),-1.0+rnd(-.15,.15),2.2);
-    const vel=targetPos.clone().sub(start).multiplyScalar(.048).add(V3(rnd(-.022,.022),rnd(.015,.045),rnd(-.02,.02)));
+    const start=nozzle.clone().addScaledVector(camRight,rnd(-.045,.045)).addScaledVector(camUp,rnd(-.035,.035));
+    const vel=targetPos.clone().sub(start).multiplyScalar(.052).add(V3(rnd(-.012,.012),rnd(-.008,.018),rnd(-.012,.012)));
     spawnPart3D(start,vel,0xcaf0ff,rnd(24,42),'water');
   }
 
