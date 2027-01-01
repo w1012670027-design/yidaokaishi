@@ -1137,8 +1137,11 @@ const ANG_LIST=[0, Math.PI*.23, -Math.PI*.23, Math.PI*.5]; // 竖｜, 斜／, �
 function updateAimPlane(wantScreenOff){
   if(!P?.aim)return;
   const ang=ANG_LIST[P.aim.ai];
-  // 屏幕空间的切面法线转换到当前原石局部三维坐标系！
-  const nWorld=V3(Math.cos(ang),Math.sin(ang),0).normalize();
+  // 切线角度定义在屏幕平面：使用相机 right/up 转为世界方向，再转入原石局部坐标。
+  // 不能固定写死世界 XY，否则镜头俯仰或石头旋转后，屏幕上的刀线与实际切面会错位。
+  const camRight=V3(1,0,0).applyQuaternion(cam.quaternion).normalize();
+  const camUp=V3(0,1,0).applyQuaternion(cam.quaternion).normalize();
+  const nWorld=camRight.multiplyScalar(Math.cos(ang)).addScaledVector(camUp,Math.sin(ang)).normalize();
   const invQ=P.mesh.quaternion.clone().invert();
   const nObj=nWorld.clone().applyQuaternion(invQ).normalize();
 
@@ -1542,7 +1545,10 @@ function spray(){
   const nozzle=cam.position.clone().addScaledVector(camDir,-.18).addScaledVector(camRight,.34).addScaledVector(camUp,-.22);
   for(let i=0;i<55;i++){
     const start=nozzle.clone().addScaledVector(camRight,rnd(-.045,.045)).addScaledVector(camUp,rnd(-.035,.035));
-    const vel=targetPos.clone().sub(start).multiplyScalar(.052).add(V3(rnd(-.012,.012),rnd(-.008,.018),rnd(-.012,.012)));
+    const vel=targetPos.clone().sub(start).multiplyScalar(.052)
+      .addScaledVector(camRight,rnd(-.012,.012))
+      .addScaledVector(camUp,rnd(-.008,.018))
+      .addScaledVector(camDir,rnd(-.012,.012));
     spawnPart3D(start,vel,0xcaf0ff,rnd(24,42),'water');
   }
 
