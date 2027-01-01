@@ -190,17 +190,17 @@ const F=[
   ['紫罗兰',50000,'#cf9eff',.60,'春色浓郁，粉紫讨喜'],
   ['玻璃种帝王绿',600000,'#00ff5e',1.0,'浓阳正匀，玻璃刚光！']
 ];
-// 9种皮壳参数: [0名称, 1皮色RGB, 2副色RGB, 3透光率, 4粗糙凸起度, 5皮泽高光, 6雾层RGB]
+// 9种真实微距皮壳参数: [0名称, 1微色调RGB乘数, 2保留, 3透光率, 4凹凸浮雕强度, 5皮泽高光(乌砂/水石油亮), 6雾层RGB]
 const SKINS=[
-  ['黄沙皮',[.76,.58,.30],[.52,.37,.16],.78,1.0,.10,[.84,.70,.40]],
-  ['白盐砂',[.86,.83,.77],[.66,.62,.56],.92,1.1,.24,[.93,.92,.88]],
-  ['黑乌砂',[.16,.16,.17],[.08,.08,.09],.48,.65,.30,[.22,.21,.19]],
-  ['红沙皮',[.64,.30,.19],[.42,.18,.11],.72,.95,.12,[.74,.34,.20]],
-  ['水翻砂',[.42,.47,.40],[.28,.32,.27],.95,.38,.36,[.62,.68,.60]],
-  ['蟒带皮',[.60,.46,.28],[.40,.29,.16],.76,.90,.14,[.78,.68,.46]],
-  ['松花皮',[.68,.55,.29],[.46,.36,.17],.75,.95,.14,[.62,.74,.45]],
-  ['灰裂皮',[.60,.61,.58],[.40,.41,.38],.82,.88,.11,[.75,.76,.73]],
-  ['老象皮',[.55,.34,.17],[.33,.19,.09],.52,1.35,.09,[.66,.43,.22]]
+  ['黄沙皮',[1.02,.99,.95],[.52,.37,.16],.78,1.05,.10,[.84,.70,.40]],
+  ['白盐砂',[1.02,1.01,.99],[.66,.62,.56],.92,1.10,.22,[.93,.92,.88]],
+  ['黑乌砂',[.96,.97,.99],[.08,.08,.09],.48,.85,.34,[.22,.21,.19]],
+  ['红沙皮',[1.03,.98,.96],[.42,.18,.11],.72,1.00,.12,[.74,.34,.20]],
+  ['水翻砂',[.98,1.01,.97],[.28,.32,.27],.95,.36,.38,[.62,.68,.60]],
+  ['蟒带皮',[1.01,.99,.97],[.40,.29,.16],.76,1.05,.14,[.78,.68,.46]],
+  ['松花皮',[1.00,1.01,.98],[.46,.36,.17],.75,.98,.13,[.62,.74,.45]],
+  ['灰裂皮',[.99,1.00,1.00],[.40,.41,.38],.82,.95,.11,[.75,.76,.73]],
+  ['老象皮',[1.02,.98,.94],[.33,.19,.09],.52,1.30,.10,[.66,.43,.22]]
 ];
 
 // 30块原石: [0名, 1场口, 2皮壳0-8, 3公斤, 4买价, 5特征区玉肉, 6外层玉肉, 7石芯玉肉, 8裂(0无 1边裂 2贯穿内裂), 9棉(0无 1雪花棉), 10摊主描述]
@@ -394,6 +394,10 @@ uniform float uCutCnt;
 varying vec3 vOrig;
 varying vec3 vPos;
 varying vec3 vWorld;
+varying vec3 vNormObj;
+varying vec3 vAxX;
+varying vec3 vAxY;
+varying vec3 vAxZ;
 
 vec2 dirToUV(vec3 d){
   vec3 n=normalize(d);
@@ -403,11 +407,13 @@ vec2 dirToUV(vec3 d){
 void main(){
   vec2 wuv=dirToUV(position);
   float wr=texture2D(uWinMap,wuv).r;
-  // 开窗处真实向内雕刻凹槽深度！
-  vec3 carved=position-normalize(position)*(.042*smoothstep(.08,.68,wr));
+  vec3 carved=position-normalize(position)*(.044*smoothstep(.08,.68,wr));
   vOrig=carved;
+  vNormObj=normal;
+  vAxX=normalize((modelMatrix*vec4(1.,0.,0.,0.)).xyz);
+  vAxY=normalize((modelMatrix*vec4(0.,1.,0.,0.)).xyz);
+  vAxZ=normalize((modelMatrix*vec4(0.,0.,1.,0.)).xyz);
   vec3 p=carved;
-  // 两次投影迭代确保多刀切边交角严丝合缝
   for(int pass=0;pass<2;pass++){
     for(int i=0;i<4;i++){
       if(float(i)<uCutCnt-.5){
@@ -445,7 +451,14 @@ uniform float uTime;
 varying vec3 vOrig;
 varying vec3 vPos;
 varying vec3 vWorld;
+varying vec3 vNormObj;
+varying vec3 vAxX;
+varying vec3 vAxY;
+varying vec3 vAxZ;
 
+vec3 toWorldN(vec3 nObj){
+  return normalize(vAxX*nObj.x+vAxY*nObj.y+vAxZ*nObj.z);
+}
 float hash3(vec3 p){
   p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
 }
@@ -461,9 +474,15 @@ vec2 dirToUV(vec3 d){
   vec3 n=normalize(d);
   return vec2(atan(n.z,n.x)/6.2831853+.5, asin(clamp(n.y,-1.,1.))/3.1415926+.5);
 }
+// 无接缝、无中心镜像对称的真实微距皮壳三平面投射（完整保留原石微距照片天然矿物色彩、晶体、蟒带、松花与沟壑！）
 vec3 triSkin(vec3 p){
-  vec3 b=pow(abs(normalize(p)),vec3(4.));b/=b.x+b.y+b.z;
-  return texture2D(uSkinTex,p.yz*.48).rgb*b.x+texture2D(uSkinTex,p.xz*.48).rgb*b.y+texture2D(uSkinTex,p.xy*.48).rgb*b.z;
+  vec3 b=pow(abs(normalize(p)),vec3(5.));b/=max(1e-4,b.x+b.y+b.z);
+  vec3 sx=texture2D(uSkinTex,p.zy*.36+vec2(.52,.49)).rgb;
+  vec3 sy=texture2D(uSkinTex,p.xz*.36+vec2(.48,.52)).rgb;
+  float fb=smoothstep(-.25,.25,p.z);
+  vec3 szF=texture2D(uSkinTex,p.xy*.36+vec2(.50,.50)).rgb;
+  vec3 szB=texture2D(uSkinTex,vec2(-p.x,p.y)*.34+vec2(.44,.46)).rgb;
+  return sx*b.x+sy*b.y+mix(szB,szF,fb)*b.z;
 }
 
 vec2 evalCrack(vec3 p, float allowDeep){
@@ -515,8 +534,7 @@ vec3 renderJade(vec3 pObj, vec2 uv, vec2 pOff, float depthK, float wet, vec3 N, 
     float fogMask=1.-smoothstep(.020,.082,depthK+(nz-.5)*.022);
     float rindMask=1.-smoothstep(.0,.022,depthK+(nz-.5)*.008);
     jCol=mix(jCol,mix(jCol,uFogCol,.76),fogMask);
-    vec3 sk=triSkin(pObj);
-    vec3 rindCol=mix(uSkinC2,uSkinC1,dot(sk,vec3(.33)))*.75;
+    vec3 rindCol=triSkin(pObj)*uSkinC1*.78;
     jCol=mix(jCol,rindCol,rindMask);
     tr*=(1.-rindMask*.9);
   }
@@ -543,11 +561,9 @@ vec3 renderJade(vec3 pObj, vec2 uv, vec2 pOff, float depthK, float wet, vec3 N, 
 }
 
 void main(){
-  vec3 px=dFdx(vWorld),py=dFdy(vWorld);
-  vec3 N=normalize(cross(px,py));
   vec3 V=normalize(cameraPosition-vWorld);
-  vec3 L=normalize(vec3(-.52,.78,.56));
-  vec3 L2=normalize(vec3(.65,.32,-.58));
+  vec3 L=normalize(vec3(-.50,.78,.58));
+  vec3 L2=normalize(vec3(.66,.30,-.56));
 
   int hitPlane=-1;
   float hitK=0.;
@@ -562,15 +578,14 @@ void main(){
   }
 
   vec3 col;
-  float isCut=0.;
-
   if(hitPlane>=0){
-    isCut=1.;
     vec3 cn=uCuts[0].xyz;float cwet=uCutWet.x;
     if(hitPlane==1){cn=uCuts[1].xyz;cwet=uCutWet.y;}
     else if(hitPlane==2){cn=uCuts[2].xyz;cwet=uCutWet.z;}
     else if(hitPlane==3){cn=uCuts[3].xyz;cwet=uCutWet.w;}
 
+    vec3 Ncut=toWorldN(cn);
+    if(dot(Ncut,V)<0.)Ncut=-Ncut;
     vec3 up=abs(cn.y)<.92?vec3(0,1,0):vec3(1,0,0);
     vec3 t1=normalize(cross(up,cn)),t2=cross(cn,t1);
     vec2 uv=vec2(dot(vPos,t1),dot(vPos,t2))*.46+.5;
@@ -580,61 +595,85 @@ void main(){
     float wave=smoothstep(1.-cwet*1.35, 1.-cwet*1.35+.28, 1.-length(uv-.5)*.9);
     float wetLocal=clamp(cwet<.02?0.:(cwet>.98?1.:wave),0.,1.);
     float sp;
-    col=renderJade(vPos,uv,pOff,hitK,wetLocal,N,V,L,1.,sp);
+    col=renderJade(vPos,uv,pOff,hitK,wetLocal,Ncut,V,L,1.,sp);
   }else{
     vec2 wuv=dirToUV(vOrig);
     vec2 wm=texture2D(uWinMap,wuv).rg;
+    // 直接采样该品种专属的高清微距岩石皮壳照片色彩！
     vec3 skTex=triSkin(vOrig);
-    float grain=dot(skTex,vec3(.333));
-    float macro=fbm3(vOrig*2.8);
+    // 叠加视网膜级高频微砂粒与矿物毛孔细节（彻底告别贴图放大模糊感！）
+    float micro=fbm3(vOrig*34.)*.62+noise3(vOrig*88.)*.38;
+    float microAmt=.05+.11*clamp(uSkinPar.x,0.,1.3);
+    float h0=dot(skTex,vec3(.3333))+(micro-.5)*microAmt;
 
-    vec3 skCol=mix(uSkinC2,uSkinC1,clamp(grain*1.15+(macro-.5)*.35,0.,1.));
-    if(abs(uSkinPar.z-5.)<.5){
-      float belt=exp(-pow((dot(normalize(vOrig),uFeatDir)-.15)*5.5,2.));
-      skCol=mix(skCol,vec3(.82,.76,.58),belt*.62*smoothstep(.3,.7,macro));
-    }else if(abs(uSkinPar.z-6.)<.5){
-      float moss=smoothstep(.66,.78,fbm3(vOrig*9.5))*smoothstep(uFeatCos-.25,uFeatCos+.2,dot(normalize(vOrig),uFeatDir));
-      skCol=mix(skCol,vec3(.16,.54,.24),moss*.85);
-    }else if(abs(uSkinPar.z-7.)<.5 || abs(uCrackType-1.)<.5){
-      vec2 sc=evalCrack(vOrig, uSkinPar.z>6.5?1.:0.);
-      skCol=mix(skCol,vec3(.08,.06,.05),sc.x*.85);
+    // 三维中心差分法线贴图（宏观岩石沟壑 + 微米级翻砂颗粒立体凹凸！）
+    float eps=.0038;
+    float mX=fbm3((vOrig+vec3(eps,0.,0.))*34.)*.62+noise3((vOrig+vec3(eps,0.,0.))*88.)*.38;
+    float mY=fbm3((vOrig+vec3(0.,eps,0.))*34.)*.62+noise3((vOrig+vec3(0.,eps,0.))*88.)*.38;
+    float mZ=fbm3((vOrig+vec3(0.,0.,eps))*34.)*.62+noise3((vOrig+vec3(0.,0.,eps))*88.)*.38;
+    float hx=dot(triSkin(vOrig+vec3(eps,0.,0.)),vec3(.3333))+(mX-.5)*microAmt;
+    float hy=dot(triSkin(vOrig+vec3(0.,eps,0.)),vec3(.3333))+(mY-.5)*microAmt;
+    float hz=dot(triSkin(vOrig+vec3(0.,0.,eps)),vec3(.3333))+(mZ-.5)*microAmt;
+    vec3 grad=(vec3(hx-h0,hy-h0,hz-h0))/eps;
+    vec3 nBase=normalize(vNormObj);
+    vec3 tGrad=grad-nBase*dot(grad,nBase);
+    vec3 nSkinObj=normalize(nBase-tGrad*(.018*max(.42,uSkinPar.x)));
+    vec3 Nskin=toWorldN(nSkinObj);
+
+    // 保留微距原石照片的天然多色矿物层次 + 微砂粒锐度对比
+    vec3 skCol=skTex*uSkinC1*(.92+.17*micro);
+    float macro=fbm3(vOrig*2.4);
+    skCol*=(.88+.24*macro);
+    if(abs(uCrackType-1.)<.5){
+      vec2 sc=evalCrack(vOrig,0.);
+      skCol=mix(skCol,skCol*.15,sc.x*.90);
     }
 
-    float hMap=grain*uSkinPar.x;
-    vec3 r1=cross(py,N),r2=cross(N,px);float det=dot(px,r1);
-    vec3 Nskin=normalize(abs(det)*N-sign(det)*.034*(dFdx(hMap)*r1+dFdy(hMap)*r2));
-
+    // 坑洼缝隙环境光遮蔽 (Cavity AO) + 聚光灯漫反射 + 桌面暖木反光 + 矿物微晶/蜡壳光泽
+    float ao=mix(.42,1.06,smoothstep(.08,.52,h0));
     float df1=max(0.,dot(Nskin,L)),df2=max(0.,dot(Nskin,L2));
-    float spSkin=pow(max(0.,dot(reflect(-L,Nskin),V)),14.)*uSkinPar.y;
-    float rim=pow(1.-max(0.,dot(Nskin,V)),3.2);
-    vec3 skinLit=skCol*(.22+.96*df1+.22*df2)+vec3(1.,.96,.88)*spSkin+skCol*rim*.22;
+    float bounce=max(0.,-Nskin.y)*.13;
+    vec3 H=normalize(L+V);
+    float spWaxy=pow(max(0.,dot(Nskin,H)),26.)*uSkinPar.y*.85;
+    float spCrystal=pow(max(0.,dot(Nskin,H)),95.)*smoothstep(.58,.86,micro)*(.05+.14*uSkinPar.x);
+    float rim=pow(1.-max(0.,dot(Nskin,V)),3.8);
 
-    if(wm.r>.06){
+    vec3 skinLit=skCol*ao*(.20+.96*df1+.18*df2+bounce)
+      +vec3(1.,.96,.88)*(spWaxy+spCrystal)*ao
+      +skCol*rim*(.08+.18*uSkinPar.y);
+
+    // 天然不规则崩口磨窗（消除规整圆贴纸感，修复窗口内部玉肉纹理投射！）
+    float chipNoise=(fbm3(vOrig*17.)-.48)*.26*smoothstep(.02,.65,wm.r);
+    float wr=clamp(wm.r+chipNoise,0.,1.);
+    if(wr>.08){
       vec3 nObj=normalize(vPos);
-      vec3 up=abs(nObj.y)<.9?vec3(0,1,0):vec3(1,0,0);
-      vec3 t1=normalize(cross(up,nObj)),t2=cross(nObj,t1);
-      vec2 jessero=vec2(dot(vPos,t1),dot(vPos,t2))*.52+.5;
+      vec3 Nw=toWorldN(nBase);
+      // 正确构建不经过原点的局部切平面坐标，完整展现窗口内玉肉飘花、冰丝与晶体！
+      vec3 an=abs(nObj);
+      vec3 t1=an.z>=an.x&&an.z>=an.y ? vec3(1,0,0) : (an.x>=an.y ? vec3(0,0,1) : vec3(1,0,0));
+      vec3 t2=an.z>=an.x&&an.z>=an.y ? vec3(0,1,0) : (an.x>=an.y ? vec3(0,1,0) : vec3(0,0,1));
+      vec2 winUV=vec2(dot(vPos,t1),dot(vPos,t2))*.56+.5;
       vec3 Vobj=normalize(uCamObj-vPos);
       vec3 Rin=refract(-Vobj,nObj,.60);
-      vec2 pOff=vec2(dot(Rin,t1),dot(Rin,t2))*.07;
+      vec2 pOff=vec2(dot(Rin,t1),dot(Rin,t2))*.065;
       float sp;
-      vec3 jLit=renderJade(vPos,jessero,pOff,0.,wm.g,N,V,L,0.,sp);
-      // 砂轮磨皮白灰坡口圈 (.08 ~ .45)
-      float bevel=smoothstep(.06,.24,wm.r)*(1.-smoothstep(.34,.56,wm.r));
-      float inner=smoothstep(.36,.58,wm.r);
-      vec3 chalk=vec3(.82,.79,.73)*(.45+.55*max(0.,dot(N,L)));
-      col=mix(skinLit,jLit,inner);
-      col=mix(col,chalk,bevel*.82);
+      vec3 jLit=renderJade(vPos,winUV,pOff,.08,wm.g,Nw,V,L,0.,sp);
+      // 窗沿内凹暗影圈 + 细窄天然磨砂白雾皮口
+      float bevel=smoothstep(.08,.22,wr)*(1.-smoothstep(.24,.44,wr));
+      float inner=smoothstep(.26,.46,wr);
+      float cavShadow=1.-.38*smoothstep(.20,.38,wr)*(1.-smoothstep(.38,.62,wr));
+      vec3 chalk=mix(skCol*.72,vec3(.78,.75,.69),.62)*(.38+.62*max(0.,dot(Nskin,L)));
+      col=mix(skinLit,jLit*cavShadow,inner);
+      col=mix(col,chalk,bevel*.72);
     }else{
       col=skinLit;
     }
   }
 
-  // ================= 三维激光瞄准刀线 & 锯切实时刀缝 =================
+  // 三维激光瞄准刀线 & 锯切实时刀缝
   if(uAimMode>.5){
     float ak=dot(vPos,uAim.xyz)-uAim.w;
     if(uAimMode<2.5){
-      // 切边模式下被切除侧染上脉冲半透明红光网格
       if(uAimMode<1.5 && ak>0.){
         float pulse=.22+.08*sin(uTime*7.);
         col=mix(col,vec3(1.,.18,.12),pulse);
@@ -643,23 +682,20 @@ void main(){
       float halo=1.-smoothstep(.012,.048,abs(ak));
       col+=vec3(1.,.22,.15)*halo*.45+vec3(1.,.88,.82)*beam*.95;
     }else{
-      // 正在下锯时在锯片扫过区域刻出真实黑深锯缝！
       if(abs(ak)<.018 && vWorld.y>uKerfY){
         col*=smoothstep(.004,.018,abs(ak))*.25;
       }
     }
   }
 
-  // ================= 三维体积次表面散射强光手电 (含真实裂纹阻光效应！) =================
+  // 三维体积次表面散射强光手电 (含真实裂纹阻光效应)
   if(uLightOn>.001){
     float d3=distance(vPos,uLightPos);
     float featW=smoothstep(uFeatCos-.18,uFeatCos+.14,dot(normalize(uLightPos),uFeatDir));
     float surfTr=mix(uTr.y,uTr.x,featW);
-    // 隔皮打灯探浅层，窗内打灯直透石芯！
     float effTr=mix(surfTr*uSkinTr, mix(surfTr,uTr.z,.72), uLightInWin);
     vec3 gCol=mix(mix(uGlowEdge,uGlowWin,featW), uGlowCore, uLightInWin*.75);
 
-    // 真实赌石“阻光效应”：光线穿过三维裂面时被强烈截断！
     float block=1.;
     if(abs(uCrackType-1.)<.5){
       float sL=dot(uLightPos,uCrackN)-uCrackD;
@@ -675,62 +711,95 @@ void main(){
     float sss=exp(-d3*d3*falloff)*block*(.35+1.15*effTr);
     float vein=fbm3(vPos*5.5);
     float hot=exp(-d3*d3*55.);
-    // 压暗未照亮区域凸显手电透光感
     col*=(1.-.38*uLightOn*(1.-clamp(sss,0.,1.)));
     col+=uLightOn*(gCol*sss*(.68+.55*vein)+vec3(1.,.97,.88)*hot*.85);
   }
 
-  // 轻微色调映射防止过曝
-  col=col/(1.+col*.14);
-  gl_FragColor=vec4(pow(max(col,0.),vec3(.95)),1.);
+  col=col/(1.+col*.12);
+  gl_FragColor=vec4(pow(max(col,1e-4),vec3(.96)),1.);
 }`;
 
-// ================= 纹理加载与三维原石雕刻生成 =================
+// ================= 纹理加载与真实皮壳高度图三维雕刻 =================
 const texLoader=new T.TextureLoader();
+const maxAniso=ren.capabilities.getMaxAnisotropy?.()||4;
 const loadTex=src=>new Promise(ok=>texLoader.load(src,t=>{
   t.wrapS=t.wrapT=T.MirroredRepeatWrapping;
-  t.anisotropy=4;ok(t);
+  t.anisotropy=Math.min(8,maxAniso);ok(t);
 }));
 const hexToVec3=h=>{
   const n=parseInt(h.slice(1),16);
   return new T.Vector3(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);
 };
 
-let skin3DTex=null,jadeTexs=[];
+let skinTexs=[],skinHeights=[],jadeTexs=[];
 
-// 为每块原石程序化雕刻独一无二的天然河床卵石/山料多面体网格 (Voronoi 棱面 + 沟壑凹凸 + 不对称块度)
+function extractHeightField(tex){
+  const im=tex.image,c=document.createElement('canvas');c.width=c.height=64;
+  const x=c.getContext('2d');x.drawImage(im,0,0,64,64);
+  const d=x.getImageData(0,0,64,64).data,arr=new Float32Array(64*64);
+  for(let i=0;i<4096;i++)arr[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/(255*3);
+  return arr;
+}
+function sampleSkinH(hf,px,py,pz){
+  if(!hf)return .5;
+  const rd=(u,v)=>{
+    const x=clamp(u,0,1)*63|0,y=(1-clamp(v,0,1))*63|0;
+    return hf[y*64+x];
+  };
+  const l=Math.hypot(px,py,pz)||1,ax=Math.abs(px/l)**5,ay=Math.abs(py/l)**5,az=Math.abs(pz/l)**5,sm=ax+ay+az||1;
+  const hx=rd(pz*.36+.52,py*.36+.49);
+  const hy=rd(px*.36+.48,pz*.36+.52);
+  const hz=pz>=0?rd(px*.36+.50,py*.36+.50):rd(-px*.34+.44,py*.34+.46);
+  return(hx*ax+hy*ay+hz*az)/sm;
+}
+
+// 雕刻棱角分明的天然缅料原石（大块面解理棱肩 + 局部天然凹窝 + 微距皮壳高度三维置换，彻底告别圆蛋形！）
 function buildBoulderGeometry(seed,skinIdx){
   const R=prng(seed*131+17);R();
-  const geo=new T.IcosahedronGeometry(1,56); // ~62,000 三角形，细腻无锯齿且60fps丝滑
+  const geo=new T.IcosahedronGeometry(1,46);
   const pos=geo.attributes.position;
-  // 随机生成 10 个天然解理压平方向（让原石有真石头的棱面和扁度，彻底告别假圆球！）
+  // 14 个天然断裂风化平面，切削出真实矿石的棱肩与块面感
   const facets=[];
-  for(let i=0;i<10;i++){
+  for(let i=0;i<14;i++){
     const v=V3(R()*2-1,R()*2-1,R()*2-1).normalize();
-    facets.push({v,d:.72+R()*.22,s:.18+R()*.22});
+    facets.push({v,d:.56+R()*.22,s:.44+R()*.26});
   }
-  const sx=.95+R()*.32, sy=.76+R()*.24, sz=.86+R()*.28;
+  // 5 个天然风化凹窝（原石表面的坑洼内凹面）
+  const hollows=[];
+  for(let i=0;i<5;i++){
+    const v=V3(R()*2-1,(R()-.35)*1.6,R()*2-1).normalize();
+    hollows.push({v,w:3.2+R()*3.5,a:(.05+R()*.06)*(skinIdx===4?.5:1.1)});
+  }
+  const sx=1.02+R()*.28, sy=.78+R()*.22, sz=.86+R()*.26;
+  const taper=(R()-.5)*.22, bend=(R()-.5)*.15, skew=(R()-.5)*.14;
   const p1=R()*6.28,p2=R()*6.28,p3=R()*6.28;
-  const rough=skinIdx===4?.55:(skinIdx===8?1.25:1.0); // 水翻砂圆润，老象皮嶙峋
+  const rough=SKINS[skinIdx][4];
+  const hf=skinHeights[skinIdx];
 
   for(let i=0;i<pos.count;i++){
     let x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
-    let r=1.0;
-    // 天然风化解理棱面压平
-    for(let j=0;j<10;j++){
-      const f=facets[j],dt=x*f.v.x+y*f.v.y+z*f.v.z;
-      if(dt>f.d)r-=(dt-f.d)*f.s;
+    let r=1.06;
+    for(let j=0;j<14;j++){
+      const f=facets[j],ex=x*f.v.x+y*f.v.y+z*f.v.z-f.d;
+      if(ex>0)r-=(ex*ex/(.085+ex))*f.s;
     }
-    // 多频天然岩层起伏与凹坑
-    const n1=Math.sin(x*2.1+p1)*Math.cos(y*2.4+p2)*Math.sin(z*1.9+p3);
-    const n2=Math.sin(x*4.7+y*2.2+p2)*Math.sin(z*4.3-x*1.8+p1);
-    const n3=Math.abs(Math.sin(x*9.5+z*8.2+p3)-.2);
-    r+=.13*n1 + .052*rough*n2 - .022*rough*n3;
-    // 底部略微压平使其稳稳落在旋转托盘上
-    let px=x*r*sx, py=y*r*sy, pz=z*r*sz;
-    if(py<-.68)py=-.68+(py+.68)*.38;
+    for(let j=0;j<5;j++){
+      const h=hollows[j],d2=(x-h.v.x)**2+(y-h.v.y)**2+(z-h.v.z)**2;
+      r-=h.a*Math.exp(-d2*h.w);
+    }
+    // 岩脊折线起伏 (ridged rock)
+    const ridge=1-Math.abs(Math.sin(x*2.4+y*1.3+p1)*Math.cos(z*2.2-y*1.1+p2));
+    const n2=Math.sin(x*4.4+y*2.3+p2)*Math.sin(z*4.1-x*1.7+p3);
+    r+=(.09*(ridge-.5)+.042*rough*n2);
+
+    let px=x*r*sx*(1+taper*y)+bend*y*y+skew*z, py=y*r*sy, pz=z*r*sz*(1-taper*.5*y);
+    const hPhoto=sampleSkinH(hf,px,py,pz);
+    const disp=1+(hPhoto-.5)*.075*rough;
+    px*=disp;py*=disp;pz*=disp;
+    if(py<-.68){const e=-.68-py;py=-.68-e*.30}
     pos.setXYZ(i,px,py,pz);
   }
+  geo.computeVertexNormals();
   geo.computeBoundingSphere();
   return geo;
 }
@@ -771,7 +840,7 @@ function home(){
   $('hBest').textContent=r[0]?yen(r[0].score)+'（'+r[0].name+'）':'暂无纪录';
   $('hDex').textContent=Object.keys(store.get('ydks_dex',{})).length+'/30';
 }
-$('bStart').onclick=()=>{if(!skin3DTex||jadeTexs.length<12){toast('3D材质加载中，请稍候…');return}A();startGame()};
+$('bStart').onclick=()=>{if(skinTexs.length<9||jadeTexs.length<12){toast('3D材质加载中，请稍候…');return}A();startGame()};
 $('bRank').onclick=showRank;
 $('bDex').onclick=()=>{
   const dx=store.get('ydks_dex',{});
@@ -864,13 +933,14 @@ function buy(id){
   const crackN=V3(cSign*(.85+R()*.15),(R()-.5)*.3,(R()-.5)*.3).normalize();
   const crackD=d[8]===1?(.46+R()*.10):.05;
 
+  const tint=.93+R()*.14;
   const uni={
-    uSkinTex:{value:skin3DTex},uWinMap:{value:winTex},
+    uSkinTex:{value:skinTexs[d[2]]},uWinMap:{value:winTex},
     uTexWin:{value:jadeTexs[d[5]]},uTexEdge:{value:jadeTexs[d[6]]},uTexCore:{value:jadeTexs[d[7]]},
     uCuts:{value:[new T.Vector4(1,0,0,9),new T.Vector4(1,0,0,9),new T.Vector4(1,0,0,9),new T.Vector4(1,0,0,9)]},
     uCutWet:{value:new T.Vector4(0,0,0,0)},
     uCutCnt:{value:0},
-    uSkinC1:{value:V3(...sk[1])},uSkinC2:{value:V3(...sk[2])},uFogCol:{value:V3(...sk[6])},
+    uSkinC1:{value:V3(sk[1][0]*tint,sk[1][1]*tint,sk[1][2]*tint)},uSkinC2:{value:V3(...sk[2])},uFogCol:{value:V3(...sk[6])},
     uSkinPar:{value:V3(sk[4],sk[5],d[2])},
     uFeatDir:{value:featDir},uFeatCos:{value:featCos},
     uTr:{value:V3(F[d[5]][3],F[d[6]][3],F[d[7]][3])},
@@ -1826,9 +1896,10 @@ ren.setAnimationLoop(t=>{
 });
 
 // ================= 启动加载所有三维贴图 =================
-Promise.all([loadTex(IMG.skin3d),...IMG.faces.map(loadTex)]).then(all=>{
-  skin3DTex=all[0];
-  jadeTexs=all.slice(1);
+Promise.all([...IMG.skins.map(loadTex),...IMG.faces.map(loadTex)]).then(all=>{
+  skinTexs=all.slice(0,9);
+  skinHeights=skinTexs.map(extractHeightField);
+  jadeTexs=all.slice(9);
   $('homeStone').src=IMG.stones[5];
   home();
 });
