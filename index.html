@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>一刀开石 · 3D 瑞丽赌石</title>
+<title>一刀开石 · 3D 翡翠原石鉴定</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -71,7 +71,7 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
 #water{position:absolute;right:11px;bottom:10px;padding:10px 13px;font-size:14.5px;display:none;z-index:6;
  background:linear-gradient(180deg,#e3f7ff 0%,#57b8f2 55%,#2682c4 100%);color:#03253d;
  box-shadow:inset 0 1px 0 #fff,0 3px 0 #124b75,0 0 18px rgba(80,195,255,.65);animation:pulse 1.05s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes pulse{50%{filter:brightness(1.16)}}
 
 #dm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .d{position:absolute;white-space:nowrap;font-size:14.5px;font-weight:800;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7);animation:fly 5.8s linear forwards}
@@ -118,15 +118,15 @@ header b{color:#ffd98a;font-size:16px}#gStreak{color:#ff9d4a;font-weight:800;min
   <section id="home" class="view on">
     <img id="homeStone" alt="">
     <h1>一刀开石</h1>
-    <p class="sub">真 3D 瑞丽赌石 · 一刀穷一刀富</p>
+    <p class="sub">3D 翡翠原石鉴定 · 一刀见真章</p>
     <div class="best">最高纪录 <b id="hBest">-</b></div>
-    <button class="big" id="bStart">开始赌石</button>
+    <button class="big" id="bStart">开始挑石</button>
     <div class="row"><button class="sec" id="bRank">🏆 排行榜</button><button class="sec" id="bDex">📖 图鉴 <span id="hDex"></span></button></div>
-    <p class="rule">本金 10 万 · 共 5 轮<br>360° 自由拖动旋转原石 · 压灯透视水头与阻光绺裂<br>三维砂轮打磨开窗喷水看涨跌 · 立体锯片任意选位一刀两断</p>
+    <p class="rule">初始资金 10 万 · 共 5 轮<br>打灯看裂纹，擦窗看颜色，再决定卖出还是切开<br>纯模拟体验，游戏资产无现实价值</p>
   </section>
 
   <section id="game" class="view">
-    <header><span>💰 <b id="gMoney"></b></span><span>第 <b id="gRound"></b>/5 轮</span><span id="gStreak"></span></header>
+    <header><span>💰 <b id="gMoney"></b></span><span id="gRound"></span><span id="gStreak"></span></header>
     <div id="shop"></div>
     <div id="play">
       <div id="stage">
@@ -216,7 +216,7 @@ const S=[
 ['老象皮大块','木那',8,6.0,38000,4,3,3,0,1,'老象皮皱褶深，个头沉手'],
 ['黄沙灰雾料','后江',0,1.2,6500,0,5,5,0,0,'正面擦口发灰，没人敢要'],
 ['白盐砂脱沙','莫西沙',1,1.5,16000,6,6,6,0,0,'局部脱沙泛蓝味，种老起光'],
-['乌砂赌阳绿','木那',2,2.0,25000,11,4,2,0,0,'皮下一抹浓阳绿！赌色吃多深'],
+['乌砂阳绿','木那',2,2.0,25000,11,4,2,0,0,'皮下一抹浓阳绿！看看绿能透多深'],
 ['红沙黄雾石','大马坎',3,2.0,12000,8,8,8,0,1,'大马坎黄雾层厚，油性足'],
 ['水翻砂蓝水','莫西沙',4,1.5,22000,6,6,6,0,0,'压箱底的小水石，冰味十足'],
 ['帕敢半蟒料','帕敢',5,3.0,18000,3,2,1,1,0,'蟒带只走半边，带一道边绺'],
@@ -230,7 +230,7 @@ const S=[
 ['会卡艳春石','会卡',4,2.0,27000,10,3,1,0,0,'十春九木，皮下紫得发艳'],
 ['后江大黄翡','后江',3,4.0,20000,8,8,8,1,1,'四公斤大料，边角有磕裂'],
 ['帕敢起胶水石','帕敢',4,1.2,8000,5,5,4,0,0,'皮薄水长，打灯通透'],
-['大马坎赌色蟒','大马坎',5,2.5,26000,7,2,2,0,0,'一条绿蟒盘在正面，全赌这条带'],
+['大马坎色蟒','大马坎',5,2.5,26000,7,2,2,0,0,'一条绿蟒盘在正面，留意这条带'],
 ['莫湾基松花石','莫湾基',6,1.5,13000,3,3,3,0,0,'松花分布均匀，稳扎稳打'],
 ['会卡红雾大料','会卡',8,3.0,16000,9,9,9,2,0,'红雾层极漂亮，不知内裂深浅'],
 ['木那带裂冰料','木那',7,1.6,7000,5,5,5,1,1,'边上有明显恶裂，切掉或许有惊喜'],
@@ -238,14 +238,14 @@ const S=[
 ];
 
 const DM={
-  start:['这3D皮壳砂感绝了','拖动石头转一圈看看莽带','压灯看看水头长不长','老板这价能少点不','一刀穷一刀富！'],
+  start:['这3D皮壳砂感绝了','拖动石头转一圈看看莽带','压灯看看水头长不长','老板这价能少点不','一刀见真章！'],
   up:['涨了涨了！！','卧槽大涨！','这水头起荧光了','老板眼睛都直了','一刀富！快看报价','稳住，见好就收？'],
-  down:['垮了垮了…','哎——交学费','十赌九输啊','色没吃进去','心疼钱包三秒'],
-  mid:['有点水头但不多','转到背面再磨个窗？','切边试探一下？','赌徒心态要不得'],
+  down:['垮了垮了…','哎——交学费','再看看裂纹','色没吃进去','心疼钱包三秒'],
+  mid:['有点水头但不多','转到背面再磨个窗？','切边试探一下？','先看清再决定'],
   wup:['喷水化冰起光了！','开窗见涨！','转个角度再开一窗？','水头很足啊'],
   wdn:['喷水发灰变种了…','旁边种水退了','色浮在表皮啊','转到背面碰碰运气？']
 };
-const TITLES=[[5e4,'交学费'],[1e5,'小赔怡情'],[2e5,'瑞丽小老板'],[5e5,'赌石老师傅'],[1e6,'瑞丽一霸'],[1/0,'缅甸翡翠王']];
+const TITLES=[[5e4,'交学费'],[1e5,'小赔怡情'],[2e5,'瑞丽小老板'],[5e5,'翡翠鉴定师'],[1e6,'瑞丽一霸'],[1/0,'缅甸翡翠王']];
 const store={
   get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
   set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -846,19 +846,20 @@ function home(){
   $('hBest').textContent=r[0]?yen(r[0].score)+'（'+r[0].name+'）':'暂无纪录';
   $('hDex').textContent=Object.keys(store.get('ydks_dex',{})).length+'/30';
 }
-$('bStart').onclick=()=>{if(skinTexs.length<9||jadeTexs.length<12){toast('3D材质加载中，请稍候…');return}A();startGame()};
+$('bStart').onclick=()=>{if(skinTexs.length<9||jadeTexs.length<12){toast('3D材质加载中，请稍候…');return}A();startGame(!store.get("ydks_intro",false))};
 $('bRank').onclick=showRank;
 $('bDex').onclick=()=>{
   const dx=store.get('ydks_dex',{});
   let h='<h3>📖 翡翠原石图鉴</h3><div class="dex">';
   S.forEach((d,i)=>{
-    h+=dx[i]!==undefined?`<div><img src="${IMG.faces[d[7]]}"><span>${F[d[7]][0]}</span></div>`:'<div>？</div>';
+    const face=dx[i]?.core??d[7];
+    h+=dx[i]!==undefined?`<div><img src="${IMG.faces[face]}"><span>${F[face][0]}</span></div>`:'<div>？</div>';
   });
-  modal(h+'</div><p style="font-size:12px;opacity:.68;margin-top:8px">已解锁 '+Object.keys(dx).length+'/30 块原石芯面</p>',[['关闭',null,'sec']]);
+  modal(h+'</div><p style="font-size:12px;opacity:.68;margin-top:8px">已解锁 '+Object.keys(dx).length+'/30 块原石 · 显示最近一次揭晓的石芯</p>',[['关闭',null,'sec']]);
 };
 function showRank(){
   const r=store.get('ydks_rank',[]);
-  modal('<h3>🏆 瑞丽赌石风云榜</h3>'+(r.length?r.map((e,i)=>{
+  modal('<h3>🏆 原石鉴定榜</h3>'+(r.length?r.map((e,i)=>{
     const pf=e.score-1e5;
     return `<div class="rk"><span>${i+1}. ${e.name} <small style="opacity:.65">(${e.title})</small></span><span class="${pf>=0?'pos':'neg'}">${yen(e.score)}</span></div>`;
   }).join(''):'<p style="opacity:.7;margin:14px 0">虚位以待，快去开第一刀！</p>'),[['关闭',null,'sec']]);
@@ -876,14 +877,39 @@ function clearStoneMeshes(){
 }
 
 // ================= 开局与摊位选石 =================
-function startGame(){
+// Shuffle comparable cores in overlapping value bands; keep the exact rarity counts.
+function drawStones(){
+  const rows=S.map(d=>d.slice());
+  const order=rows.map((d,i)=>({i,key:Math.log(F[d[7]][1])+rnd(-1.35,1.35)}))
+    .sort((a,b)=>a.key-b.key);
+  for(let i=0;i<order.length;i+=6){
+    const band=order.slice(i,i+6).map(x=>x.i);
+    const cores=band.map(j=>S[j][7]);
+    for(let j=cores.length-1;j>0;j--){
+      const k=Math.floor(Math.random()*(j+1));
+      [cores[j],cores[k]]=[cores[k],cores[j]];
+    }
+    band.forEach((id,j)=>rows[id][7]=cores[j]);
+  }
+  return rows;
+}
+function startGame(practice=false){
   G={money:1e5,round:0,streak:0,pool:[...S.keys()].sort(()=>Math.random()-.5),log:[]};
-  show('game');nextRound();
+  G.practice=practice;
+  G.stones=practice?S:drawStones();
+  show('game');
+  if(practice){
+    hud();buy(0);
+    $('info').textContent='赠送练习石 · 不计入战绩';
+    act('light');tip('① 按住石头打灯，看看光能透多深');
+  }else{
+    nextRound();
+  }
 }
 function hud(){
   $('gMoney').textContent=yen(G.money);
-  $('gRound').textContent=Math.min(5,G.round);
-  $('gStreak').textContent=G.streak>1?'连涨×'+G.streak+'🔥':'';
+  $('gRound').textContent=G.practice?'免费练习':'第 '+Math.min(5,G.round)+'/5 轮';
+  $('gStreak').textContent=G.streak>0?'连涨×'+G.streak+'🔥':'';
 }
 function nextRound(){
   clearStoneMeshes();P=null;
@@ -897,7 +923,7 @@ function nextRound(){
   });
   sh.innerHTML=h;
   sh.querySelectorAll('button').forEach(b=>b.onclick=()=>buy(+b.dataset.id));
-  if(!can)modal('<h3>本金不足</h3><p>摊位上的原石都买不起了，提前收摊结算！</p>',[['看战绩结算',endGame]]);
+  if(!can)modal('<h3>资金不足</h3><p>摊位上的原石都买不起了，提前收摊结算！</p>',[['看战绩结算',endGame]]);
 }
 
 // 创建原石 ShaderMaterial 实例（保留贴图引用，绝不 clone Texture 导致 GPU 未上传！）
@@ -915,8 +941,8 @@ function makeStoneMat(uniBase,direct=false){
 
 function buy(id){
   clearStoneMeshes();
-  const d=S[id],sk=SKINS[d[2]];
-  G.money-=d[4];hud();tone(880,1320,.15,'triangle',.16);
+  const d=G.stones[id],sk=SKINS[d[2]];
+  if(!G.practice)G.money-=d[4];hud();tone(880,1320,.15,'triangle',.16);
   $('shop').style.display='none';$('play').style.display='flex';resize();
 
   const R=prng(id*7919+137);R();
@@ -980,7 +1006,8 @@ function buy(id){
 
   $('info').innerHTML=`<b>${d[0]}</b> · ${d[1]} <span id="wkg">${d[3].toFixed(1)}</span>kg<br>买入 ${yen(d[4])}　<span id="lt"></span>`;
   tip('手指任意拖动 360° 旋转原石，观察立体皮壳、莽带与裂纹');
-  dm(DM.start,2);P.lastBid=bid();upd();
+  if(!G.practice)dm(DM.start,2);
+  P.lastBid=bid();upd();
 }
 
 // ================= 三维体素采样：剩余重量、切除比例、边裂切除判定 =================
@@ -1043,7 +1070,8 @@ function bid(){
     }
     v=seen;
   }
-  const streakMul=1+.10*Math.min(G.streak,3);
+  const processed=P.full||P.edgeSeen||P.winArea>.008;
+  const streakMul=processed?1+.10*Math.min(G.streak,3):1;
   return Math.max(100,Math.round(v*P.rf*streakMul/100)*100);
 }
 
@@ -1089,6 +1117,12 @@ function upd(){
   q('full').disabled=busy||P.full||waitDust||P.cuts.length>=3;
   q('full').classList.toggle('on',P.aim?.type==='full');q('full').textContent=P.aim?.type==='full'?'✓下刀':'一刀切';
   q('sell').disabled=busy||waitDust;
+  q('sell').textContent=G.practice?'跳过练习，开始正式挑石':'🤝 按当前报价卖给老板';
+  if(G.practice){
+    q('edge').disabled=q('full').disabled=true;
+    q('win').disabled=!P.lit;
+    $('boss').textContent=P.needWetWindow?'③ 点喷水，冲掉石粉看玉肉':P.lit?'② 选擦窗，在石头上来回磨出一小块':'① 已打开手电，按住石头打灯';
+  }
 
   $('cutbar').classList.toggle('on',!!(P.aim&&!busy));
   $('cutlbl').classList.toggle('on',!!(P.aim&&!busy));
@@ -1166,8 +1200,13 @@ function clearAim(){
   $('cutbar').classList.remove('on');$('cutlbl').classList.remove('on');
 }
 
+function finishPractice(){
+  store.set('ydks_intro',true);
+  startGame();
+}
 function act(a){
   if(!P||P.phase==='saw')return;A();
+  if(a==='sell'&&G.practice)return finishPractice();
   if(a==='sell')return sell();
   if(P.needWetCut>=0&&(a==='win'||a==='edge'||a==='full')){
     tip('请先点右下角「💧喷水」冲掉切面石粉看清切面！');return;
@@ -1361,11 +1400,13 @@ ren.domElement.addEventListener('pointerdown',e=>{
     const{h}=rayHitStone(e.clientX,e.clientY);
     if(h){
       const now=performance.now();
-      if(now-P.lightT0>3100){
+      if(!P.lightT0||now-P.lightT0>3100){
         if(!P.lights){tip('手电没电了！可擦窗或选位置下刀');tone(200,145,.12,'square',.08);return}
         P.lights--;P.lightT0=now;tone(980,1040,.05,'square',.07);upd();
       }
-      shineAtHit(h);return;
+      shineAtHit(h);
+      if(G.practice&&!P.lit){P.lit=true;upd()}
+      return;
     }
   }
   // 默认：自由 3D 旋转原石（或双半块）
@@ -1431,7 +1472,9 @@ function grindAtHit(h){
   P.winCtx.globalCompositeOperation='source-over';
   P.winTex.needsUpdate=true;
   P.dryPts.push(pObj.clone());
+  const firstDry=!P.needWetWindow;
   P.needWetWindow=true;
+  if(firstDry&&G.practice)upd();
 
   // 放置 3D 旋转打磨钻头 + 飞溅三维白石粉粒子
   const nW=h.point.clone().sub(P.mesh.position).normalize();
@@ -1548,6 +1591,11 @@ function spray(){
     P.winArea=wetW/Math.max(1,totW);
     P.winUnitVal=wetW>0?valAcc/wetW:F[P.d[6]][1];
 
+    if(G.practice){
+      upd();
+      modal('<h3>看见玉肉了！</h3><p>这块练习石露出了【'+F[P.d[5]][0]+'】。开窗只看见表层，正式挑石时可以再向窗里打灯，判断要不要切开。</p><p>练习不扣资金，正式开局有 10 万模拟资金。</p>',[['开始挑石',finishPractice]]);
+      return;
+    }
     const nextBid=bid(),dlt=nextBid-prevBid;
     const domFi=(nPix>0&&nFeat/nPix>=.45)?P.d[5]:P.d[6];
     if(sawCrk&&crackActive()){
@@ -1636,9 +1684,9 @@ function sell(){
 
   const snapCv=capture3DSnapshot(true);
   const thumbUrl=snapCv.toDataURL('image/webp',.86);
-  const how=P.full?'一刀切':P.edgeSeen?'切边半明料':P.winArea>.008?'开窗半赌料':'原石盲卖';
+  const how=P.full?'一刀切':P.edgeSeen?'切边半明料':P.winArea>.008?'开窗半明料':'原石盲卖';
   G.log.push({n:d[0],mine:d[1],f:d[7],buy:p,sell:b,how,img:snapCv,url:thumbUrl});
-  const dx=store.get('ydks_dex',{});dx[P.id]=1;store.set('ydks_dex',dx);
+  const dx=store.get('ydks_dex',{});dx[P.id]={core:d[7]};store.set('ydks_dex',dx);
 
   if(prof>=p*1.8){flash('radial-gradient(circle,rgba(255,215,90,.88),transparent 70%)',1400);firecracker();vib([60,40,60])}
   else if(prof>0)tone(660,1320,.28,'triangle',.18);
@@ -1656,7 +1704,7 @@ function sell(){
     <p style="font-size:13px;opacity:.82">${d[0]}（${how}） · 买入 ${yen(p)} → 卖出 ${yen(b)}</p>
     <p class="${prof>=0?'pos':'neg'}" style="font-size:24px;font-weight:900">${prof>=0?'净赚 +':'净亏 -'}${yen(Math.abs(prof))}</p>
     ${regret}
-    ${G.streak>1?`<p style="color:#ff9d4a;font-weight:700">🔥 连涨×${G.streak}！下一块老板出价 +${Math.min(G.streak,3)*10}%</p>`:''}`,
+    ${G.streak>0?`<p style="color:#ff9d4a;font-weight:700">🔥 连涨×${G.streak}！下一块有效开窗或切开后报价 +${Math.min(G.streak,3)*10}%</p>`:''}`,
     [[G.round>=5?'📊 查看总战绩':'下一轮挑石 →',()=>nextRound()]]);
 }
 
@@ -1664,14 +1712,14 @@ function buildShareText(m,t){
   const prof=m-1e5;
   const best=[...G.log].sort((a,b)=>(b.sell-b.buy)-(a.sell-a.buy))[0];
   let lines=[`🪨【一刀开石 3D · 瑞丽战绩单】`,
-    `本金 ¥100,000 ➔ 结算 ${yen(m)}`,
+    `初始资金 ¥100,000 ➔ 结算 ${yen(m)}`,
     `${prof>=0?'🔥 净赚 +':'💸 净亏 -'}${yen(Math.abs(prof))}（${prof>=0?'+':''}${Math.round(prof/1000)}%）｜称号【${t}】`];
   G.log.forEach((e,i)=>{
     const p=e.sell-e.buy;
     lines.push(`${i+1}. ${e.n}(${F[e.f][0]})：${p>=0?'+':'-'}${yen(Math.abs(p))}`);
   });
   if(best&&(best.sell-best.buy)>0)lines.push(`👑 最佳一刀：${best.n} 狂赚 ${yen(best.sell-best.buy)}！`);
-  lines.push(`一刀穷一刀富，你敢来切几刀？`);
+  lines.push(`一刀见真章，你敢来切几刀？`);
   return lines.join('\n');
 }
 
@@ -1692,7 +1740,7 @@ function poster(m,t){
 
   const prof=m-1e5;
   x.font='27px sans-serif';x.fillStyle='#d8c3a0';
-  x.fillText(`本金 ¥100,000  ➔  最终资产 ${yen(m)}`,360,152);
+  x.fillText(`初始资金 ¥100,000  ➔  最终资产 ${yen(m)}`,360,152);
   x.font='bold 78px sans-serif';x.fillStyle=prof>=0?'#6dff9a':'#ff7868';
   x.fillText((prof>=0?'净赚 +':'净亏 -')+yen(Math.abs(prof)),360,245);
 
@@ -1724,7 +1772,7 @@ function poster(m,t){
     x.textAlign='center';
   });
   x.fillStyle='rgba(255,230,185,.55)';x.font='24px sans-serif';
-  x.fillText('真 3D 瑞丽赌石 · 一刀穷一刀富 · 来测测你的眼力！',360,1068);
+  x.fillText('3D 翡翠原石鉴定 · 一刀见真章 · 来测测你的眼力！',360,1068);
   return c.toDataURL('image/jpeg',.90);
 }
 
@@ -1737,19 +1785,19 @@ function endGame(){
   const pUrl=poster(m,t),shareTxt=buildShareText(m,t);
   const save=()=>{
     if(!enter||saved)return;saved=true;
-    const nm=($('nm')?.value||'').trim()||'无名赌客';
+    const nm=($('nm')?.value||'').trim()||'无名玩家';
     r.push({name:nm,score:Math.round(m),title:t,date:Date.now()});
     r.sort((a,b)=>b.score-a.score);store.set('ydks_rank',r.slice(0,10));
   };
   modal(`<h3>🏮 五轮收摊 · 总结算</h3>
     <div class="sum-banner">
-      <div style="font-size:12.5px;opacity:.8">本金 ¥100,000 ➔ 最终资产 <b>${yen(m)}</b></div>
+      <div style="font-size:12.5px;opacity:.8">初始资金 ¥100,000 ➔ 最终资产 <b>${yen(m)}</b></div>
       <div class="bigp ${prof>=0?'pos':'neg'}">${prof>=0?'净赚 +':'净亏 -'}${yen(Math.abs(prof))}</div>
       <div style="font-size:13px;color:#ffd98a">获得称号：【${t}】</div>
     </div>
     <img id="poster" src="${pUrl}">
     <p style="font-size:11.5px;opacity:.68">长按战绩图保存晒图，或一键复制战绩文案贴出去</p>
-    ${enter?`<p style="font-size:13.5px;color:#ffe094;margin-top:4px">🏆 荣登风云榜第 ${rank+1} 名！留个名号：</p><input id="nm" maxlength="8" placeholder="输入名字（默认：无名赌客）">`:''}`,
+    ${enter?`<p style="font-size:13.5px;color:#ffe094;margin-top:4px">🏆 荣登风云榜第 ${rank+1} 名！留个名号：</p><input id="nm" maxlength="8" placeholder="输入名字（默认：无名玩家）">`:''}`,
     [
       ['🔁 再来一次',()=>{save();startGame()}],
       ['📋 复制战绩',()=>{
