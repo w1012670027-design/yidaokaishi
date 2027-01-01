@@ -682,7 +682,7 @@ void main(){
       float halo=1.-smoothstep(.012,.048,abs(ak));
       col+=vec3(1.,.22,.15)*halo*.45+vec3(1.,.88,.82)*beam*.95;
     }else{
-      if(abs(ak)<.018 && vWorld.y>uKerfY){
+      if(abs(ak)<.018 && dot(vPos,uAim.xyz)>uKerfY){
         col*=smoothstep(.004,.018,abs(ak))*.25;
       }
     }
@@ -1854,15 +1854,16 @@ ren.setAnimationLoop(t=>{
       sawDisc.rotation.x=now*.045; // 高速旋转锯盘
       if(p<1.42){
         const prog=clamp(p/1.40,0,1);
-        const yOff=2.35-prog*3.25; // 从上往下切透三维原石
-        sawGroup.position.copy(sa.centerWorld).add(V3(0,yOff,0));
-        P.uni.uKerfY.value=sawGroup.position.y-1.72;
+        const bladeOffset=2.35-prog*3.25; // 沿切面法线推进，匹配任意刀向
+        sawGroup.position.copy(sa.centerWorld).addScaledVector(sa.nWorld,bladeOffset);
+        P.uni.uKerfY.value=sa.am.d+bladeOffset;
         // 机身高频微震 + 切线方向真实 3D 火花飞溅
         P.mesh.position.x=(Math.random()-.5)*.018;
         if(prog>.15&&prog<.92){
           if(!sa.hit){sa.hit=true;vib(45)}
           for(let i=0;i<4;i++){
-            const spPos=sa.centerWorld.clone().add(V3(rnd(-.06,.06),yOff-1.55+rnd(-.15,.15),.55+rnd(-.25,.25)));
+            const tangent=V3(0,0,1).cross(sa.nWorld).normalize();
+            const spPos=sa.centerWorld.clone().addScaledVector(sa.nWorld,bladeOffset-1.55+rnd(-.15,.15)).addScaledVector(tangent,rnd(-.25,.25));
             spawnPart3D(spPos,V3(rnd(-.05,.05),rnd(-.02,.07),rnd(.05,.14)),i%2?0xffcc44:0xfff6c0,rnd(12,22),'spark');
           }
         }
@@ -1873,7 +1874,7 @@ ren.setAnimationLoop(t=>{
         execute3DSplit(sa);
       }else if(p<1.82){
         const lift=(p-1.42)/.40;
-        sawGroup.position.copy(sa.centerWorld).add(V3(0,-.9+lift*3.6,0));
+        sawGroup.position.copy(sa.centerWorld).addScaledVector(sa.nWorld,-.9+lift*3.6);
       }else{
         sawGroup.visible=false;P.sawAnim=null;P.phase='stone';upd();
       }
